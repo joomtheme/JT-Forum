@@ -1,0 +1,51 @@
+<p align="center">
+  <img src="docs/images/jt-forum.svg" width="80" height="80" alt="JT Forum">
+</p>
+
+<h1 align="center">JT Forum</h1>
+
+<p align="center">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.0.1 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+</p>
+
+<p align="center">
+  <a href="README.md" lang="en">English</a> · <strong>Türkçe</strong>
+</p>
+
+JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
+
+Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’tan ilham aldık. Çözüm birkaç sayfa ileride olsa bile zaman çizelgesindeki bağlantıyla doğrudan ilgili yanıta gidebilirsiniz.
+
+![Cassiopeia üzerinde kategori menüsü, çözüm olarak işaretlenen yanıt ve o yanıta bağlantı veren zaman çizelgesiyle örnek bir JT Forum konusu](docs/images/topic.png)
+
+## Üyeler için
+
+- **Konu bulun.** Kategorilere ve Joomla etiketlerine göz atın. Çözülen veya çözüm bekleyen konuları filtreleyin. Joomla Akıllı Arama ile herkese açık konu başlıklarını tarayın.
+- **Tartışmaları takip edin.** Tek bir konuyu veya tüm kategoriyi takip edebilirsiniz. E-posta bildirimlerini ayrıca açabilirsiniz.
+- **Çözüm paylaşın.** Yanıtınızı biçimlendirin, dosya ekleyin ve galerideki görseller arasında klavyeyle gezinin.
+
+## Site yöneticileri ve moderatörler için
+
+- **Erişimi yönetin.** Joomla kullanıcı grupları, görüntüleme düzeyleri ve kategori izinleriyle kimlerin hangi içeriğe erişebileceğini belirleyin. JT Forum ekleri web kökünün dışında saklar ve her indirmede yetkiyi kontrol eder.
+- **Forumu Atum’dan yönetin.** Bildirimleri inceleyin, konuları sabitleyin veya kilitleyin, yanıtları gizleyin ve çözümü işaretleyin. Form metinlerini ve bildirim nedenlerini **Seçenekler → İçerik bildirimleri** bölümünden düzenleyin.
+- **Görünümü özelleştirin.** Açık veya koyu temayı seçin, kategorileri öne çıkarın ve kenar çubuğunu ayarlayın. Türkçe ve İngilizce çeviriler pakete dahildir.
+
+## Test sitesinde kurulum
+
+> [!IMPORTANT]
+> **1.0.1 bir inceleme sürümüdür.** Kurulum paketi henüz bu depoda yayımlanmadı. GitHub’daki **Code → Download ZIP** seçeneğiyle indirilen arşiv Joomla’ya kurulamaz.
+
+Elinizde `pkg_jtforum-1.0.1.zip` varsa paketi Joomla 6 ve PHP 8.3–8.5 kullanan bir test sitesinde deneyebilirsiniz. En az Joomla 6.2.2 gerekir.
+
+1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
+2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
+3. **Bileşenler → JT Forum** altında bir kategori oluşturup yayımlayın. Kimlerin okuyabileceğini ve mesaj yazabileceğini belirleyin.
+4. Forum için bir menü öğesi ekleyin. Kategoriyi misafir olarak kontrol edin, ardından üye hesabıyla oturum açıp bir soru sorun.
+
+Dosya yükleme ve e-posta bildirimleri ilk kurulumda kapalıdır.
+
+## Geri bildirim ve lisans
+
+[Hata bildirin veya özellik önerin](https://github.com/joomtheme/JT-Forum/issues). Hata bildiriminde Joomla ve PHP sürümlerinizi, sorunu tekrarlamak için izlediğiniz adımları, beklediğiniz sonucu ve karşılaştığınız durumu belirtin.
+
+JT Forum, [GNU Genel Kamu Lisansı’nın 2.0 veya sonraki bir sürümü](LICENSE) kapsamında sunulur.

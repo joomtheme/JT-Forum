@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" role="img" aria-labelledby="title">
+  <title id="title">JT Forum</title>
+  <path fill="#168572" d="M34 20h27a15 15 0 0 1 15 15v39L61 64H34a15 15 0 0 1-15-15V35a15 15 0 0 1 15-15Z"/>
+  <path fill="#175793" stroke="#fff" stroke-width="3" d="M19 5h29a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H22L4 67V20A15 15 0 0 1 19 5Z"/>
+  <path d="M26 20v14a6 6 0 0 1-12 0m22-14h16m-8 0v20" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+</svg>
