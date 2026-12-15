@@ -6,6 +6,7 @@
  * @license     GNU General Public License version 2 or later; see LICENSE
  */
 
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScriptInterface;
 use Joomla\CMS\Language\Text;
@@ -20,8 +21,17 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
 
     public function preflight(string $type, InstallerAdapter $adapter): bool
     {
-        return $type === 'uninstall'
-            || (version_compare(PHP_VERSION, '8.3.0', '>=') && version_compare(JVERSION, '6.2.2', '>='));
+        if ($type === 'uninstall') {
+            if ((int) ComponentHelper::getParams('com_jtforum')->get('allow_uninstall', 0) !== 1) {
+                Log::add(Text::_('PKG_JTFORUM_PROTECTED'), Log::WARNING, 'jerror');
+
+                return false;
+            }
+
+            return true;
+        }
+
+        return (version_compare(PHP_VERSION, '8.3.0', '>=') && version_compare(JVERSION, '6.2.2', '>='));
     }
 
     public function install(InstallerAdapter $adapter): bool

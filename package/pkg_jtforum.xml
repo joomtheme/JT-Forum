@@ -8,7 +8,7 @@
     <license>GPL-2.0-or-later</license>
     <authorEmail>info@joomlatr.org</authorEmail>
     <authorUrl>https://joomlatr.org</authorUrl>
-    <version>1.0.20</version>
+    <version>1.0.21</version>
     <description>PKG_JTFORUM_XML_DESCRIPTION</description>
     <blockChildUninstall>true</blockChildUninstall>
     <scriptfile>script.php</scriptfile>

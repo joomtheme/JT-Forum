@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Run only with a new jtqa database and fresh, extracted Joomla.
+set -euo pipefail
+cms=$(realpath "${1:?Joomla root}")
+[[ ${PGDATABASE:?} == jtqa* ]]
+test -f "$cms/installation/joomla.php"
+test ! -e "$cms/configuration.php"
+php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester \
+  --admin-username=jtadmin --admin-password="$(openssl rand -hex 16)" --admin-email=test@example.org \
+  --db-type=pgsql --db-host="$PGHOST" --db-user="$PGUSER" --db-name="$PGDATABASE" \
+  --db-prefix=jt_ --db-pass="$PGPASSWORD"
+mkdir -p "$cms/language/tr-TR" "$cms/administrator/language/tr-TR"
+cp tests/langmetadata.xml "$cms/language/tr-TR/"
+php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.0.21.zip"
+psql -X -f tests/fixture.sql
+php "$cms/cli/joomla.php" config:set live_site=http://127.0.0.1:9101 sef=0 mailer=smtp smtphost=127.0.0.1 smtpport=1026 smtpsecure=none
+export JT_PASSWORD="$(openssl rand -hex 16)"
+php "$cms/cli/joomla.php" user:reset-password --username=qa1 --password="$JT_PASSWORD" -n
+python3 tests/integration.py "$cms"
+php "$cms/cli/joomla.php" finder:index -n
+php -S 127.0.0.1:9101 -t "$cms" >"$cms/tmp/http.log" 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true' EXIT
+sleep 1
+kill -0 "$pid"
+for engine in ${JT_BROWSERS:-chromium}; do
+    JT_BROWSER="$engine" python3 tests/browser.py
+done
+python3 tests/gallery.py
+bash tests/recovery.sh "$cms"

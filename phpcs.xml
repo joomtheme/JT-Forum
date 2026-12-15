@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="JT Forum">
+    <rule ref="./vendor/joomla/coding-standards/Joomla"/>
+    <arg name="extensions" value="php"/>
+    <file>site</file>
+    <file>admin</file>
+    <file>plugins</file>
+    <file>package</file>
+    <file>script.php</file>
+</ruleset>

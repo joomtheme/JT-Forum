@@ -1,0 +1,31 @@
+# Release checks / Sürüm kontrolleri
+
+Use only disposable installations with the jt_ prefix. Never point these tests at production. Use the verified Joomla 6.2.2 archive in .github/workflows/quality.yml. Run from the repository root with PHP 8.3–8.5, Python 3, Node, Composer and PostgreSQL client tools. The GitHub workflow is the executable reference for runner preparation and the MySQL matrix.
+
+Yalnızca jt_ ön ekli, silinebilir test kurulumları kullanın. Canlı site üzerinde çalıştırmayın. İş akışında özeti doğrulanan Joomla 6.2.2 arşivini kullanın. Depo kökünde PHP 8.3–8.5, Python 3, Node, Composer ve PostgreSQL istemci araçları gerekir. GitHub iş akışı MySQL testlerini ve ortam hazırlığını da gösterir.
+
+```sh
+composer install --no-plugins
+python3 tools/build.py
+python3 tests/check.py
+php tests/permissions.php /path/to/cms
+JT_CMS=/path/to/cms vendor/bin/phpstan analyse --memory-limit=1G
+vendor/bin/phpcs --report=summary
+(cd dist && sha256sum -c pkg_jtforum-1.0.21.zip.sha256)
+```
+
+Set PGHOST, PGUSER, PGPASSWORD and PGDATABASE for each new empty database. Extract Joomla separately for each run. The integration user needs CREATEDB for the restore check. Use a virtual environment for Python. The SMTP capture uses loopback port 1026 only. Port 9101 must be free. JT_EXECUTABLE can specify local Chromium for a single-engine run. JT_AXE may point to axe.min.js.
+
+Her çalıştırmada ayrı boş veritabanı için PGHOST, PGUSER, PGPASSWORD ve PGDATABASE tanımlayın. Joomla’yı ayrı dizinlere çıkarın. Geri yükleme denemesi için CREATEDB izni gerekir. Python sanal ortamı kullanın. Test postaları yalnızca yerel 1026 portunda yakalanır. 9101 portu boş olmalıdır. Tek tarayıcı testinde JT_EXECUTABLE yerel Chromium yolunu, JT_AXE ise axe.min.js yolunu gösterebilir.
+
+```sh
+PGDATABASE=jtqa_old bash tests/lifecycle.sh /tmp/old 1.0.1
+PGDATABASE=jtqa_previous bash tests/lifecycle.sh /tmp/previous 1.0.20
+pip install playwright aiosmtpd==1.4.6
+python -m playwright install --with-deps chromium firefox webkit
+PGDATABASE=jtqa_ci JT_BROWSERS="chromium firefox webkit" bash tests/site.sh /tmp/qa
+```
+
+The fixture provides Turkish metadata for JT Forum translations only. The gallery test uses Chromium. See PERFORMANCE.md for the synthetic data and BACKUP-RESTORE.md before any upgrade. Delete disposable databases and protected backup directories after testing according to your retention policy.
+
+Test verileri yalnızca JT Forum çevirileri için Türkçe dil bilgisi içerir. Galeri testi Chromium kullanır. Yapay veriler için PERFORMANCE.md, yükseltmeden önce BACKUP-RESTORE.md dosyasına bakın. Deneme veritabanlarını ve korumalı yedekleri saklama politikanıza göre temizleyin.

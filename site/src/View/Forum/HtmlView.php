@@ -8,6 +8,9 @@
 
 namespace JoomlaTR\Component\JtForum\Site\View\Forum;
 
+use Joomla\CMS\Access\Access;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -20,6 +23,8 @@ use JoomlaTR\Component\JtForum\Administrator\Helper\AttachmentPolicy;
  */
 final class HtmlView extends BaseHtmlView
 {
+    protected string $guestLogin = '';
+    protected string $guestRegister = '';
     protected array $categories = [];
     protected ?array $selectedCategory = null;
     protected array $stats = [];
@@ -170,6 +175,10 @@ final class HtmlView extends BaseHtmlView
             );
         }
 
+        if ($this->getCurrentUser()->guest) {
+            $this->prepareInvitation();
+        }
+
         $document = $this->getDocument();
         $document->getWebAssetManager()->useStyle('com_jtforum.frontend')->useScript('com_jtforum.navigation');
         if ($this->discussionForm !== null) {
@@ -199,6 +208,35 @@ final class HtmlView extends BaseHtmlView
         }
 
         parent::display($tpl);
+    }
+
+    /** Predict participation for the default member group. Writes still use the actual identity. */
+    private function prepareInvitation(): void
+    {
+        $reply = $this->topic !== null;
+        $params = ComponentHelper::getParams('com_jtforum');
+        if (!$params->get($reply ? 'guest_discussion' : 'guest_login', 1) || !empty($this->topic['locked'])) {
+            return;
+        }
+
+        $users = ComponentHelper::getParams('com_users');
+        $group = (int) $users->get('new_usertype', 2);
+        $action = $reply ? 'forum.reply.create' : 'forum.topic.create';
+        $categories = $this->selectedCategory ? [$this->selectedCategory] : $this->categories;
+
+        foreach ($categories as $category) {
+            if (!Access::checkGroup($group, $action, 'com_jtforum.category.' . $category['id'])) {
+                continue;
+            }
+
+            $return = Uri::getInstance()->toString(['scheme', 'host', 'port', 'path', 'query']);
+            $this->guestLogin = Route::_('index.php?option=com_users&view=login&return=' . rawurlencode(base64_encode($return)), false);
+            if ($reply && $params->get('guest_register', 1) && $users->get('allowUserRegistration', 0)) {
+                $this->guestRegister = Route::_('index.php?option=com_users&view=registration', false);
+            }
+
+            break;
+        }
     }
 
     /** Exclude the pagination lookahead row before loading related records. */

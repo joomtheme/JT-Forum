@@ -74,7 +74,7 @@ $appearance = $params->get('appearance', 'auto');
         </details>
         <?php endif; ?>
 
-        <section class="jtforum-content" aria-labelledby="jtforum-section-title">
+        <div class="jtforum-content">
             <div class="jtforum-tools">
                 <?php if ($showSearch) : ?>
                     <form class="jtforum-search input-group" role="search" action="<?php echo Route::_('index.php'); ?>" method="get">
@@ -85,7 +85,12 @@ $appearance = $params->get('appearance', 'auto');
                         <button class="btn btn-primary" type="submit"><span class="icon-search" aria-hidden="true"></span> <?php echo Text::_('JSEARCH_FILTER_SUBMIT'); ?></button>
                     </form>
                 <?php endif; ?>
-                <?php if ($this->postingCategories) : ?>
+                <?php if ($this->guestLogin && !$this->topic) : ?>
+                    <a class="jtforum-invite jtforum-ask" href="<?php echo $this->escape($this->guestLogin); ?>">
+                        <span class="icon-lock" aria-hidden="true"></span>
+                        <?php echo $label('login_to_ask'); ?>
+                    </a>
+                <?php elseif ($this->postingCategories) : ?>
                     <details class="jtforum-create">
                         <summary class="btn btn-primary"><span class="icon-plus" aria-hidden="true"></span> <?php echo $label('new_topic'); ?></summary>
                         <p class="mt-2"><?php echo $label('select_category'); ?></p>
@@ -153,6 +158,6 @@ $appearance = $params->get('appearance', 'auto');
                     <?php echo $this->loadTemplate('discussions'); ?>
                 </div>
             <?php endif; ?>
-        </section>
+        </div>
     </div>
 </div>

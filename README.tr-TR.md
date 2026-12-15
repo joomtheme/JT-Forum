@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.20 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.0.21 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.20.zip"><strong>JT Forum 1.0.20 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.21.zip"><strong>JT Forum 1.0.21 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
 </p>
 
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
@@ -37,9 +37,9 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]
-> **1.0.20 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
+> **1.0.21 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
 
-[`pkg_jtforum-1.0.20.zip`](dist/pkg_jtforum-1.0.20.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.20.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
+[`pkg_jtforum-1.0.21.zip`](dist/pkg_jtforum-1.0.21.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.21.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
 
 1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
 2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
@@ -48,9 +48,13 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 
 Dosya yükleme ve e-posta bildirimleri ilk kurulumda kapalıdır.
 
-## 1.0.1’den doğrudan güncelleme
+## Ziyaretçi davetleri
 
-Veritabanını, site dosyalarını ve özel ek dizinini yedekleyin. Test kopyasında aynı paket yükleme adımlarını izleyin. Ara sürüm gerekmez. **Paketi kaldırmayın. Kaldırma işlemi forum tablolarını siler.** Şema sürümünü (1.0.20), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
+Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak için giriş yapın** kartı görünür. Yanıt yazılabilen açık konuların altında tek bir katılım daveti bulunur. Girişten sonra aynı sayfaya dönülür. **Seçenekler → Görünüm** altında kartı, tartışma davetini ve üyelik bağlantısını ayrı ayrı kapatabilirsiniz. Üçü de başlangıçta açıktır. Joomla üyeliğe izin vermiyorsa kayıt bağlantısı gösterilmez. Özel üyelik grupları kullanıyorsanız Joomla’nın yeni kullanıcı grubunun kategori izinlerini kontrol edin.
+
+## 1.0.1 veya 1.0.20 sürümünden doğrudan güncelleme
+
+Veritabanını, site dosyalarını ve özel ek dizinini yedekleyin. Test kopyasında aynı paket yükleme adımlarını izleyin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.0.21’de kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Şema sürümünü (1.0.21), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
 
 ## Eklentiler ve sorun giderme
 
@@ -69,3 +73,5 @@ Güncelleme eklenti durumlarını korur. İçerik korumasını açık tutun. Gö
 [Hata bildirin veya özellik önerin](https://github.com/joomtheme/JT-Forum/issues). Hata bildiriminde Joomla ve PHP sürümlerinizi, sorunu tekrarlamak için izlediğiniz adımları, beklediğiniz sonucu ve karşılaştığınız durumu belirtin.
 
 JT Forum, [GNU Genel Kamu Lisansı’nın 2.0 veya sonraki bir sürümü](LICENSE) kapsamında sunulur.
+
+[Yedekleme ve kurtarma](docs/BACKUP-RESTORE.md) · [Test rehberi](docs/TESTING.md) · [Kalite raporu](docs/QUALITY-REPORT.md)

@@ -659,3 +659,55 @@
 }
 .jtforum-frontend .jtforum-message h2 { font-size: 1.4em; }
 .jtforum-frontend .jtforum-rail:has(> .jtforum-contents[hidden]:only-child) { display: none; }
+
+.jtforum-frontend .jtforum-invite {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: .8rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--jtforum-accent) 60%, var(--jtforum-paper));
+    border-radius: var(--jtforum-radius, .75rem);
+    background: var(--jtforum-soft);
+    color: var(--jtforum-ink);
+}
+.jtforum-frontend .jtforum-ask {
+    padding: .45rem .95rem;
+    font-weight: 650;
+    line-height: 1.35;
+}
+.jtforum-frontend .jtforum-ask .icon-lock {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: var(--jtforum-paper);
+    background: var(--jtforum-accent);
+}
+.jtforum-frontend .jtforum-ask:hover {
+    border-color: var(--jtforum-accent);
+    background: color-mix(in srgb, var(--jtforum-accent) 15%, var(--jtforum-paper));
+}
+.jtforum-frontend :is(.jtforum-ask, .jtforum-join a):focus-visible {
+    outline: 3px solid var(--jtforum-accent);
+    outline-offset: 3px;
+}
+.jtforum-frontend .jtforum-join {
+    margin-block-start: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 1.25rem;
+}
+.jtforum-frontend .jtforum-join .btn {
+    padding: .65rem 1rem;
+    color: var(--jtforum-accent);
+    border-color: var(--jtforum-accent);
+}
+.jtforum-frontend .jtforum-join :is(.btn-primary, .btn:hover) {
+    color: var(--jtforum-paper);
+    background: var(--jtforum-accent);
+}
+@media (max-width: 575px) {
+    .jtforum-frontend .jtforum-ask { width: 100%; }
+}

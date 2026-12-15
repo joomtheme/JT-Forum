@@ -1,5 +1,22 @@
 # Sürüm geçmişi
 
+## [1.0.21] - 2026-12-15
+
+### Eklenenler
+- Ziyaretçiler için kategori yetkilerini dikkate alan giriş kartı ve konu altı katılım daveti. Görünüm seçeneklerinden her davet ve kayıt bağlantısı ayrı ayrı yönetilebilir.
+- Gerçek Joomla kurulumları için izin, tarayıcı, eş zamanlı işlem, SMTP, yedekten dönüş ve ölçek testleri. PHPStan ve Joomla kod standardı raporu.
+
+### Değişenler
+- Paket ve bileşen kaldırma işlemleri varsayılan olarak engellenir. Yalnızca yedek doğrulandıktan sonra kalıcı silmeye açıkça izin verilmelidir. Güncelleme için bu ayarı açmayın.
+- Joomla’nın giriş ekranı kullanıcıyı konunun veya kategorinin bulunduğu sayfaya döndürür.
+
+### Düzeltmeler
+- Ekran okuyucuların konu içeriği için aynı adla iki bölge duyurmasına yol açan iç içe etiketler düzeltildi.
+- Paket açıklamasındaki eski önizleme ibaresi kaldırıldı.
+
+### Performans
+- Geniş konu listelerinde yanıt sayısı ve son yanıt zamanı tek gruplama işlemiyle hesaplanıyor.
+
 ## [1.0.20] - 2026-12-15
 
 ### Eklenenler
