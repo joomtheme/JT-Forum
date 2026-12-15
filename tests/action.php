@@ -27,7 +27,13 @@ $args = json_decode($argv[4] ?? '[]', true, 512, JSON_THROW_ON_ERROR);
 $start = hrtime(true);
 $count = $db->getCount();
 try {
-    if (in_array($method, ['export', 'remove'], true)) {
+    if ($method === 'deleted') {
+        $event = new Joomla\CMS\Event\User\AfterDeleteEvent('onUserAfterDelete', [
+            'subject' => ['id' => (int) $id], 'deletingResult' => true,
+        ]);
+        $app->bootPlugin('jtforum', 'user')->deleted($event);
+        $result = true;
+    } elseif (in_array($method, ['export', 'remove'], true)) {
         $plugin = $app->bootPlugin('jtforum', 'privacy');
         $args = ['subject' => new RequestTable($db), 'user' => $user];
         if ($method === 'export') {

@@ -107,4 +107,15 @@ reply = act(9007, 'createReply', t, {'body': 'Erasure'})
 assert act(9007, 'export') > 0
 act(9007, 'remove')
 assert sql(f"SELECT user_id FROM jt_jtforum_posts WHERE id={int(reply['id'])}") == '0'
-print('Integration passed')
+# Exercise the successful Joomla user-deletion callback without deleting a Joomla account.
+reply = act(9008, 'createReply', t, {'body': 'Account removal'})
+assert act(9008, 'deleted')
+assert sql(f"SELECT user_id FROM jt_jtforum_posts WHERE id={int(reply['id'])}") == '0'
+results = race((9004, 'moderate', t, 0, 'lock'), (9002, 'createReply', t, {'body': 'Lock race'}))
+assert sql(f"SELECT locked FROM jt_jtforum_topics WHERE id={t}") == '1'
+assert sql(f"SELECT count(*) FROM jt_jtforum_posts WHERE topic_id={t} AND body LIKE '%Lock race%'") == ('0' if results[1] == 'denied' else '1')
+act(9004, 'moderate', t, 0, 'unlock')
+race(*[(9001, 'editMessage', t, 0, {'title': title, 'body': title}) for title in ['Variant A', 'Variant B']])
+title, body = sql(f'SELECT title, body FROM jt_jtforum_topics WHERE id={t}').split('|')
+assert title in ('Variant A', 'Variant B') and title in body
+print('Concurrent moderation and edit checks passed')
