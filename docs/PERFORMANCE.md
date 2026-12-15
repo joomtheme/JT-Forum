@@ -56,3 +56,35 @@ Büyük test sitesini SEF kapalıyken 127.0.0.1:9110 adresinde çalıştırın. 
 With the disposable jtbench database selected in PGDATABASE, configure Joomla SMTP at 127.0.0.1 port 1026 without authentication or TLS, then run `python3 tests/mail_batch.py /path/to/cms`. This modifies the test ACL, enables mail and consumes a batch. A single batch from 100,000 pending entries delivered 50 individual messages to the loopback sink in 3,040.38 ms with 611 database calls and 14,975,888 peak PHP bytes. This is not an end-to-end throughput forecast.
 
 PGDATABASE ile geçici jtbench veritabanını seçin. Joomla SMTP ayarını yalnızca yerel 127.0.0.1 adresinde 1026 portuna, kimlik doğrulama ve TLS olmadan yapılandırın. Test izinleri değiştirir, postayı açar ve bir grup iletiyi işler. 100.000 bekleyen kayıttan 50 ayrı ileti yerel yakalayıcıya 3.040,38 ms içinde teslim edildi. 611 veritabanı çağrısı ve 14.975.888 bayt PHP bellek zirvesi ölçüldü. Bu sonuç canlı sunucu kapasitesini göstermez.
+
+## 1.0.22 vs v1.0.21
+
+Joomla 6.2.2, PHP 8.4.27, PostgreSQL 17.12, same local socket and 100,000-topic scale database above, same PHP development server on loopback, SEF off. The two Joomla trees had identical settings. The 1.0.22 measurements used the final PHP queries before the last CSS-only visibility and contrast adjustments. Four rounds alternated version order (AB, BA, AB, BA). Run these commands per version in each round, with the matching installation served at 127.0.0.1:9110 for HTTP.
+
+Aynı makinede aynı ayarlarla iki Joomla kurulumu ve yukarıdaki 100.000 konu, 1.000.000 yanıt içeren PostgreSQL veritabanı kullanıldı. Son CSS düzenlemelerinden önce ölçülen PHP sorguları yayımlananlarla aynıdır. Sürüm sırası dört turda dönüşümlü olarak değiştirildi. Her turda ilgili kurulumu aşağıdaki komutlarla ölçün.
+
+```sh
+php tests/benchmark.php /path/to/cms 3 home
+php tests/benchmark.php /path/to/cms 25 first last
+python3 tests/latency.py home solution
+```
+
+Discard one warm-up per case per round. Pool the remaining samples per version. Medians in ms, nearest-rank P95/P99 for the 100-sample cases. HTTP includes template output without subresources. SQL is the Joomla DebugMonitor interval. Model times do not include HTTP.
+
+Her tur ve işlemde bir ısınma ölçümü dışarıda bırakıldı. Kalan ölçümler sürüm bazında birleştirildi. Süreler milisaniye cinsinden ortancalardır. 100 örnekli ölçümlerde P95 ve P99 için en yakın sıra yöntemi kullanıldı. HTTP, bağımlı dosyalar hariç şablonu içerir. SQL sütunları Joomla DebugMonitor süreleridir.
+
+| Case | n | Queries | SQL 21 → 22 | P50 21 → 22 | Δ ms | Δ % | P95 21 → 22 | P99 21 → 22 |
+|---|---:|---:|---|---|---:|---:|---|---|
+| Home model | 12 | 2 | 2106.709 → 1689.302 | 2117.294 → 1694.604 | -422.690 | -19.96 | — | — |
+| First model | 100 | 4 | 5.104 → 4.348 | 6.733 → 6.513 | -0.220 | -3.27 | 15.909 → 18.188 | 20.406 → 21.594 |
+| Last model | 100 | 4 | 12.508 → 5.432 | 14.736 → 6.320 | -8.416 | -57.11 | 32.248 → 19.256 | 44.282 → 26.716 |
+| Home HTTP | 20 | — | — | 2141.16 → 2097.21 | -43.95 | -2.05 | — | — |
+| Solution HTTP | 20 | — | — | 309.31 → 282.17 | -27.14 | -8.77 | — | — |
+
+Peak model PHP bytes were 8,085,640 and 8,082,360. Home HTTP samples ranged from 1494.97–3383.08 to 1182.80–6586.12 ms. The difference in HTTP medians is small relative to this noise. First-page tail latency rose. No production throughput claim follows.
+
+The old plan sorted 10,000 rows including bodies to skip 9,950. A trial joining a page of IDs back to the posts table was inconsistent in the full model and was discarded. The selected query finds the preceding published ID in the existing topic/state/id index, then fetches the next 51 published rows. It still traverses skipped index entries. The homepage query avoids COUNT(DISTINCT) over joined replies by counting published topics and replies separately in one SQL statement. Broad activity sorting still reads a large number of rows.
+
+Modelde PHP bellek zirvesi 8.085.640 ve 8.082.360 bayttı. Ana sayfanın HTTP süreleri sırasıyla 1.494,97–3.383,08 ve 1.182,80–6.586,12 ms aralığındaydı. Ortancalar arasındaki fark dalgalanmaya göre küçüktür. İlk sayfanın P95 ve P99 değerleri yükseldi. Canlı trafik kapasitesi ölçülmedi.
+
+Eski plan 9.950 satırı geçmek için gövdeleriyle birlikte 10.000 satır sıralıyordu. Kimlikleri tekrar tabloyla birleştiren ilk deneme modelde tutarlı sonuç vermedi. Seçilen sorgu mevcut indeksten sayfanın öncesindeki son yayımlanmış yanıt kimliğini bulur, ardından en fazla 51 görünür yanıtı getirir. Atlanan indeks kayıtları hâlâ taranır. Ana sayfada konu ve yanıtlar aynı SQL komutu içinde ayrı sayılır. Geniş etkinlik sıralamalarının maliyeti hâlâ yüksektir.

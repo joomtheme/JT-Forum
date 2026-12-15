@@ -87,6 +87,11 @@ with sync_playwright() as pw:
         visit('&catid=91', 0)
         visit('&topicid=2', 0)
         assert not page.locator('.jtforum-timeline').count()
+        assert not page.locator('.jtforum-rail').is_visible()
+        setting('show_contents', 0)
+        visit('&topicid=2', 0)
+        assert not page.locator('.jtforum-rail').is_visible()
+        setting('show_contents', 1)
         for theme in ('light', 'dark'):
             setting('appearance', theme)
             for width in (320, 390, 1440):

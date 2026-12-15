@@ -691,7 +691,7 @@
     color: inherit;
 }
 .jtforum-frontend .jtforum-message h2 { font-size: 1.4em; }
-.jtforum-frontend .jtforum-rail:has(> .jtforum-contents[hidden]:only-child) { display: none; }
+.jtforum-frontend .jtforum-rail:not(:has(> :not([hidden]))) { display: none; }
 
 .jtforum-frontend .jtforum-invite {
     display: flex;
