@@ -27,7 +27,13 @@ $args = json_decode($argv[4] ?? '[]', true, 512, JSON_THROW_ON_ERROR);
 $start = hrtime(true);
 $count = $db->getCount();
 try {
-    if ($method === 'deleted') {
+    if ($method === 'revision') {
+        [$topic, $reply] = $args;
+        $message = $reply
+            ? $db->setQuery('SELECT id, body, body_format FROM #__jtforum_posts WHERE id = ' . (int) $reply)->loadAssoc()
+            : $model->getTopic($topic, $model->getCategories());
+        $result = $model->editRevision($message);
+    } elseif ($method === 'deleted') {
         $event = new Joomla\CMS\Event\User\AfterDeleteEvent('onUserAfterDelete', [
             'subject' => ['id' => (int) $id], 'deletingResult' => true,
         ]);
@@ -51,6 +57,11 @@ try {
         throw new InvalidArgumentException('Unknown action');
     }
     echo json_encode([$result, (hrtime(true) - $start) / 1e6, $db->getCount() - $count, memory_get_peak_usage()]), PHP_EOL;
+} catch (InvalidArgumentException $error) {
+    if ($method !== 'editMessage' || $error->getMessage() !== Joomla\CMS\Language\Text::_('COM_JTFORUM_EDIT_CONFLICT')) {
+        throw $error;
+    }
+    echo json_encode(['conflict']), PHP_EOL;
 } catch (RuntimeException $error) {
     if (in_array($error->getCode(), [403, 404], true)) {
         echo json_encode(['denied', $error->getCode()]), PHP_EOL;

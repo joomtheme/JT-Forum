@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.21 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.0.22 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.21.zip"><strong>JT Forum 1.0.21 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.22.zip"><strong>JT Forum 1.0.22 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
 </p>
 
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
@@ -24,7 +24,7 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 
 ## Üyeler için
 
-- **Konu bulun.** Kategorilere ve Joomla etiketlerine göz atın. Çözülen veya çözüm bekleyen konuları filtreleyin. Joomla Akıllı Arama ile herkese açık konu başlıklarını tarayın.
+- **Konu bulun.** Kategorilere ve Joomla etiketlerine göz atın. Çözülen veya çözüm bekleyen konuları filtreleyin. Joomla Akıllı Arama ile site genelinde arama yapın. “Arama neleri kapsar?” bölümünde dizin kurallarını görebilirsiniz. Forumdan yalnızca kategori yolu herkese ve tüm dillere açık olan yayımlanmış konu başlıkları dizine eklenir. Mesajlar ve ekler kapsam dışıdır.
 - **Tartışmaları takip edin.** Tek bir konuyu veya tüm kategoriyi takip edebilirsiniz. E-posta bildirimlerini ayrıca açabilirsiniz.
 - **Çözüm paylaşın.** Yanıtınızı biçimlendirin, dosya ekleyin ve galerideki görseller arasında klavyeyle gezinin.
 
@@ -37,9 +37,9 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]
-> **1.0.21 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
+> **1.0.22 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
 
-[`pkg_jtforum-1.0.21.zip`](dist/pkg_jtforum-1.0.21.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.21.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
+[`pkg_jtforum-1.0.22.zip`](dist/pkg_jtforum-1.0.22.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.22.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
 
 1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
 2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
@@ -52,9 +52,13 @@ Dosya yükleme ve e-posta bildirimleri ilk kurulumda kapalıdır.
 
 Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak için giriş yapın** kartı görünür. Yanıt yazılabilen açık konuların altında tek bir katılım daveti bulunur. Girişten sonra aynı sayfaya dönülür. **Seçenekler → Görünüm** altında kartı, tartışma davetini ve üyelik bağlantısını ayrı ayrı kapatabilirsiniz. Üçü de başlangıçta açıktır. Joomla üyeliğe izin vermiyorsa kayıt bağlantısı gösterilmez. Özel üyelik grupları kullanıyorsanız Joomla’nın yeni kullanıcı grubunun kategori izinlerini kontrol edin.
 
-## 1.0.1 veya 1.0.20 sürümünden doğrudan güncelleme
+### Güvenli düzenleme
 
-Veritabanını, site dosyalarını ve özel ek dizinini yedekleyin. Test kopyasında aynı paket yükleme adımlarını izleyin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.0.21’de kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Şema sürümünü (1.0.21), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
+Başka bir oturum değişikliği önce kaydederse düzenleyici sizi uyarır ve taslağınızı geri getirir. Yeniden kaydetmeden önce son mesajla karşılaştırın. Özel `default_discussions.php` şablonlarınıza gizli `jform[revision]` alanını ekleyin. Bu alanı içermeyen eski düzenleme formları aynı uyarıyı verir. Tek mesajlı konularda zaman çizelgesi gizlenir. Uzun konularda zaman çizelgesi ve çözüm bağlantısı korunur.
+
+## 1.0.1, 1.0.20 veya 1.0.21 sürümünden doğrudan güncelleme
+
+Veritabanını, site dosyalarını ve özel ek dizinini yedekleyin. Test kopyasında aynı paket yükleme adımlarını izleyin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.0.22’de kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Şema sürümünü (1.0.22), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
 
 ## Eklentiler ve sorun giderme
 

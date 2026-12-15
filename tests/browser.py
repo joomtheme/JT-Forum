@@ -39,6 +39,7 @@ def visit(query='', expected=1):
 with sync_playwright() as pw:
     engine = os.getenv('JT_BROWSER', 'chromium')
     browser = getattr(pw, engine).launch(executable_path=os.getenv('JT_EXECUTABLE'))
+    print(f'::notice::{engine} {browser.version}', flush=True)
     page = browser.new_page()
     page.set_default_timeout(8000)
     topic = '&topicid=1&start=50'
@@ -59,9 +60,54 @@ with sync_playwright() as pw:
                         page.add_script_tag(path=os.environ['JT_AXE'])
                         print(name, width, page.evaluate("""async () => (await axe.run('.jtforum-frontend')).violations.map(v => [v.id,v.nodes.length,v.nodes[0].target])"""))
             print(engine, width, 'OK', flush=True)
+        visit('')
+        field = page.get_by_role('searchbox', name='Search the site')
+        assert field.get_attribute('placeholder') == 'Search the site'
+        help_text = page.locator('.jtforum-search-help p')
+        assert not help_text.is_visible()
+        summary = page.locator('.jtforum-search-help summary')
+        summary.press('Enter')
+        assert help_text.is_visible()
+        summary.press('Space')
+        assert not help_text.is_visible()
+        field.fill('Joomla')
+        field.press('Enter')
+        page.wait_for_selector('#search-results')
+        results = page.locator('#search-results').inner_text()
+        assert 'Joomla article fixture' in results and 'çok dilli' in results, results
+        visit('&topicid=1')
+        page.locator('.jtforum-rail .jtforum-answer').click()
+        page.wait_for_url('**/*#jtforum-post-52')
+        assert 'start=50' in page.url and page.locator('#jtforum-post-52').count()
+        page.locator('.jtforum-timeline a').first.click()
+        page.wait_for_url('**/*#jtforum-post-0')
+        page.locator('.jtforum-timeline a').last.click()
+        page.wait_for_url('**/*#jtforum-post-53')
         visit('&catid=90')
         visit('&catid=91', 0)
         visit('&topicid=2', 0)
+        assert not page.locator('.jtforum-timeline').count()
+        assert not page.locator('.jtforum-rail').is_visible()
+        setting('show_contents', 0)
+        visit('&topicid=2', 0)
+        assert not page.locator('.jtforum-rail').is_visible()
+        setting('show_contents', 1)
+        for theme in ('light', 'dark'):
+            setting('appearance', theme)
+            for width in (320, 390, 1440):
+                page.set_viewport_size({'width': width, 'height': 880})
+                visit('&topicid=2', 0)
+                drawer = page.locator('.jtforum-drawer')
+                assert page.locator('.jtforum-frontend').get_attribute('data-bs-theme') == theme
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                if theme == 'dark':
+                    stamp = page.locator('.jtforum-author .text-body-secondary').first
+                    assert stamp.evaluate('el => getComputedStyle(el).color') == 'rgb(196, 207, 223)'
+                if width == 390 or width == 1440:
+                    page.locator('.jtforum-layout').screenshot(path=out / f'{engine}-{theme}-single-{width}.png')
+                drawer.locator('summary').first.press('Enter')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                drawer.locator('summary').first.press('Enter')
         sql('UPDATE jt_jtforum_topics SET locked=1 WHERE id=1')
         visit(topic, 0)
         sql('UPDATE jt_jtforum_topics SET locked=0 WHERE id=1')

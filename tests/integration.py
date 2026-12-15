@@ -47,7 +47,10 @@ assert act(9006, 'canPost', 90, 'forum.reply.create') is False
 assert act(9003, 'createTopic', 91, {'title': 'News', 'body': 'Test'}) == 'denied'
 t = act(9001, 'createTopic', 90, {'title': 'İlk konu', 'body': 'Merhaba'})
 assert isinstance(t, int)
-act(9001, 'editMessage', t, 0, {'title': 'Güncel konu', 'body': 'Merhaba dünya'})
+revision = act(9001, 'revision', t, 0)
+assert act(9001, 'editMessage', t, 0, {'title': 'Güncel konu', 'body': 'Merhaba dünya', 'revision': revision}) is None
+assert act(9001, 'editMessage', t, 0, {'title': 'Lost', 'body': 'Stale', 'revision': revision}) == 'conflict'
+assert act(9001, 'editMessage', t, 0, {'title': 'Lost', 'body': 'Missing revision'}) == 'conflict'
 assert sql(f'SELECT title FROM jt_jtforum_topics WHERE id={t}') == 'Güncel konu'
 assert act(9003, 'editMessage', t, 0, {}) == 'denied'
 assert act(9003, 'moderate', t, 0, 'lock') == 'denied'
@@ -55,7 +58,9 @@ replies = race(*[(u, 'createReply', t, {'body': f'Yanıt {u}'}) for u in range(9
 p, q = [int(r['id']) for r in replies[1:3]]
 assert sorted(r['offset'] for r in replies) == [0]*5
 assert sql(f'SELECT count(*) FROM jt_jtforum_posts WHERE topic_id={t}') == '5'
-act(9002, 'editMessage', t, p, {'body': 'Düzenlendi'})
+revision = act(9002, 'revision', t, p)
+assert act(9002, 'editMessage', t, p, {'body': 'Düzenlendi', 'revision': revision}) is None
+assert act(9002, 'editMessage', t, p, {'body': 'Stale', 'revision': revision}) == 'conflict'
 assert 'Düzenlendi' in sql(f'SELECT body FROM jt_jtforum_posts WHERE id={p}')
 race((9004, 'moderate', t, p, 'accept'), (9005, 'moderate', t, q, 'accept'))
 assert int(sql(f'SELECT accepted_post_id FROM jt_jtforum_topics WHERE id={t}')) in [p, q]
@@ -115,7 +120,10 @@ results = race((9004, 'moderate', t, 0, 'lock'), (9002, 'createReply', t, {'body
 assert sql(f"SELECT locked FROM jt_jtforum_topics WHERE id={t}") == '1'
 assert sql(f"SELECT count(*) FROM jt_jtforum_posts WHERE topic_id={t} AND body LIKE '%Lock race%'") == ('0' if results[1] == 'denied' else '1')
 act(9004, 'moderate', t, 0, 'unlock')
-race(*[(9001, 'editMessage', t, 0, {'title': title, 'body': title}) for title in ['Variant A', 'Variant B']])
+revision = act(9001, 'revision', t, 0)
+results = race(*[(9001, 'editMessage', t, 0, {'title': title, 'body': title, 'revision': revision})
+                 for title in ['Variant A', 'Variant B']])
+assert results.count(None) == results.count('conflict') == 1
 title, body = sql(f'SELECT title, body FROM jt_jtforum_topics WHERE id={t}').split('|')
 assert title in ('Variant A', 'Variant B') and title in body
 print('Concurrent moderation and edit checks passed')

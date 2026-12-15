@@ -26,7 +26,11 @@ $date = fn (string $value) => $this->escape(HTMLHelper::_('date', $value, Text::
 $label = fn (string $key) => $this->escape(Text::_('COM_JTFORUM_' . $key));
 ?>
 <aside class="jtforum-rail" aria-label="<?php echo $label('TIMELINE'); ?>">
-    <?php if ($params->get('show_timeline', 1)) : ?>
+<?php
+
+if ($total > 1 && $params->get('show_timeline', 1))
+{
+	?>
         <nav class="jtforum-timeline" aria-label="<?php echo $label('TIMELINE'); ?>">
             <a href="<?php echo $link(0, 0); ?>"><?php echo $label('FIRST_POST'); ?>
                 <small><?php echo $date($topic['created']); ?></small>
@@ -45,7 +49,9 @@ $label = fn (string $key) => $this->escape(Text::_('COM_JTFORUM_' . $key));
                 <small><?php echo $date($topic['last_date']); ?></small>
             </a>
         </nav>
-    <?php endif; ?>
+	<?php
+}
+?>
     <?php if ($topic['solution_index'] !== null) : ?>
         <a class="jtforum-answer" href="<?php echo $link($topic['solution_index'], $topic['accepted_post_id']); ?>">
             <span class="icon-check-circle" aria-hidden="true"></span>

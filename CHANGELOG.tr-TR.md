@@ -1,5 +1,20 @@
 # Sürüm geçmişi
 
+## [1.0.22] - 2026-12-15
+
+### Değişenler
+- Site genelinde çalışan Joomla Akıllı Arama için klavyeyle açılabilen kısa bir açıklama eklendi. Forum başlıklarının dizine eklenme ve görünürlük kuralları korundu.
+- Mobil gezinme alanındaki boşluklar azaltıldı. Tek mesajlı konularda zaman çizelgesi gizlenirken varsa içindekiler listesi korundu.
+
+### Düzeltmeler
+- Konu ve yanıt düzenlemelerinde ilk açılan içerik ile kayıt sırasındaki içerik yazma kilidi altında karşılaştırılır. Çakışmada taslak geri yüklenir ve kullanıcı uyarılır. Özel düzenleme şablonlarında gizli sürüm alanı bulunmalıdır.
+
+### Performans
+- Ana sayfada kategori başına konu ve yayımlanmış yanıt sayıları ayrı hesaplanır. İlerleyen sayfalarda mesaj gövdeleri alınmadan önce sayfa sınırı indeksli yanıt kimliğiyle belirlenir.
+
+### Eklenenler
+- İki tarayıcı oturumu, çakışan yanıtlar, makale ve forum arama sonuçları, çözüm bağlantıları, tek mesajlı konu görünümü ve 1.0.21’den doğrudan yükseltme için testler eklendi.
+
 ## [1.0.21] - 2026-12-15
 
 ### Eklenenler

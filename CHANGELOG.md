@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.22] - 2026-12-15
+
+### Changed
+- Site-wide Joomla Smart Search now explains which forum titles are indexed in a keyboard-accessible disclosure. Indexing and access rules are unchanged.
+- Reduced mobile navigation spacing. Single-message topics omit the timeline while retaining any generated table of contents.
+
+### Fixed
+- Topic and reply edits compare the original content revision after acquiring the write lock. A conflict restores the submitted draft and warns the editor. Custom edit overrides must include the hidden revision field.
+
+### Performance
+- Count topics independently of published replies for homepage category totals. Locate later page boundaries by indexed reply ID before fetching bodies.
+
+### Added
+- Regression tests for two browser sessions, conflicting replies, mixed article and topic search results, solution links, single-message layouts and direct upgrades from 1.0.21.
+
 ## [1.0.21] - 2026-12-15
 
 ### Added
