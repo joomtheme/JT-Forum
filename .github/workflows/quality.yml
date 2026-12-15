@@ -49,10 +49,10 @@ jobs:
         if: matrix.php == '8.4'
         run: |
           result=0
-          php -d memory_limit=1G vendor/bin/phpcs --parallel=1 --report=summary > /tmp/standard.log 2>&1 || result=$?
+          php -d memory_limit=1G vendor/bin/phpcs --standard="$PWD/vendor/joomla/coding-standards/Joomla" --extensions=php --parallel=1 admin site package plugins script.php --report=summary > /tmp/standard.log 2>&1 || result=$?
           cat /tmp/standard.log
           if (( result > 0 )); then
-            echo "::warning::$(grep 'A TOTAL OF' /tmp/standard.log || tail -c 400 /tmp/standard.log)"
+            echo "::warning::$(grep 'A TOTAL OF' /tmp/standard.log || head -c 1800 /tmp/standard.log | tr '\n' ' ')"
           fi
           test "$result" -le 2
       - name: Functional, browser and recovery checks
