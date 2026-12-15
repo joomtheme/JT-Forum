@@ -955,14 +955,14 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
         $author = (int) $this->getCurrentUser()->id;
         $query = $this->recipients($topic, $category, $post)
             ->where('user_id <> :author')->bind(':author', $author, ParameterType::INTEGER);
-        foreach ($db->setQuery($query)->loadColumn() as $user) {
-            $row = (object) [
-                'topic_id' => $topic,
-                'post_id' => $post,
-                'user_id' => (int) $user,
-                'next_try' => gmdate('Y-m-d H:i:s'),
-            ];
-            $db->insertObject('#__jtforum_queue', $row);
+        $due = $db->quote(gmdate('Y-m-d H:i:s'));
+        foreach (array_chunk($db->setQuery($query)->loadColumn(), 250) as $users) {
+            $insert = $db->createQuery()->insert($db->quoteName('#__jtforum_queue'))
+                ->columns($db->quoteName(['topic_id', 'post_id', 'user_id', 'next_try']));
+            foreach ($users as $user) {
+                $insert->values(sprintf('%d, %d, %d, %s', $topic, $post, (int) $user, $due));
+            }
+            $db->setQuery($insert)->execute();
         }
     }
 

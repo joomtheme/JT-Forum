@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.1 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.0.20 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip"><strong>JT Forum 1.0.1 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.20.zip"><strong>JT Forum 1.0.20 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
 </p>
 
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
@@ -37,9 +37,9 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]
-> **1.0.1 bir inceleme sürümüdür.** Yalnızca yalıtılmış bir test sitesinde deneyin. GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
+> **1.0.20 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
 
-[`pkg_jtforum-1.0.1.zip`](https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.1.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
+[`pkg_jtforum-1.0.20.zip`](dist/pkg_jtforum-1.0.20.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.20.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
 
 1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
 2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
@@ -47,6 +47,22 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 4. Forum için bir menü öğesi ekleyin. Kategoriyi misafir olarak kontrol edin, ardından üye hesabıyla oturum açıp bir soru sorun.
 
 Dosya yükleme ve e-posta bildirimleri ilk kurulumda kapalıdır.
+
+## 1.0.1’den doğrudan güncelleme
+
+Veritabanını, site dosyalarını ve özel ek dizinini yedekleyin. Test kopyasında aynı paket yükleme adımlarını izleyin. Ara sürüm gerekmez. **Paketi kaldırmayın. Kaldırma işlemi forum tablolarını siler.** Şema sürümünü (1.0.20), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
+
+## Eklentiler ve sorun giderme
+
+- **İçerik** kategori değişikliklerini izler ve kullanımda olan kategorilerin silinmesini engeller.
+- **Akıllı Arama** herkese açık konu başlıklarını dizine ekler. Eksik sonuçlarda erişim düzeylerini kontrol edip dizini yenileyin.
+- **Gizlilik** veri dışa aktarma ve silme taleplerini işler.
+- **Görev** bakım ve bildirim kuyruğunu çalıştırır. E-posta gelmiyorsa zamanlanmış görevi, posta ayarlarını ve üyenin bildirim tercihini kontrol edin.
+- **Kullanıcı** hesap silindiğinde forum verilerini işler.
+
+Güncelleme eklenti durumlarını korur. İçerik korumasını açık tutun. Görünmeyen kategoriler için üst kategorilerin yayın durumunu ve erişim düzeylerini inceleyin.
+
+[Sürüm geçmişi](CHANGELOG.tr-TR.md) · [Katkı ve testler](CONTRIBUTING.md) · [Güvenlik](SECURITY.md)
 
 ## Geri bildirim ve lisans
 

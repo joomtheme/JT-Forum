@@ -41,7 +41,8 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
 
     public function postflight(string $type, InstallerAdapter $adapter): bool
     {
-        if ($type === 'uninstall') {
+        // Preserve the administrator's plugin choices on upgrades.
+        if ($type !== 'install') {
             return true;
         }
         $db = $this->getDatabase();
