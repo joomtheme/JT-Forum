@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.1 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.0.20 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip"><strong>Download JT Forum 1.0.1 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.20.zip"><strong>Download JT Forum 1.0.20 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
 </p>
 
 JT Forum is a free, open-source forum extension for Joomla, built by [Joomla! Türkiye](https://joomlatr.org/). Members use their existing Joomla accounts to ask questions, share answers and follow discussions.
@@ -37,9 +37,9 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 ## Try it on a test site
 
 > [!IMPORTANT]
-> **1.0.1 is a review build for isolated testing.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
+> **Test 1.0.20 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
 
-Download [`pkg_jtforum-1.0.1.zip`](https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.1.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
+Download [`pkg_jtforum-1.0.20.zip`](dist/pkg_jtforum-1.0.20.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.20.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
 
 1. Open **System → Install → Extensions** and upload the package without extracting it.
 2. Under **System → Manage → Extensions**, verify that JT Forum and its five plugins are enabled.
@@ -47,6 +47,22 @@ Download [`pkg_jtforum-1.0.1.zip`](https://raw.githubusercontent.com/joomtheme/J
 4. Add a forum menu item. Check the category as a guest, then sign in as a member and post a question.
 
 File uploads and notification emails start disabled.
+
+## Direct upgrade from 1.0.1
+
+Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. Uninstalling drops the forum tables.** Check schema version 1.0.20, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
+
+## Plugins and troubleshooting
+
+- **Content** monitors category changes and prevents deletion of categories in use.
+- **Finder** indexes public topic titles. For missing results, check access levels and rebuild the index.
+- **Privacy** handles data export and removal requests.
+- **Task** runs maintenance and the notification queue. For missing mail, check the scheduled task, mail settings and member preferences.
+- **User** handles forum data when accounts are deleted.
+
+Updates preserve plugin states. Keep the content guard enabled. For missing categories, check publication and access levels on every ancestor.
+
+[Changelog](CHANGELOG.md) · [Contributing and testing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Feedback and license
 
