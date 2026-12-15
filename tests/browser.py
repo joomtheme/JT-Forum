@@ -36,6 +36,49 @@ def visit(query='', expected=1):
     return page.locator('.jtforum-invite')
 
 
+def check_category_grids(guest):
+    role = 'guest' if guest else 'registered'
+    topics, replies = sql("""SELECT count(DISTINCT t.id), count(p.id) FROM jt_jtforum_topics t
+        LEFT JOIN jt_jtforum_posts p ON p.topic_id=t.id AND p.state=1
+        WHERE t.catid=90 AND t.state=1""").split('|')
+    setting('show_sidebar', 1)
+    cards = page.locator('.jtforum-category-grid .jtforum-category-card')
+    nav = page.locator('.jtforum-sidebar .jtforum-navigation-group')
+    children = nav.locator('.jtforum-child-category a')
+    for width in (1440, 390):
+        page.set_viewport_size({'width': width, 'height': 880})
+        setting('featured', [])
+        visit('', int(guest))
+        assert cards.count() == 1 and 'Joomla' in cards.inner_text()
+        setting('featured', [90, 91, 92])
+        for view, query in [('home', ''), ('categories', '&filter=categories')]:
+            for index, title in enumerate(('Announcements', 'Support')):
+                visit(query, int(guest))
+                assert cards.count() == 1, (role, width, query, cards.all_text_contents())
+                assert 'catid=90' in cards.get_attribute('href')
+                assert f'Topics · {topics} Replies · {replies}' in ' '.join(cards.inner_text().split())
+                drawer = page.locator('.jtforum-drawer')
+                if not drawer.evaluate('el => el.open'):
+                    drawer.locator('summary').first.click()
+                assert children.all_inner_texts() == ['Announcements', 'Support']
+                parent = nav.locator('a[href*="catid=90"]')
+                child = children.nth(index)
+                assert child.bounding_box()['x'] > parent.bounding_box()['x']
+                if not index:
+                    page.locator('.jtforum-layout').screenshot(path=out / f'{engine}-{view}-{role}-{width}.png')
+                child.click()
+                page.wait_for_url(lambda url: parse_qs(urlsplit(url).query).get('catid') == [str(91 + index)])
+                assert page.locator('#jtforum-section-title').inner_text() == f'Joomla / {title}'
+                assert child.get_attribute('aria-current') == 'location'
+        setting('featured', [91])
+        visit('', int(guest))
+        assert cards.count() == 0
+        visit('&catid=90', int(guest))
+        assert cards.locator('span:nth-child(2)').all_inner_texts() == ['Announcements', 'Support']
+        print(engine, role, width, 'category cards, counts and child links OK', flush=True)
+    setting('featured', [])
+
+
 with sync_playwright() as pw:
     engine = os.getenv('JT_BROWSER', 'chromium')
     browser = getattr(pw, engine).launch(executable_path=os.getenv('JT_EXECUTABLE'))
@@ -45,6 +88,7 @@ with sync_playwright() as pw:
     topic = '&topicid=1&start=50'
     original = {c: sql(f"SELECT params FROM jt_extensions WHERE element='{c}'") for c in ('com_users', 'com_jtforum')}
     try:
+        check_category_grids(guest=True)
         for width in [320, 375, 390, 768, 1024, 1440, 1920]:
             page.set_viewport_size({'width': width, 'height': 880})
             for name, query in [('home', ''), ('topic', topic)]:
@@ -138,6 +182,7 @@ with sync_playwright() as pw:
         assert 'topicid=1' in page.url and 'start=50' in page.url, page.url
         assert not page.locator('.jtforum-invite').count()
         visit('', 0)
+        check_category_grids(guest=False)
         print('Login return, settings and ACL passed')
     finally:
         sql('UPDATE jt_jtforum_topics SET locked=0 WHERE id=1')
