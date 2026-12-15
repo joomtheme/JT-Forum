@@ -12,6 +12,10 @@
   <strong>English</strong> · <a href="README.tr-TR.md" lang="tr">Türkçe</a>
 </p>
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip"><strong>Download JT Forum 1.0.1 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
+</p>
+
 JT Forum is a free, open-source forum extension for Joomla, built by [Joomla! Türkiye](https://joomlatr.org/). Members use their existing Joomla accounts to ask questions, share answers and follow discussions.
 
 Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets readers jump straight to the accepted answer, even when it’s several pages into a discussion.
@@ -33,9 +37,9 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 ## Try it on a test site
 
 > [!IMPORTANT]
-> **1.0.1 is a review build.** The installation package is not yet available in this repository. GitHub’s **Code → Download ZIP** cannot be installed through Joomla.
+> **1.0.1 is a review build for isolated testing.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
 
-If you already have `pkg_jtforum-1.0.1.zip`, use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
+Download [`pkg_jtforum-1.0.1.zip`](https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.1.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
 
 1. Open **System → Install → Extensions** and upload the package without extracting it.
 2. Under **System → Manage → Extensions**, verify that JT Forum and its five plugins are enabled.

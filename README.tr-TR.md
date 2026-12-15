@@ -12,6 +12,10 @@
   <a href="README.md" lang="en">English</a> · <strong>Türkçe</strong>
 </p>
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip"><strong>JT Forum 1.0.1 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+</p>
+
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
 
 Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’tan ilham aldık. Çözüm birkaç sayfa ileride olsa bile zaman çizelgesindeki bağlantıyla doğrudan ilgili yanıta gidebilirsiniz.
@@ -33,9 +37,9 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]
-> **1.0.1 bir inceleme sürümüdür.** Kurulum paketi henüz bu depoda yayımlanmadı. GitHub’daki **Code → Download ZIP** seçeneğiyle indirilen arşiv Joomla’ya kurulamaz.
+> **1.0.1 bir inceleme sürümüdür.** Yalnızca yalıtılmış bir test sitesinde deneyin. GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
 
-Elinizde `pkg_jtforum-1.0.1.zip` varsa paketi Joomla 6 ve PHP 8.3–8.5 kullanan bir test sitesinde deneyebilirsiniz. En az Joomla 6.2.2 gerekir.
+[`pkg_jtforum-1.0.1.zip`](https://raw.githubusercontent.com/joomtheme/JT-Forum/main/dist/pkg_jtforum-1.0.1.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.1.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
 
 1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
 2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
