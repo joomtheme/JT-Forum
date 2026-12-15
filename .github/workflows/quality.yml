@@ -1,0 +1,29 @@
+name: JT Forum quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Check source and permissions with Joomla 6.2.2
+        run: |
+          curl -fsSL https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip -o /tmp/cms.zip
+          echo '1866010a481cd5c089ab14c839849dcc345427343f0b372ad402a92a23ef6263  /tmp/cms.zip' | sha256sum -c -
+          unzip -q /tmp/cms.zip -d /tmp/cms
+          python3 tests/check.py
+          php tests/permissions.php /tmp/cms
+      - name: Rebuild and verify archives
+        run: |
+          python3 tools/build.py
+          cd dist
+          sha256sum -c pkg_jtforum-1.0.20.zip.sha256
+          git diff --exit-code .
