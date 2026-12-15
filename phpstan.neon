@@ -1,0 +1,28 @@
+parameters:
+    level: 3
+    paths:
+        - site
+        - admin
+        - plugins
+        - package
+        - script.php
+    scanDirectories:
+        - %env.JT_CMS%/libraries/src
+        - %env.JT_CMS%/libraries/vendor/joomla
+        - %env.JT_CMS%/administrator/components/com_finder/src
+        - %env.JT_CMS%/administrator/components/com_privacy/src
+        - %env.JT_CMS%/administrator/components/com_scheduler/src
+    bootstrapFiles:
+        - tests/constants.php
+    # Joomla includes layouts in the bound HtmlView scope.
+    ignoreErrors:
+        -
+            message: '#^(Variable \$this might not be defined\.|Undefined variable: \$this)$#'
+            identifier: variable.undefined
+            paths:
+                - site/tmpl/*
+                - admin/tmpl/*
+        -
+            message: '#^Variable \$this in isset\(\) is never defined\.$#'
+            identifier: isset.variable
+            path: admin/tmpl/moderation/default.php

@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 tools/build.py
           cd dist
-          sha256sum -c pkg_jtforum-1.0.20.zip.sha256
+          sha256sum -c pkg_jtforum-1.0.21.zip.sha256
           git diff --exit-code .
       - name: Exercise direct PostgreSQL upgrade on the runner
         if: matrix.php == '8.4'
@@ -37,3 +37,44 @@ jobs:
           sudo -u postgres psql -c "CREATE ROLE jtci LOGIN PASSWORD '$PGPASSWORD'"
           sudo -u postgres createdb --owner=jtci jtci
           bash tests/lifecycle.sh /tmp/cms
+          sudo -u postgres createdb --owner=jtci jtci20
+          unzip -q /tmp/cms.zip -d /tmp/upgrade
+          PGDATABASE=jtci20 bash tests/lifecycle.sh /tmp/upgrade 1.0.20
+      - name: Static analysis
+        if: matrix.php == '8.4'
+        run: |
+          composer install --no-plugins --no-interaction --prefer-dist
+          JT_CMS=/tmp/cms vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: Joomla coding standard audit
+        if: matrix.php == '8.4'
+        continue-on-error: true
+        run: vendor/bin/phpcs --report=summary
+      - name: Functional, browser and recovery checks
+        if: matrix.php == '8.4'
+        run: |
+          export PGUSER=jtci PGDATABASE=jtqa_ci PGHOST=127.0.0.1
+          export PGPASSWORD="$(openssl rand -hex 16)"
+          sudo -u postgres psql -c "ALTER ROLE jtci CREATEDB PASSWORD '$PGPASSWORD'"
+          createdb jtqa_ci
+          unzip -q /tmp/cms.zip -d /tmp/qa
+          python3 -m venv /tmp/qa-env
+          source /tmp/qa-env/bin/activate
+          pip install playwright aiosmtpd==1.4.6
+          python -m playwright install --with-deps chromium firefox webkit
+          export JT_BROWSERS="chromium firefox webkit"
+          bash tests/site.sh /tmp/qa
+  mysql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mysqli, gd, intl, zip, mbstring
+          coverage: none
+      - name: Fresh MySQL install and both upgrades
+        run: |
+          sudo systemctl start mysql
+          curl -fsSL https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip -o /tmp/cms.zip
+          echo '1866010a481cd5c089ab14c839849dcc345427343f0b372ad402a92a23ef6263  /tmp/cms.zip' | sha256sum -c -
+          MYSQL_PWD=root bash tests/mysql.sh /tmp/cms.zip

@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.20 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.0.21 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.20.zip"><strong>Download JT Forum 1.0.20 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.21.zip"><strong>Download JT Forum 1.0.21 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
 </p>
 
 JT Forum is a free, open-source forum extension for Joomla, built by [Joomla! Türkiye](https://joomlatr.org/). Members use their existing Joomla accounts to ask questions, share answers and follow discussions.
@@ -37,9 +37,9 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 ## Try it on a test site
 
 > [!IMPORTANT]
-> **Test 1.0.20 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
+> **Test 1.0.21 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
 
-Download [`pkg_jtforum-1.0.20.zip`](dist/pkg_jtforum-1.0.20.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.20.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
+Download [`pkg_jtforum-1.0.21.zip`](dist/pkg_jtforum-1.0.21.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.21.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
 
 1. Open **System → Install → Extensions** and upload the package without extracting it.
 2. Under **System → Manage → Extensions**, verify that JT Forum and its five plugins are enabled.
@@ -48,9 +48,13 @@ Download [`pkg_jtforum-1.0.20.zip`](dist/pkg_jtforum-1.0.20.zip) and verify its 
 
 File uploads and notification emails start disabled.
 
-## Direct upgrade from 1.0.1
+## Guest invitations
 
-Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. Uninstalling drops the forum tables.** Check schema version 1.0.20, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
+A **Log in to ask a question** card appears on forum and category pages where new members can post. Open topics that accept replies have one invitation below the discussion. Login returns readers to the same page. Under **Options → Appearance**, independently control the login card, discussion invitation and registration link. All default to on. Registration also requires Joomla to allow new accounts. On sites with custom groups, check the default new user group's permissions in each category.
+
+## Direct upgrade from 1.0.1 or 1.0.20
+
+Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. 1.0.21 blocks uninstall by default. Allowing removal drops the forum tables.** Check schema version 1.0.21, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
 
 ## Plugins and troubleshooting
 
@@ -69,3 +73,5 @@ Updates preserve plugin states. Keep the content guard enabled. For missing cate
 [Report a bug or suggest a feature](https://github.com/joomtheme/JT-Forum/issues). For bugs, include your Joomla and PHP versions, steps to reproduce, and the expected and actual results.
 
 JT Forum is licensed under the [GNU General Public License v2.0 or later](LICENSE).
+
+[Backup and recovery](docs/BACKUP-RESTORE.md) · [Testing](docs/TESTING.md) · [Quality report](docs/QUALITY-REPORT.md)
