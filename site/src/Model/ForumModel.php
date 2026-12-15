@@ -230,38 +230,59 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
         return array_values(array_unique($ids));
     }
 
-    /** Count only published discussions and replies in the visible category tree. */
-    public function getCategoryStats(array $categories, bool $includeLatest = false): array
-    {
-        if (!$categories) {
-            return [];
-        }
+	/**
+	 * Count only published discussions and replies in the visible category tree.
+	 *
+	 * @param   array  $categories     Visible category tree keyed by ID.
+	 * @param   bool   $includeLatest  Include the most recent discussion.
+	 *
+	 * @return  array
+	 */
+	public function getCategoryStats(array $categories, bool $includeLatest = false): array
+	{
+		if (!$categories)
+		{
+			return [];
+		}
 
-        $db = $this->getDatabase();
-        $query = $db->createQuery();
-        $ids = $query->bindArray(array_keys($categories), ParameterType::INTEGER);
-        $visible = $db->createQuery()
-            ->from($db->quoteName('#__jtforum_topics', 't'))
-            ->leftJoin($db->quoteName('#__jtforum_posts', 'p') . ' ON p.topic_id = t.id AND p.state = 1')
-            ->where('t.state = 1')
-            ->where('t.catid IN (' . implode(',', $ids) . ')');
+		$db = $this->getDatabase();
+		$query = $db->createQuery();
+		$ids = $query->bindArray(array_keys($categories), ParameterType::INTEGER);
+		$visible = $db->createQuery()
+			->from($db->quoteName('#__jtforum_topics', 't'))
+			->join($includeLatest ? 'LEFT' : 'INNER', $db->quoteName('#__jtforum_posts', 'p') . ' ON p.topic_id = t.id AND p.state = 1')
+			->where('t.state = 1')
+			->where('t.catid IN (' . implode(',', $ids) . ')');
 
-        if ($includeLatest) {
-            // Rank a single row per topic. Equal timestamps break on ID for deterministic links.
-            $activity = 'COALESCE(MAX(p.created), t.created)';
-            $visible->select('t.catid, t.id, t.title, ' . $activity . ' AS activity')
-                ->select('COUNT(*) OVER (PARTITION BY t.catid) AS topics')
-                ->select('SUM(COUNT(p.id)) OVER (PARTITION BY t.catid) AS replies')
-                ->select('ROW_NUMBER() OVER (PARTITION BY t.catid ORDER BY ' . $activity . ' DESC, t.id DESC) AS position_in_category')
-                ->group('t.catid, t.id, t.title, t.created');
-            $query->select('ranked.*')->from('(' . $visible . ') AS ranked')->where('ranked.position_in_category = 1');
-        } else {
-            $visible->select('t.catid, COUNT(DISTINCT t.id) AS topics, COUNT(p.id) AS replies')->group('t.catid');
-            $query->select('summary.*')->from('(' . $visible . ') AS summary');
-        }
+		if ($includeLatest)
+		{
+			// Rank a single row per topic. Equal timestamps break on ID for deterministic links.
+			$activity = 'COALESCE(MAX(p.created), t.created)';
+			$visible->select('t.catid, t.id, t.title, ' . $activity . ' AS activity')
+				->select('COUNT(*) OVER (PARTITION BY t.catid) AS topics')
+				->select('SUM(COUNT(p.id)) OVER (PARTITION BY t.catid) AS replies')
+				->select('ROW_NUMBER() OVER (PARTITION BY t.catid ORDER BY ' . $activity . ' DESC, t.id DESC) AS position_in_category')
+				->group('t.catid, t.id, t.title, t.created');
+			$query->select('ranked.*')->from('(' . $visible . ') AS ranked')->where('ranked.position_in_category = 1');
+		}
+		else
+		{
+			// Count topics independently so popular threads do not multiply the topic rows.
+			$categoryIds = $query->bindArray(array_keys($categories), ParameterType::INTEGER);
+			$topics = $db->createQuery()
+				->select('catid, COUNT(*) AS topics')
+				->from($db->quoteName('#__jtforum_topics'))
+				->where('state = 1')
+				->where('catid IN (' . implode(',', $categoryIds) . ')')
+				->group('catid');
+			$visible->select('t.catid, COUNT(*) AS replies')->group('t.catid');
+			$query->select('summary.catid, summary.topics, COALESCE(activity.replies, 0) AS replies')
+				->from('(' . $topics . ') AS summary')
+				->leftJoin('(' . $visible . ') AS activity ON activity.catid = summary.catid');
+		}
 
-        return $db->setQuery($query)->loadAssocList('catid');
-    }
+		return $db->setQuery($query)->loadAssocList('catid');
+	}
 
     public function getTopics(array $categories, ?array $selected, int $offset): array
     {
@@ -424,20 +445,42 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
         return $topic;
     }
 
-    public function getReplies(int $topicId, array $categories, int $offset): array
-    {
-        $this->getTopic($topicId, $categories);
-        $db = $this->getDatabase();
-        $query = $db->createQuery()
-            ->select($db->quoteName(['id', 'body', 'body_format', 'user_id', 'created']))
-            ->from($db->quoteName('#__jtforum_posts'))
-            ->where($db->quoteName('topic_id') . ' = :topic')
-            ->bind(':topic', $topicId, ParameterType::INTEGER)
-            ->where($db->quoteName('state') . ' = 1')
-            ->order($db->quoteName('id') . ' ASC');
+	/**
+	 * Fetch one visible reply page and a single lookahead row.
+	 *
+	 * @param   int    $topicId     Topic identifier.
+	 * @param   array  $categories  Visible category tree keyed by ID.
+	 * @param   int    $offset      Number of visible replies to skip.
+	 *
+	 * @return  array
+	 */
+	public function getReplies(int $topicId, array $categories, int $offset): array
+	{
+		$this->getTopic($topicId, $categories);
+		$db = $this->getDatabase();
+		$query = $db->createQuery()
+			->select($db->quoteName(['id', 'body', 'body_format', 'user_id', 'created']))
+			->from($db->quoteName('#__jtforum_posts'))
+			->where($db->quoteName('topic_id') . ' = :topic')
+			->bind(':topic', $topicId, ParameterType::INTEGER)
+			->where($db->quoteName('state') . ' = 1')
+			->order($db->quoteName('id') . ' ASC');
 
-        return $db->setQuery($query, $offset, self::REPLIES_PER_PAGE + 1)->loadAssocList();
-    }
+		if ($offset > 0)
+		{
+			// Locate the page boundary using the topic/state/id index before fetching message bodies.
+			$boundary = $db->createQuery()
+				->select('id')
+				->from($db->quoteName('#__jtforum_posts'))
+				->where('topic_id = :thread AND state = 1')
+				->order('id ASC')
+				->setLimit(1, $offset - 1);
+			$query->where('id > (' . $boundary . ')')
+				->bind(':thread', $topicId, ParameterType::INTEGER);
+		}
+
+		return $db->setQuery($query, 0, self::REPLIES_PER_PAGE + 1)->loadAssocList();
+	}
 
     public function getAuthors(array $records): array
     {
@@ -630,50 +673,105 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
                 && $this->canPost($category, 'core.edit.own')));
     }
 
-    public function editMessage(int $id, int $post, array $data): void
-    {
-        $db = $this->getDatabase();
-        $db->transactionStart();
-        try {
-            WritePolicy::check($db, (int) $this->getCurrentUser()->id, $id);
-            $topic = $this->getTopic($id, $this->getCategories());
-            $message = $topic;
-            if ($post !== 0) {
-                $query = $db->createQuery()->select('user_id')->from($db->quoteName('#__jtforum_posts'))
-                    ->where('id = :post AND topic_id = :topic AND state = 1')
-                    ->bind(':post', $post, ParameterType::INTEGER)->bind(':topic', $id, ParameterType::INTEGER);
-                $message = $db->setQuery($query)->loadAssoc();
-            }
-            if (!$message || !$this->canEdit($topic, $message)) {
-                throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
-            }
-            $values = ['body' => $this->validatedBody($data)];
-            if (!$post) {
-                $values['title'] = $this->validatedText($data, 'title', 180);
-            }
-            if (!$this->getForm($post ? 'reply' : 'topic')->validate($values)) {
-                throw new \InvalidArgumentException(Text::_('COM_JTFORUM_INVALID_MESSAGE'));
-            }
-            $change = (object) (['id' => $post ?: $id, 'body_format' => 1] + $values);
-            $db->updateObject($post ? '#__jtforum_posts' : '#__jtforum_topics', $change, 'id');
-            if (!$post) {
-                Discovery::invalidate($db, $id);
-                Discovery::syncTags($db, $id);
-            }
-            $audit = (object) [
-                'topic_id' => $id, 'target_id' => $post, 'operation' => 'edit',
-                'user_id' => (int) $this->getCurrentUser()->id, 'created' => gmdate('Y-m-d H:i:s'),
-            ];
-            $db->insertObject('#__jtforum_audit', $audit);
-            $db->transactionCommit();
-        } catch (\Throwable $error) {
-            $db->transactionRollback();
-            throw $error;
-        }
-        if (!$post) {
-            Discovery::refresh($id);
-        }
-    }
+	/**
+	 * Fingerprint only editable content, independent of likes, views and moderation flags.
+	 *
+	 * @param   array  $message  Stored topic or reply.
+	 *
+	 * @return  string
+	 */
+	public static function editRevision(array $message): string
+	{
+		$content = [
+			(int) $message['id'],
+			$message['title'] ?? null,
+			(int) $message['body_format'],
+			$message['body'],
+		];
+
+		return hash('sha256', serialize($content));
+	}
+
+	/**
+	 * Check the submitted revision after acquiring the write lock and checking permissions.
+	 *
+	 * @param   int    $id    Topic identifier.
+	 * @param   int    $post  Reply identifier or zero for the opening post.
+	 * @param   array  $data  Submitted fields and original revision.
+	 *
+	 * @return  void
+	 */
+	public function editMessage(int $id, int $post, array $data): void
+	{
+		$db = $this->getDatabase();
+		$db->transactionStart();
+
+		try
+		{
+			WritePolicy::check($db, (int) $this->getCurrentUser()->id, $id);
+			$topic = $this->getTopic($id, $this->getCategories());
+			$message = $topic;
+
+			if ($post !== 0)
+			{
+				$query = $db->createQuery()->select('id, user_id, body, body_format')
+					->from($db->quoteName('#__jtforum_posts'))
+					->where('id = :post AND topic_id = :topic AND state = 1')
+					->bind(':post', $post, ParameterType::INTEGER)->bind(':topic', $id, ParameterType::INTEGER);
+				$message = $db->setQuery($query)->loadAssoc();
+			}
+
+			if (!$message || !$this->canEdit($topic, $message))
+			{
+				throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+			}
+
+			$revision = $data['revision'] ?? null;
+
+			if (!is_string($revision) || !hash_equals(self::editRevision($message), $revision))
+			{
+				throw new \InvalidArgumentException(Text::_('COM_JTFORUM_EDIT_CONFLICT'));
+			}
+
+			$values = ['body' => $this->validatedBody($data)];
+
+			if (!$post)
+			{
+				$values['title'] = $this->validatedText($data, 'title', 180);
+			}
+
+			if (!$this->getForm($post ? 'reply' : 'topic')->validate($values))
+			{
+				throw new \InvalidArgumentException(Text::_('COM_JTFORUM_INVALID_MESSAGE'));
+			}
+
+			$change = (object) (['id' => $post ?: $id, 'body_format' => 1] + $values);
+			$db->updateObject($post ? '#__jtforum_posts' : '#__jtforum_topics', $change, 'id');
+
+			if (!$post)
+			{
+				Discovery::invalidate($db, $id);
+				Discovery::syncTags($db, $id);
+			}
+
+			$audit = (object) [
+				'topic_id' => $id, 'target_id' => $post, 'operation' => 'edit',
+				'user_id' => (int) $this->getCurrentUser()->id, 'created' => gmdate('Y-m-d H:i:s'),
+			];
+			$db->insertObject('#__jtforum_audit', $audit);
+			$db->transactionCommit();
+		}
+		catch (\Throwable $error)
+		{
+			$db->transactionRollback();
+			throw $error;
+		}
+
+		if (!$post)
+		{
+			Discovery::refresh($id);
+		}
+	}
 
     public function getReactions(int $topicId, array $postIds): array
     {

@@ -320,12 +320,11 @@
 }
 
 .jtforum-frontend .jtforum-search {
-    max-width: 42rem;
-    margin-block-start: 1.25rem;
+    margin: 0;
 }
 
 .jtforum-frontend .jtforum-search input {
-    padding: .85rem 1rem;
+    padding: .65rem 1rem;
     border-start-start-radius: var(--jtforum-radius);
     border-end-start-radius: var(--jtforum-radius);
 }
@@ -537,8 +536,29 @@
     gap: .7rem;
     margin-block-end: 1.5rem;
 }
-.jtforum-frontend .jtforum-search { margin: 0; flex: 1 1 16rem; max-width: none; }
-.jtforum-frontend .jtforum-search input { padding: .65rem 1rem; }
+.jtforum-frontend .jtforum-tools:has(.jtforum-search) { margin-block-end: 1rem; }
+.jtforum-frontend .jtforum-search-area { min-width: 0; flex: 1 1 16rem; }
+.jtforum-frontend .jtforum-search-help summary {
+    inline-size: fit-content;
+    padding-block: .35rem;
+    color: var(--jtforum-accent);
+    font-weight: 600;
+}
+.jtforum-frontend .jtforum-search-help summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.jtforum-frontend .jtforum-search-help p {
+    max-inline-size: 70ch;
+    margin: .25rem 0 0;
+    padding-inline-start: .8rem;
+    border-inline-start: 2px solid var(--jtforum-accent);
+}
+@media (max-width: 991.98px) {
+    .jtforum-frontend .jtforum-layout { row-gap: .65rem; }
+    .jtforum-frontend .jtforum-drawer { padding: 0; }
+    .jtforum-frontend .jtforum-drawer > summary { padding: .65rem .5rem; }
+}
 .jtforum-frontend .jtforum-create summary { padding: .65rem 1rem; }
 .jtforum-frontend .jtforum-create[open] { flex-basis: 100%; }
 .jtforum-frontend .jtforum-tools .btn-primary {
@@ -629,7 +649,7 @@
         max-block-size: calc(100dvh - 2rem);
         overflow: auto;
     }
-    .jtforum-frontend .jtforum-thread:has(.jtforum-rail) {
+    .jtforum-frontend .jtforum-thread:has(.jtforum-rail > :not([hidden])) {
         display: grid;
         align-items: start;
         grid-template-columns: minmax(0, 1fr) 8.25rem;

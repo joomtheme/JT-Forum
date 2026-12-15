@@ -77,13 +77,22 @@ $appearance = $params->get('appearance', 'auto');
         <div class="jtforum-content">
             <div class="jtforum-tools">
                 <?php if ($showSearch) : ?>
-                    <form class="jtforum-search input-group" role="search" action="<?php echo Route::_('index.php'); ?>" method="get">
-                        <input type="hidden" name="option" value="com_finder">
-                        <input type="hidden" name="view" value="search">
-                        <label class="visually-hidden" for="jtforum-query"><?php echo $label('search_site'); ?></label>
-                        <input id="jtforum-query" aria-describedby="jtforum-search-scope" type="search" class="form-control" name="q" required placeholder="<?php echo $label('search_site'); ?>">
-                        <button class="btn btn-primary" type="submit"><span class="icon-search" aria-hidden="true"></span> <?php echo Text::_('JSEARCH_FILTER_SUBMIT'); ?></button>
-                    </form>
+					<div class="jtforum-search-area">
+						<form class="jtforum-search input-group" role="search" action="<?php echo Route::_('index.php'); ?>" method="get">
+							<input type="hidden" name="option" value="com_finder">
+							<input type="hidden" name="view" value="search">
+							<label class="visually-hidden" for="jtforum-query"><?php echo $label('search_site'); ?></label>
+							<input id="jtforum-query" type="search" class="form-control" name="q" required
+								placeholder="<?php echo $label('search_site'); ?>">
+							<button class="btn btn-primary" type="submit">
+								<span class="icon-search" aria-hidden="true"></span> <?php echo Text::_('JSEARCH_FILTER_SUBMIT'); ?>
+							</button>
+						</form>
+						<details class="jtforum-search-help small">
+							<summary><?php echo $label('search_help'); ?></summary>
+							<p><?php echo $label('search_scope'); ?></p>
+						</details>
+					</div>
                 <?php endif; ?>
                 <?php if ($this->guestLogin && !$this->topic) : ?>
                     <a class="jtforum-invite jtforum-ask" href="<?php echo $this->escape($this->guestLogin); ?>">
@@ -100,9 +109,6 @@ $appearance = $params->get('appearance', 'auto');
                     </details>
                 <?php endif; ?>
             </div>
-            <?php if ($showSearch) : ?>
-                <p class="small text-body-secondary" id="jtforum-search-scope"><?php echo $label('search_scope'); ?></p>
-            <?php endif; ?>
             <header class="jtforum-header">
                 <h1 class="h2" id="jtforum-section-title">
                     <?php if ($this->topic) : ?>

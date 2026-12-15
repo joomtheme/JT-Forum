@@ -358,6 +358,7 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
             <?php echo HTMLHelper::_('form.token'); ?>
             <?php if ($this->editing >= 0) : ?>
                 <input type="hidden" name="postid" value="<?php echo $this->editing; ?>">
+				<input type="hidden" name="jform[revision]" value="<?php echo $this->escape($this->editRevision); ?>">
                 <button type="submit" class="btn btn-primary"><?php echo Text::_('JSAVE'); ?></button>
                 <a class="btn btn-secondary" href="<?php echo $this->escape(Route::_($pageUrl, false)); ?>"><?php echo Text::_('JCANCEL'); ?></a>
             <?php else : ?>

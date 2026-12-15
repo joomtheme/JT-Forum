@@ -59,6 +59,13 @@ final class HtmlView extends BaseHtmlView
     protected int $editing = -1;
     protected array $editable = [];
 
+	/**
+	 * Content fingerprint of the message being edited.
+	 *
+	 * @var    string
+	 */
+	protected string $editRevision = '';
+
     public function display($tpl = null): void
     {
         /** @var \JoomlaTR\Component\JtForum\Site\Model\ForumModel $model */
@@ -119,6 +126,7 @@ final class HtmlView extends BaseHtmlView
                     $this->editable[$post] = true;
                     if ($this->editing === $post) {
                         $this->discussionForm = $model->getForm($post ? 'reply' : 'topic');
+						$this->editRevision = $model->editRevision($message);
                         $this->discussionForm->bind([
                             'title' => $this->topic['title'],
                             'body' => \JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml::render(
