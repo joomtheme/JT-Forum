@@ -434,7 +434,6 @@
     --bs-tertiary-bg: #27303f;
     color: var(--bs-body-color);
     background: #191f29;
-    padding-inline: 1rem;
     border-radius: var(--jtforum-radius);
     color-scheme: dark;
 }
@@ -538,6 +537,20 @@
 }
 .jtforum-frontend .jtforum-tools:has(.jtforum-search) { margin-block-end: 1rem; }
 .jtforum-frontend .jtforum-search-area { min-width: 0; flex: 1 1 16rem; }
+/* Cassiopeia uses unprefixed Bootstrap variables, including when only the forum is dark. */
+.jtforum-frontend[data-bs-theme="dark"] :is(.text-body-secondary, .jtforum-search input) {
+    --secondary-color: #c4cfdf;
+    --bs-secondary-color: var(--secondary-color);
+}
+.jtforum-frontend[data-bs-theme="dark"] .jtforum-search input {
+    color: var(--jtforum-ink);
+    background-color: var(--jtforum-paper);
+    border-color: #95a0b1;
+}
+.jtforum-frontend .jtforum-search input:focus-visible {
+    outline: 2px solid var(--jtforum-accent);
+    outline-offset: 2px;
+}
 .jtforum-frontend .jtforum-search-help summary {
     inline-size: fit-content;
     padding-block: .35rem;
@@ -622,7 +635,7 @@
     margin-block-end: .4rem;
     font-weight: 600;
 }
-.jtforum-frontend .jtforum-permalink { order: 1; margin-inline-start: auto; padding: .4rem; }
+.jtforum-frontend .jtforum-permalink { order: 1; margin-inline-start: auto; padding: .4rem; white-space: nowrap; }
 .jtforum-frontend .jtforum-post:target { outline: 2px solid var(--jtforum-accent); outline-offset: 3px; }
 .jtforum-frontend :is(.jtforum-post, #jtforum-replies, .jtforum-message [id]) { scroll-margin-block-start: 6rem; }
 .jtforum-frontend .jtforum-discussions { min-inline-size: 0; }

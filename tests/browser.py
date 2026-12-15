@@ -95,6 +95,9 @@ with sync_playwright() as pw:
                 drawer = page.locator('.jtforum-drawer')
                 assert page.locator('.jtforum-frontend').get_attribute('data-bs-theme') == theme
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                if theme == 'dark':
+                    stamp = page.locator('.jtforum-author .text-body-secondary').first
+                    assert stamp.evaluate('el => getComputedStyle(el).color') == 'rgb(196, 207, 223)'
                 if width == 390 or width == 1440:
                     page.locator('.jtforum-layout').screenshot(path=out / f'{engine}-{theme}-single-{width}.png')
                 drawer.locator('summary').first.press('Enter')
