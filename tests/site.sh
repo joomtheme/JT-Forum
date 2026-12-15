@@ -11,7 +11,8 @@ php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester
   --db-prefix=jt_ --db-pass="$PGPASSWORD"
 mkdir -p "$cms/language/tr-TR" "$cms/administrator/language/tr-TR"
 cp tests/langmetadata.xml "$cms/language/tr-TR/"
-php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.0.21.zip"
+php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.0.22.zip"
+echo "::notice::PostgreSQL $(psql -XAtc 'SHOW server_version')"
 psql -X -f tests/fixture.sql
 php "$cms/cli/joomla.php" config:set live_site=http://127.0.0.1:9101 sef=0 mailer=smtp smtphost=127.0.0.1 smtpport=1026 smtpsecure=none
 export JT_PASSWORD="$(openssl rand -hex 16)"
@@ -26,5 +27,6 @@ kill -0 "$pid"
 for engine in ${JT_BROWSERS:-chromium}; do
     JT_BROWSER="$engine" python3 tests/browser.py
 done
+python3 tests/conflict.py
 python3 tests/gallery.py
 bash tests/recovery.sh "$cms"

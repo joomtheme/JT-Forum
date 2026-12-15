@@ -26,6 +26,9 @@ UPDATE jt_jtforum_topics SET accepted_post_id=52 WHERE id=1;
 UPDATE jt_extensions SET params='{"actions_per_minute":600,"mail_notifications":1,"appearance":"light"}' WHERE element='com_jtforum';
 UPDATE jt_extensions SET params='{"allowUserRegistration":1,"new_usertype":2}' WHERE element='com_users';
 UPDATE jt_extensions SET enabled=0 WHERE element='compat6';
+-- Search must reach indexed Joomla articles as well as published forum titles.
+INSERT INTO jt_content (title,alias,introtext,fulltext,state,catid,created,modified,images,urls,attribs,metadesc,metadata,access,language)
+VALUES ('Joomla article fixture','joomla-article-fixture','Test','',1,2,now(),now(),'{}','{}','{}','','{}',1,'*');
 COMMIT;
 UPDATE jt_modules SET published=0 WHERE module='mod_login' AND client_id=0;
 UPDATE jt_extensions SET params=(params::jsonb || '{"attachments_enabled":1}'::jsonb)::text WHERE element='com_jtforum';
