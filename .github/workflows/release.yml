@@ -1,0 +1,45 @@
+name: Publish verified JT Forum package
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing release tag without the v prefix
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify merged tag and publish its files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$VERSION"
+          ref="refs/tags/$tag"
+          git merge-base --is-ancestor "$ref" HEAD
+          mkdir "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          zip="pkg_jtforum-$VERSION.zip"
+          for asset in "$zip" "$zip.sha256"; do
+            git -C "$GITHUB_WORKSPACE" show "$ref:dist/$asset" > "$asset"
+          done
+          git -C "$GITHUB_WORKSPACE" show "$ref:docs/$VERSION.md" > notes.md
+          test "$(sha256sum "$zip")" = "$(cat "$zip.sha256")"
+          unzip -tq "$zip"
+          gh release create "$tag" "$zip" "$zip.sha256" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "JT Forum $VERSION" --notes-file notes.md
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir downloaded
+          cmp "$zip" "downloaded/$zip"
+          cmp "$zip.sha256" "downloaded/$zip.sha256"
