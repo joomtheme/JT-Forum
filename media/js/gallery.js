@@ -97,7 +97,7 @@ function initGallery(dialog) {
     next.addEventListener('click', () => show(index + 1));
     const direction = () => getComputedStyle(dialog).direction === 'rtl' ? -1 : 1;
     dialog.addEventListener('keydown', (event) => {
-        if (links.length > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+        if (!event.altKey && !event.ctrlKey && !event.metaKey && links.length > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
             event.preventDefault();
             show(index + (event.key === 'ArrowRight' ? 1 : -1) * direction());
         }

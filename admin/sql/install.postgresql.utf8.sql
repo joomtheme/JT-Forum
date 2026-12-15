@@ -41,6 +41,8 @@ CREATE TABLE IF NOT EXISTS "#__jtforum_subscriptions" (
     PRIMARY KEY ("user_id", "target_type", "target_id")
 );
 
+CREATE INDEX IF NOT EXISTS "#__jtforum_notify" ON "#__jtforum_subscriptions" ("target_type", "target_id", "notify", "user_id");
+
 CREATE TABLE IF NOT EXISTS "#__jtforum_reports" (
     "topic_id" integer NOT NULL,
     "post_id" integer NOT NULL DEFAULT 0,

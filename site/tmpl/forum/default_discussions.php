@@ -371,7 +371,7 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                 <button type="button" class="jtforum-previous">
                     <span class="icon-chevron-left" aria-hidden="true"></span><?php echo Text::_('JPREV'); ?>
                 </button>
-                <span class="jtforum-count" dir="ltr"></span>
+                <span class="jtforum-count" dir="ltr" role="status"></span>
                 <button type="button" class="jtforum-next">
                     <?php echo Text::_('JNEXT'); ?><span class="icon-chevron-right" aria-hidden="true"></span>
                 </button>

@@ -42,7 +42,8 @@ CREATE TABLE IF NOT EXISTS `#__jtforum_subscriptions` (
     `target_type` varchar(8) NOT NULL,
     `target_id` int unsigned NOT NULL,
     `notify` tinyint NOT NULL DEFAULT 0,
-    PRIMARY KEY (`user_id`, `target_type`, `target_id`)
+    PRIMARY KEY (`user_id`, `target_type`, `target_id`),
+    KEY `idx_jtforum_notify` (`target_type`, `target_id`, `notify`, `user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `#__jtforum_reports` (

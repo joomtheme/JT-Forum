@@ -72,6 +72,7 @@ final class HtmlView extends BaseHtmlView
                 intdiv(max(0, $this->topic['total'] - 2), $this->pageSize)
             ) * $this->pageSize;
             $this->records = $model->getReplies($topicId, $this->categories, $this->offset);
+            $this->trimPage();
             $this->authors = $model->getAuthors(array_merge([$this->topic], $this->records));
             $this->reactions = $model->getReactions($topicId, array_column($this->records, 'id'));
             $this->canReact = $model->canPost((int) $this->topic['catid'], 'forum.react');
@@ -82,6 +83,7 @@ final class HtmlView extends BaseHtmlView
         } else {
             $this->selectedCategory = $model->getSelectedCategory($this->categories);
             $this->records = $this->filter === 'categories' ? [] : $model->getTopics($this->categories, $this->selectedCategory, $this->offset);
+            $this->trimPage();
             $this->authors = $model->getAuthors($this->records);
 
             if ($this->selectedCategory !== null && $model->canPost($this->selectedCategory['id'], 'forum.topic.create')) {
@@ -104,8 +106,6 @@ final class HtmlView extends BaseHtmlView
         $this->canTag = $this->topic === null && $this->selectedCategory !== null
             && $model->canPost($this->selectedCategory['id'], 'forum.tag');
 
-        $this->hasMore = count($this->records) > $this->pageSize;
-        $this->records = array_slice($this->records, 0, $this->pageSize);
         if ($this->topic !== null) {
             $this->editing = (int) $model->getState('forum.edit', -1);
             foreach (array_merge([$this->topic], $this->records) as $index => $message) {
@@ -189,8 +189,22 @@ final class HtmlView extends BaseHtmlView
         if ($this->canUpload) {
             $document->getWebAssetManager()->useScript('com_jtforum.attachments');
         }
-        $document->setTitle($this->topic['title'] ?? Text::_('COM_JTFORUM'));
+        $title = $this->topic['title'] ?? $this->selectedCategory['title'] ?? Text::_('COM_JTFORUM');
+        if ($this->offset > 0) {
+            $title .= ' – ' . Text::sprintf('COM_JTFORUM_PAGE_NUMBER', 1 + intdiv($this->offset, $this->pageSize));
+        }
+        $document->setTitle($title);
+        if ($this->editing >= 0 || $this->compose) {
+            $document->setMetadata('robots', 'noindex, nofollow');
+        }
 
         parent::display($tpl);
+    }
+
+    /** Exclude the pagination lookahead row before loading related records. */
+    private function trimPage(): void
+    {
+        $this->hasMore = count($this->records) > $this->pageSize;
+        $this->records = array_slice($this->records, 0, $this->pageSize);
     }
 }
