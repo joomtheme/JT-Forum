@@ -48,6 +48,17 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 
 Dosya yükleme ve e-posta bildirimleri ilk kurulumda kapalıdır.
 
+## Konu bildirimlerini e-postayla alma
+
+1. **Joomla’nın posta ayarlarını kontrol edin.** **Sistem → Kurulum → Genel Yapılandırma → Sunucu → Posta** (System → Setup → Global Configuration → Server → Mail) bölümünde **Posta Gönder** (Send Mail) seçeneğini **Evet** olarak ayarlayın. Posta gönderim yöntemini yapılandırıp kaydedin ve **Test Postası Gönder** (Send Test Mail) ile teslimatı doğrulayın.
+2. **Forumda e-posta gönderimini açın.** **Bileşenler → JT Forum → Seçenekler → E-posta bildirimleri** bölümünde **Abonelik e-postalarını etkinleştir** seçeneğini **Evet** olarak ayarlayıp kaydedin.
+3. **Eklentileri kontrol edin.** **Sistem → Yönet → Uyum Ekleri** (Plugins) bölümünde **Görev - JT Forum bakımı** ve **System - Schedule Runner** eklentilerini etkinleştirin.
+4. **Gönderimi zamanlayın.** **Sistem → Yönet → Zamanlanmış Görevler → Yeni → JT Forum bildirimleri** (JT Forum notifications, `jtforum.maintenance`) yolunu izleyin. Göreve bir başlık verin. Yinelenen bir çalıştırma kuralı (Execution Rule) seçin. Örneğin **Interval, Minutes** seçip **Interval in Minutes** alanına **5** yazın. **Durum** alanını **Etkin** olarak ayarlayıp kaydedin. Otomatik çalıştırma için **Zamanlanmış Görevler → Seçenekler → Lazy Scheduler** ile site ziyaretlerini kullanın veya düzenli bir cron görevi yapılandırın.
+5. **Alıcı hesabıyla bildirimleri açın.** Kategoriye erişimi ve **Forum içeriklerini takip et** izni olan bir üyeyle giriş yapın. Konuyu açın. Henüz takip etmiyorsanız **Konuyu takip et** düğmesine, ardından **E-posta bildirimlerini aç** düğmesine basın. Konuyu takip etmek tek başına e-posta gönderimini başlatmaz.
+6. **İlk teslimatı sınayın.** Aynı konuya **başka bir hesaptan yeni bir yanıt** yazın. Üyelere kendi yanıtları için bildirim gönderilmez. **Zamanlanmış Görevler** ekranında görev satırındaki **Run Test** seçeneğini kullanın. Joomla 6.2.2’de bu düğme **Run Manually** sütununda **Run Task** adıyla görünür. Alıcının gelen kutusunda ve gereksiz posta klasöründe **JT Forum: Yeni aktivite** iletisini arayın.
+
+Üyeler **Sistem E-postalarını Al** (Receive System Emails) seçeneğini kapalı bırakabilir. Joomla 6.2.2 üzerindeki yalıtılmış JT Forum 1.0.22 testinde aynı alıcı ve konu için yalnızca bu ayarı **Kapalı → Açık → Kapalı** olarak değiştirdik. Kategori izinleri ve konuya ait e-posta aboneliği aynı kaldı. Diğer hesabın her yeni yanıtı için yerel SMTP sunucusuna tam olarak bir e-posta ulaştı ve her çalıştırmada kuyruk boşaldı.
+
 ## Ziyaretçi davetleri
 
 Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak için giriş yapın** kartı görünür. Yanıt yazılabilen açık konuların altında tek bir katılım daveti bulunur. Girişten sonra aynı sayfaya dönülür. **Seçenekler → Görünüm** altında kartı, tartışma davetini ve üyelik bağlantısını ayrı ayrı kapatabilirsiniz. Üçü de başlangıçta açıktır. Joomla üyeliğe izin vermiyorsa kayıt bağlantısı gösterilmez. Özel üyelik grupları kullanıyorsanız Joomla’nın yeni kullanıcı grubunun kategori izinlerini kontrol edin.

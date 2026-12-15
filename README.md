@@ -48,6 +48,17 @@ Download [`pkg_jtforum-1.0.22.zip`](dist/pkg_jtforum-1.0.22.zip) and verify its 
 
 File uploads and notification emails start disabled.
 
+## Set up topic email notifications
+
+1. **Check Joomla mail.** Open **System → Setup → Global Configuration → Server → Mail**. Set **Send Mail** to **Yes**, configure the mailer, save and use **Send Test Mail** to check delivery.
+2. **Enable forum mail.** In **Components → JT Forum → Options → Email notifications**, set **Enable subscription emails** to **Yes** and save.
+3. **Check the plugins.** In **System → Manage → Plugins**, enable **Task - JT Forum maintenance** and **System - Schedule Runner**.
+4. **Schedule delivery.** Under **System → Manage → Scheduled Tasks**, choose **New → JT Forum notifications** (`jtforum.maintenance`). Enter a title and select a recurring **Execution Rule**. For example, select **Interval, Minutes** and set **Interval in Minutes** to **5**. Set **Status** to **Enabled** and save. For automatic runs, use **Scheduled Tasks → Options → Lazy Scheduler** with site traffic or configure a regular cron trigger.
+5. **Opt in as the recipient.** Sign in with category access and the **Follow forum content** permission. Open the topic, select **Follow topic** if needed, then **Enable email notifications**. Following alone does not enable email.
+6. **Test the first delivery.** Post a **new reply from another account** in that topic. Authors do not receive notifications for their own replies. In **Scheduled Tasks**, find your task and use **Run Test** (in Joomla 6.2.2, **Run Task** under **Run Manually**). Check the recipient’s inbox and spam folder for **JT Forum: New activity**.
+
+Members can leave **Receive System Emails** disabled. In an isolated JT Forum 1.0.22 test on Joomla 6.2.2, we switched only this setting **OFF → ON → OFF** for the same recipient and topic. Category permissions and the topic email subscription stayed unchanged. Each fresh reply from the other account produced exactly one email in the local SMTP inbox and the queue emptied after each run.
+
 ## Guest invitations
 
 A **Log in to ask a question** card appears on forum and category pages where new members can post. Open topics that accept replies have one invitation below the discussion. Login returns readers to the same page. Under **Options → Appearance**, independently control the login card, discussion invitation and registration link. All default to on. Registration also requires Joomla to allow new accounts. On sites with custom groups, check the default new user group's permissions in each category.
