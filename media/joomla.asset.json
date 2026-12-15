@@ -1,0 +1,60 @@
+{
+    "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+    "name": "com_jtforum",
+    "version": "1.0.1",
+    "description": "JT Forum web assets",
+    "license": "GPL-2.0-or-later",
+    "assets": [
+        {
+            "name": "com_jtforum.foundation",
+            "type": "style",
+            "version": "auto",
+            "uri": "com_jtforum/foundation.css"
+        },
+        {
+            "name": "com_jtforum.admin-categories",
+            "type": "style",
+            "version": "auto",
+            "uri": "com_jtforum/foundation.css"
+        },
+        {
+            "name": "com_jtforum.frontend",
+            "version": "auto",
+            "type": "style",
+            "uri": "com_jtforum/frontend.css"
+        },
+        {
+            "name": "com_jtforum.attachments",
+            "type": "script",
+            "uri": "com_jtforum/attachments.js",
+            "version": "auto",
+            "attributes": {
+                "type": "module"
+            }
+        },
+        {
+            "name": "com_jtforum.navigation",
+            "type": "script",
+            "uri": "com_jtforum/navigation.js",
+            "version": "1.0.1",
+            "attributes": {
+                "type": "module"
+            }
+        },
+        {
+            "name": "com_jtforum.gallery",
+            "type": "style",
+            "uri": "com_jtforum/gallery.css",
+            "version": "auto"
+        },
+        {
+            "name": "com_jtforum.gallery",
+            "type": "script",
+            "uri": "com_jtforum/gallery.js",
+            "version": "auto",
+            "attributes": {
+                "type": "module"
+            }
+        }
+    ]
+}

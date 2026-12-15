@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="filter">
+        <field name="search" type="text" label="JSEARCH_FILTER" inputmode="search" hint="JSEARCH_FILTER" maxlength="180"/>
+        <field name="state" type="list" label="JSTATUS" class="js-select-submit-on-change">
+            <option value="">JOPTION_SELECT_PUBLISHED</option>
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+        <field name="reports" type="list" label="COM_JTFORUM_MOD_REPORTS" class="js-select-submit-on-change">
+            <option value="">COM_JTFORUM_MOD_ALL</option>
+            <option value="1">COM_JTFORUM_MOD_REPORTS</option>
+        </field>
+        <field name="category" type="list" label="JCATEGORY" class="js-select-submit-on-change">
+            <option value="">JOPTION_SELECT_CATEGORY</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field name="fullordering" type="list" label="JGLOBAL_SORT_BY" default="report_count DESC" class="js-select-submit-on-change">
+            <option value="report_count DESC">COM_JTFORUM_MOD_REPORTS_DESC</option>
+            <option value="report_count ASC">COM_JTFORUM_MOD_REPORTS_ASC</option>
+            <option value="t.id DESC">JGRID_HEADING_ID_DESC</option>
+            <option value="t.id ASC">JGRID_HEADING_ID_ASC</option>
+            <option value="t.title DESC">JGLOBAL_TITLE_DESC</option>
+            <option value="t.title ASC">JGLOBAL_TITLE_ASC</option>
+            <option value="t.state DESC">JSTATUS_DESC</option>
+            <option value="t.state ASC">JSTATUS_ASC</option>
+            <option value="u.name DESC">JAUTHOR_DESC</option>
+            <option value="u.name ASC">JAUTHOR_ASC</option>
+            <option value="t.created DESC">JDATE_DESC</option>
+            <option value="t.created ASC">JDATE_ASC</option>
+            <option value="c.title DESC">JCATEGORY_DESC</option>
+            <option value="c.title ASC">JCATEGORY_ASC</option>
+        </field>
+        <field name="limit" type="list" label="JGLOBAL_LIST_LIMIT" default="30" class="js-select-submit-on-change">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+        </field>
+    </fields>
+</form>

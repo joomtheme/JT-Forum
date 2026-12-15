@@ -1,0 +1,196 @@
+<?php
+
+/**
+ * @package     JTForum
+ * @copyright   (C) 2026 Joomla! Türkiye
+ * @license     GNU General Public License version 2 or later; see LICENSE
+ */
+
+namespace JoomlaTR\Component\JtForum\Site\View\Forum;
+
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use JoomlaTR\Component\JtForum\Administrator\Helper\AttachmentPolicy;
+
+\defined('_JEXEC') or die;
+
+/**
+ * Render accessible category navigation and the discussion landing area.
+ */
+final class HtmlView extends BaseHtmlView
+{
+    protected array $categories = [];
+    protected ?array $selectedCategory = null;
+    protected array $stats = [];
+    protected array $postingCategories = [];
+    protected bool $compose = false;
+    protected array $children = [];
+    protected ?array $topic = null;
+    protected array $records = [];
+    protected array $authors = [];
+    protected string $filter = 'latest';
+    protected array $reactions = [];
+    protected bool $canReact = false;
+    protected array $selectedTags = [];
+    protected array $availableTags = [];
+    protected array $topicTags = [];
+    protected int $tagId = 0;
+    protected bool $canTag = false;
+    protected bool $canSubscribe = false;
+    protected bool $subscribed = false;
+    protected bool $mailEnabled = false;
+    protected bool $mailPreference = false;
+    protected bool $canReport = false;
+    protected array $attachments = [];
+    protected bool $canUpload = false;
+    protected int $attachmentCount = 0;
+    protected int $attachmentKib = 0;
+    protected int $offset = 0;
+    protected int $pageSize = 30;
+    protected bool $hasMore = false;
+    protected ?\Joomla\CMS\Form\Form $discussionForm = null;
+
+    protected int $editing = -1;
+    protected array $editable = [];
+
+    public function display($tpl = null): void
+    {
+        /** @var \JoomlaTR\Component\JtForum\Site\Model\ForumModel $model */
+        $model = $this->getModel();
+        $this->categories = $model->getCategories();
+        $this->filter = $model->getState('forum.filter', 'latest');
+        $topicId = (int) $model->getState('forum.topic', 0);
+        $this->offset = (int) $model->getState('forum.offset', 0);
+
+        if ($topicId !== 0) {
+            $this->topic = $model->getDiscussion($topicId, $this->categories);
+            $this->selectedCategory = $this->categories[(int) $this->topic['catid']];
+            $this->pageSize = $model::REPLIES_PER_PAGE;
+            $this->offset = min(
+                intdiv($this->offset, $this->pageSize),
+                intdiv(max(0, $this->topic['total'] - 2), $this->pageSize)
+            ) * $this->pageSize;
+            $this->records = $model->getReplies($topicId, $this->categories, $this->offset);
+            $this->authors = $model->getAuthors(array_merge([$this->topic], $this->records));
+            $this->reactions = $model->getReactions($topicId, array_column($this->records, 'id'));
+            $this->canReact = $model->canPost((int) $this->topic['catid'], 'forum.react');
+
+            if (!(int) $this->topic['locked'] && $model->canPost((int) $this->topic['catid'], 'forum.reply.create')) {
+                $this->discussionForm = $model->getForm('reply');
+            }
+        } else {
+            $this->selectedCategory = $model->getSelectedCategory($this->categories);
+            $this->records = $this->filter === 'categories' ? [] : $model->getTopics($this->categories, $this->selectedCategory, $this->offset);
+            $this->authors = $model->getAuthors($this->records);
+
+            if ($this->selectedCategory !== null && $model->canPost($this->selectedCategory['id'], 'forum.topic.create')) {
+                $this->discussionForm = $model->getForm('topic');
+                $this->compose = (bool) $model->getState('forum.compose');
+            }
+        }
+
+        if ($this->selectedCategory !== null) {
+            $this->canSubscribe = $model->canPost($this->selectedCategory['id'], 'forum.subscribe');
+            $this->subscribed = $model->isSubscribed($this->topic === null ? 'category' : 'topic', $this->topic === null ? $this->selectedCategory['id'] : (int) $this->topic['id']);
+            $this->mailEnabled = (bool) ComponentHelper::getParams('com_jtforum')->get('mail_notifications', 0);
+            $this->mailPreference = $this->subscribed && $model->getMailPreference($this->topic === null ? 'category' : 'topic', $this->topic === null ? $this->selectedCategory['id'] : (int) $this->topic['id']);
+            $this->canReport = $this->topic !== null && $model->canPost($this->selectedCategory['id'], 'forum.report');
+        }
+
+        $this->availableTags = $model->getAvailableTags();
+        $this->tagId = (int) $model->getState('forum.tag', 0);
+        $this->topicTags = $model->getTopicTags($this->topic === null ? array_column($this->records, 'id') : [(int) $this->topic['id']], $this->availableTags);
+        $this->canTag = $this->topic === null && $this->selectedCategory !== null
+            && $model->canPost($this->selectedCategory['id'], 'forum.tag');
+
+        $this->hasMore = count($this->records) > $this->pageSize;
+        $this->records = array_slice($this->records, 0, $this->pageSize);
+        if ($this->topic !== null) {
+            $this->editing = (int) $model->getState('forum.edit', -1);
+            foreach (array_merge([$this->topic], $this->records) as $index => $message) {
+                $post = $index ? (int) $message['id'] : 0;
+                if ($model->canEdit($this->topic, $message)) {
+                    $this->editable[$post] = true;
+                    if ($this->editing === $post) {
+                        $this->discussionForm = $model->getForm($post ? 'reply' : 'topic');
+                        $this->discussionForm->bind([
+                            'title' => $this->topic['title'],
+                            'body' => \JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml::render(
+                                $message['body'],
+                                (int) $message['body_format']
+                            ),
+                        ]);
+                    }
+                }
+            }
+            if ($this->editing >= 0 && !isset($this->editable[$this->editing])) {
+                throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+            }
+            $this->attachments = $model->getAttachments((int) $this->topic['id'], array_column($this->records, 'id'));
+        }
+        if ($this->discussionForm !== null && ($draft = $model->getState('forum.draft'))) {
+            $this->discussionForm->bind($draft);
+            $this->selectedTags = $draft['tags'];
+            $this->compose = true;
+        }
+        $this->canUpload = $this->editing < 0 && $this->discussionForm !== null && $this->selectedCategory !== null
+            && AttachmentPolicy::enabled() && $model->canPost($this->selectedCategory['id'], 'forum.attachment.upload');
+        $this->attachmentCount = AttachmentPolicy::maxCount();
+        $this->attachmentKib = intdiv(AttachmentPolicy::maxBytes(), 1024);
+        $parent = $this->selectedCategory['id'] ?? 1;
+        $this->children = array_filter(
+            $this->categories,
+            static fn (array $category): bool => $category['parent_id'] === $parent
+        );
+
+        if ($this->topic === null) {
+            if ($this->filter === 'categories') {
+                $this->children = $this->categories;
+            } elseif ($this->filter !== 'home' || $this->tagId || $this->offset) {
+                $this->children = [];
+            }
+            if (!$this->selectedCategory && !$this->tagId && !$this->offset && $this->filter === 'home') {
+                $featured = (array) ComponentHelper::getParams('com_jtforum')->get('featured', []);
+                if ($featured) {
+                    $this->children = array_intersect_key($this->categories, array_flip(array_map('intval', $featured)));
+                }
+            }
+            if (!$this->selectedCategory && $this->filter === 'home'
+                && !ComponentHelper::getParams('com_jtforum')->get('show_categories', 1)) {
+                $this->children = [];
+            }
+            $this->stats = $model->getCategoryStats($this->children, $this->filter === 'categories');
+        }
+
+        if (!$this->getCurrentUser()->guest) {
+            $this->postingCategories = array_filter(
+                $this->categories,
+                static fn (array $item): bool => $model->canPost($item['id'], 'forum.topic.create')
+            );
+        }
+
+        $document = $this->getDocument();
+        $document->getWebAssetManager()->useStyle('com_jtforum.frontend')->useScript('com_jtforum.navigation');
+        if ($this->discussionForm !== null) {
+            // TinyMCE's resize separator lacks an accessible value. Scope this to the body field.
+            $document->addScriptOptions('plg_editor_tinymce', ['tinyMCE' => ['body' => ['resize' => false]]]);
+        }
+        if ($this->discussionForm !== null && $this->canTag && $this->availableTags) {
+            Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
+            Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');
+            $document->getWebAssetManager()
+                ->usePreset('choicesjs')
+                ->useScript('webcomponent.field-fancy-select');
+        }
+        if ($this->attachments) {
+            $document->getWebAssetManager()->useStyle('com_jtforum.gallery')->useScript('com_jtforum.gallery');
+        }
+        if ($this->canUpload) {
+            $document->getWebAssetManager()->useScript('com_jtforum.attachments');
+        }
+        $document->setTitle($this->topic['title'] ?? Text::_('COM_JTFORUM'));
+
+        parent::display($tpl);
+    }
+}

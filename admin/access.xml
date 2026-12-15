@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<access component="com_jtforum">
+    <section name="component">
+        <action name="core.admin" title="JACTION_ADMIN"/>
+        <action name="core.options" title="JACTION_OPTIONS"/>
+        <action name="core.manage" title="JACTION_MANAGE"/>
+        <action name="core.create" title="JACTION_CREATE"/>
+        <action name="core.delete" title="JACTION_DELETE"/>
+        <action name="core.edit" title="JACTION_EDIT"/>
+        <action name="core.edit.own" title="JACTION_EDITOWN"/>
+        <action name="core.edit.state" title="JACTION_EDITSTATE"/>
+        <action name="forum.topic.create" title="COM_JTFORUM_ACTION_TOPIC_CREATE"/>
+        <action name="forum.reply.create" title="COM_JTFORUM_ACTION_REPLY_CREATE"/>
+        <action name="forum.moderate" title="COM_JTFORUM_ACTION_MODERATE"/>
+        <action name="forum.react" title="COM_JTFORUM_ACTION_REACT"/>
+        <action name="forum.subscribe" title="COM_JTFORUM_ACTION_SUBSCRIBE"/>
+        <action name="forum.report" title="COM_JTFORUM_ACTION_REPORT"/>
+        <action name="forum.tag" title="COM_JTFORUM_ACTION_TAG"/>
+        <action name="forum.attachment.upload" title="COM_JTFORUM_ACTION_ATTACHMENT_UPLOAD"/>
+        <action name="forum.attachment.download" title="COM_JTFORUM_ACTION_ATTACHMENT_DOWNLOAD"/>
+    </section>
+    <section name="category">
+        <action name="core.create" title="JACTION_CREATE"/>
+        <action name="core.delete" title="JACTION_DELETE"/>
+        <action name="core.edit" title="JACTION_EDIT"/>
+        <action name="core.edit.own" title="JACTION_EDITOWN"/>
+        <action name="core.edit.state" title="JACTION_EDITSTATE"/>
+        <action name="forum.topic.create" title="COM_JTFORUM_ACTION_TOPIC_CREATE"/>
+        <action name="forum.reply.create" title="COM_JTFORUM_ACTION_REPLY_CREATE"/>
+        <action name="forum.moderate" title="COM_JTFORUM_ACTION_MODERATE"/>
+        <action name="forum.react" title="COM_JTFORUM_ACTION_REACT"/>
+        <action name="forum.subscribe" title="COM_JTFORUM_ACTION_SUBSCRIBE"/>
+        <action name="forum.report" title="COM_JTFORUM_ACTION_REPORT"/>
+        <action name="forum.tag" title="COM_JTFORUM_ACTION_TAG"/>
+        <action name="forum.attachment.upload" title="COM_JTFORUM_ACTION_ATTACHMENT_UPLOAD"/>
+        <action name="forum.attachment.download" title="COM_JTFORUM_ACTION_ATTACHMENT_DOWNLOAD"/>
+    </section>
+</access>

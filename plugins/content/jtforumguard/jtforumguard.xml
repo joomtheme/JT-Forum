@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="content" method="upgrade">
+    <name>PLG_CONTENT_JTFORUMGUARD</name>
+    <author>Joomla! Türkiye</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Joomla! Türkiye</copyright>
+    <license>GPL-2.0-or-later</license>
+    <authorEmail>info@joomlatr.org</authorEmail>
+    <authorUrl>https://joomlatr.org</authorUrl>
+    <version>1.0.1</version>
+    <description>PLG_CONTENT_JTFORUMGUARD_XML_DESCRIPTION</description>
+    <namespace path="src">JoomlaTR\Plugin\Content\Jtforumguard</namespace>
+    <files>
+        <folder plugin="jtforumguard">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_content_jtforumguard.ini</language>
+        <language tag="en-GB">language/en-GB/plg_content_jtforumguard.sys.ini</language>
+        <language tag="tr-TR">language/tr-TR/plg_content_jtforumguard.ini</language>
+        <language tag="tr-TR">language/tr-TR/plg_content_jtforumguard.sys.ini</language>
+    </languages>
+</extension>

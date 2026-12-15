@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="jtforum" label="COM_JTFORUM">
+            <field name="forum_icon" type="list" label="COM_JTFORUM_ICON" default="folder" validate="options">
+                <option value="folder">COM_JTFORUM_FOLDER</option>
+                <option value="comments">COM_JTFORUM_COMMENTS</option>
+                <option value="users">COM_JTFORUM_USERS</option>
+                <option value="code">COM_JTFORUM_CODE</option>
+                <option value="book">COM_JTFORUM_BOOK</option>
+                <option value="star">COM_JTFORUM_STAR</option>
+            </field>
+            <field name="forum_tone" type="list" label="COM_JTFORUM_TONE" default="default" validate="options">
+                <option value="default">JDEFAULT</option>
+                <option value="teal">COM_JTFORUM_TEAL</option>
+                <option value="blue">COM_JTFORUM_BLUE</option>
+                <option value="rose">COM_JTFORUM_ROSE</option>
+                <option value="amber">COM_JTFORUM_AMBER</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

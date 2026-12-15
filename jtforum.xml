@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+    <name>JT Forum</name>
+    <element>com_jtforum</element>
+    <author>Joomla! Türkiye</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Joomla! Türkiye</copyright>
+    <license>GPL-2.0-or-later</license>
+    <authorEmail>info@joomlatr.org</authorEmail>
+    <authorUrl>https://joomlatr.org</authorUrl>
+    <version>1.0.1</version>
+    <description>COM_JTFORUM_XML_DESCRIPTION</description>
+    <namespace path="src">JoomlaTR\Component\JtForum</namespace>
+    <scriptfile>script.php</scriptfile>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+            <file driver="postgresql" charset="utf8">sql/install.postgresql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+            <file driver="postgresql" charset="utf8">sql/uninstall.postgresql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+            <schemapath type="postgresql">sql/updates/postgresql</schemapath>
+        </schemas>
+    </update>
+    <files folder="site">
+        <folder>forms</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="site/language">
+        <language tag="en-GB">en-GB/com_jtforum.ini</language>
+        <language tag="tr-TR">tr-TR/com_jtforum.ini</language>
+    </languages>
+    <media destination="com_jtforum" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+    <administration>
+        <menu img="class:comments">COM_JTFORUM</menu>
+        <submenu>
+            <menu link="option=com_jtforum&amp;view=dashboard"
+                img="class:home">COM_JTFORUM_MENU_DASHBOARD</menu>
+            <menu link="option=com_categories&amp;view=categories&amp;extension=com_jtforum"
+                img="class:folder">COM_JTFORUM_MENU_CATEGORIES</menu>
+            <menu link="option=com_jtforum&amp;view=moderation"
+                img="class:shield-alt">COM_JTFORUM_MENU_MODERATION</menu>
+        </submenu>
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>forms</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages folder="admin/language">
+            <language tag="en-GB">en-GB/com_jtforum.ini</language>
+            <language tag="en-GB">en-GB/com_jtforum.sys.ini</language>
+            <language tag="tr-TR">tr-TR/com_jtforum.ini</language>
+            <language tag="tr-TR">tr-TR/com_jtforum.sys.ini</language>
+        </languages>
+    </administration>
+</extension>

@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS #__jtforum_limits;
+DROP TABLE IF EXISTS #__jtforum_cleanup;
+DROP TABLE IF EXISTS #__jtforum_queue;
+DROP TABLE IF EXISTS #__jtforum_audit;
+DROP TABLE IF EXISTS `#__jtforum_attachments`;
+DROP TABLE IF EXISTS `#__jtforum_topic_tags`;
+DROP TABLE IF EXISTS `#__jtforum_reports`;
+DROP TABLE IF EXISTS `#__jtforum_subscriptions`;
+DROP TABLE IF EXISTS `#__jtforum_likes`;
+DROP TABLE IF EXISTS `#__jtforum_posts`;
+DROP TABLE IF EXISTS `#__jtforum_topics`;
+DELETE FROM #__mail_templates WHERE template_id = 'com_jtforum.notification';
+DELETE FROM #__contentitem_tag_map WHERE type_alias = 'com_jtforum.forum';
+DELETE FROM #__ucm_content WHERE core_type_alias = 'com_jtforum.forum';
+DELETE FROM #__content_types WHERE type_alias = 'com_jtforum.forum';

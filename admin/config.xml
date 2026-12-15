@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <fieldset name="appearance" label="COM_JTFORUM_APPEARANCE">
+        <field name="appearance" type="list" label="COM_JTFORUM_APPEARANCE" default="auto" filter="cmd">
+            <option value="auto">COM_JTFORUM_AUTO</option>
+            <option value="light">COM_JTFORUM_LIGHT</option>
+            <option value="dark">COM_JTFORUM_DARK</option>
+        </field>
+        <field name="accent" type="list" label="COM_JTFORUM_ACCENT" default="ocean" filter="cmd">
+            <option value="ocean">COM_JTFORUM_OCEAN</option>
+            <option value="pine">COM_JTFORUM_PINE</option>
+            <option value="berry">COM_JTFORUM_BERRY</option>
+        </field>
+        <field name="sidebar" type="list" label="COM_JTFORUM_SIDEBAR" default="tinted" filter="cmd">
+            <option value="tinted">COM_JTFORUM_TINTED</option>
+            <option value="neutral">COM_JTFORUM_NEUTRAL</option>
+        </field>
+        <field name="surface" type="list" label="COM_JTFORUM_SURFACE" default="neutral" filter="cmd">
+            <option value="neutral">COM_JTFORUM_NEUTRAL</option>
+            <option value="tinted">COM_JTFORUM_TINTED</option>
+        </field>
+        <field name="radius" type="list" label="COM_JTFORUM_RADIUS" default="soft" filter="cmd">
+            <option value="soft">COM_JTFORUM_SOFT</option>
+            <option value="round">COM_JTFORUM_ROUND</option>
+            <option value="square">COM_JTFORUM_SQUARE</option>
+        </field>
+        <field name="show_sidebar" type="radio" label="COM_JTFORUM_SHOW_SIDEBAR" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="compact_sidebar" type="radio" label="COM_JTFORUM_COMPACT_SIDEBAR" default="0"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="show_timeline" type="radio" label="COM_JTFORUM_SHOW_TIMELINE" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="show_contents" type="radio" label="COM_JTFORUM_SHOW_CONTENTS" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="featured" type="category" extension="com_jtforum" multiple="true"
+            label="COM_JTFORUM_FEATURED" filter="intarray" layout="joomla.form.field.list-fancy-select" />
+    </fieldset>
+    <fieldset name="discovery" label="COM_JTFORUM_DISCOVERY">
+        <field name="welcome" type="text" label="COM_JTFORUM_WELCOME" filter="string" maxlength="120" />
+        <field name="intro" type="textarea" label="COM_JTFORUM_INTRO" filter="string" maxlength="500" />
+        <field name="show_welcome" type="radio" label="COM_JTFORUM_SHOW_WELCOME" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="show_search" type="radio" label="COM_JTFORUM_SHOW_SEARCH" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="show_categories" type="radio" label="COM_JTFORUM_SHOW_CATEGORIES" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="compact" type="radio" label="COM_JTFORUM_COMPACT" default="0"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+    <fieldset name="reports" label="COM_JTFORUM_REPORT_SETTINGS" description="COM_JTFORUM_REPORT_SETTINGS_DESC">
+        <field name="report_button" type="text" hint="COM_JTFORUM_REPORT" label="COM_JTFORUM_REPORT_BUTTON_LABEL" filter="string" maxlength="40" />
+        <field name="report_reason" type="text" hint="COM_JTFORUM_REPORT_REASON" label="COM_JTFORUM_REPORT_REASON_LABEL" filter="string" maxlength="80" />
+        <field name="report_placeholder" type="text" hint="COM_JTFORUM_REPORT_PLACEHOLDER" label="COM_JTFORUM_REPORT_PLACEHOLDER_LABEL" filter="string" maxlength="80" />
+        <field name="report_submit" type="text" hint="COM_JTFORUM_REPORT_SUBMIT" label="COM_JTFORUM_REPORT_SUBMIT_LABEL" filter="string" maxlength="40" />
+        <field name="report_received" type="text" hint="COM_JTFORUM_REPORT_RECEIVED" label="COM_JTFORUM_REPORT_RECEIVED_LABEL" filter="string" maxlength="250" />
+        <field name="report_spam" type="text" hint="COM_JTFORUM_REPORT_SPAM" label="COM_JTFORUM_REPORT_SPAM" filter="string" maxlength="80" />
+        <field name="report_abuse" type="text" hint="COM_JTFORUM_REPORT_ABUSE" label="COM_JTFORUM_REPORT_ABUSE" filter="string" maxlength="80" />
+        <field name="report_other" type="text" hint="COM_JTFORUM_REPORT_OTHER" label="COM_JTFORUM_REPORT_OTHER" filter="string" maxlength="80" />
+        <field name="report_extra" type="subform" multiple="true" max="12"
+            addruleprefix="JoomlaTR\Component\JtForum\Administrator\Rule" validate="reasons" message="COM_JTFORUM_REPORT_EXTRA_INVALID"
+            layout="joomla.form.field.subform.repeatable-grid" buttons="add,remove" label="COM_JTFORUM_REPORT_EXTRA"
+            description="COM_JTFORUM_REPORT_EXTRA_DESC">
+            <form>
+                <field name="code" type="text" label="COM_JTFORUM_REPORT_CODE" required="true" maxlength="16"
+                    filter="string"
+                    pattern="^(?!(spam|abuse|other)$)[a-z][a-z0-9_]{0,15}$" />
+                <field name="label" type="text" label="COM_JTFORUM_REPORT_TEXT" required="true" filter="string" maxlength="80" />
+            </form>
+        </field>
+    </fieldset>
+    <fieldset name="notifications" label="COM_JTFORUM_MAIL_SETTINGS">
+        <field name="mail_notifications" type="radio" label="COM_JTFORUM_MAIL_ENABLE"
+            description="COM_JTFORUM_MAIL_ENABLE_DESC" default="0" filter="integer"
+            layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+    <fieldset name="attachments" label="COM_JTFORUM_ATTACHMENTS">
+        <field name="attachments_enabled" type="radio" label="COM_JTFORUM_ATTACHMENTS_ENABLE"
+            default="0" filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="attachment_storage_base" type="text" label="COM_JTFORUM_STORAGE_BASE"
+            description="COM_JTFORUM_STORAGE_BASE_DESC" filter="string" />
+        <field name="quota_mib" type="number" label="COM_JTFORUM_QUOTA_MIB" default="512" min="1" max="1048576" filter="integer"/>
+        <field name="actions_per_minute" type="number" label="COM_JTFORUM_ACTIONS_PER_MINUTE" default="30" min="1" max="600" filter="integer"/>
+        <field name="attachment_count" type="number" label="COM_JTFORUM_ATTACHMENT_COUNT"
+            default="3" min="1" max="3" filter="integer"/>
+        <field name="attachment_kib" type="number" label="COM_JTFORUM_ATTACHMENT_SIZE"
+            default="1024" min="1" max="1024" filter="integer"/>
+    </fieldset>
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
+        <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL"
+            filter="rules" validate="rules" component="com_jtforum" section="component"/>
+    </fieldset>
+</config>

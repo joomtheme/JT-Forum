@@ -1,0 +1,10 @@
+/* Keep component styles scoped to JT Forum and compatible with RTL. */
+.jtforum {
+    padding-block: 1rem;
+    overflow-wrap: anywhere;
+}
+
+/* Let Atum shrink the content column alongside its collapsed sidebar. */
+body.com_jtforum.view-moderation .container-main {
+    min-inline-size: 0;
+}

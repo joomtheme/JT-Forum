@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <field name="title" type="text" label="COM_JTFORUM_TOPIC_TITLE"
+        required="true" maxlength="180" filter="raw"/>
+    <field name="body" type="editor" label="COM_JTFORUM_MESSAGE"
+        required="true" editor="tinymce|none" buttons="false" height="260" filter="raw"/>
+</form>

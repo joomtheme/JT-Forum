@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+    <name>PKG_JTFORUM</name>
+    <packagename>jtforum</packagename>
+    <author>Joomla! Türkiye</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Joomla! Türkiye</copyright>
+    <license>GPL-2.0-or-later</license>
+    <authorEmail>info@joomlatr.org</authorEmail>
+    <authorUrl>https://joomlatr.org</authorUrl>
+    <version>1.0.1</version>
+    <description>PKG_JTFORUM_XML_DESCRIPTION</description>
+    <blockChildUninstall>true</blockChildUninstall>
+    <scriptfile>script.php</scriptfile>
+    <files folder="packages">
+        <file type="plugin" id="jtforumguard" group="content">plg_content_jtforumguard.zip</file>
+        <file type="plugin" id="jtforum" group="privacy">plg_privacy_jtforum.zip</file>
+        <file type="plugin" id="jtforum" group="user">plg_user_jtforum.zip</file>
+        <file type="plugin" id="jtforum" group="task">plg_task_jtforum.zip</file>
+        <file type="plugin" id="jtforum" group="finder">plg_finder_jtforum.zip</file>
+        <file type="component" id="com_jtforum">com_jtforum.zip</file>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/pkg_jtforum.sys.ini</language>
+        <language tag="tr-TR">tr-TR/pkg_jtforum.sys.ini</language>
+    </languages>
+</extension>

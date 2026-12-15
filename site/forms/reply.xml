@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <field name="body" type="editor" label="COM_JTFORUM_MESSAGE"
+        required="true" editor="tinymce|none" buttons="false" height="260" filter="raw"/>
+</form>

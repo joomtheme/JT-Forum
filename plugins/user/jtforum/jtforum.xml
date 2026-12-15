@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="user" method="upgrade">
+    <name>PLG_USER_JTFORUM</name>
+    <author>Joomla! Türkiye</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Joomla! Türkiye</copyright>
+    <license>GPL-2.0-or-later</license>
+    <authorEmail>info@joomlatr.org</authorEmail>
+    <authorUrl>https://joomlatr.org</authorUrl>
+    <version>1.0.1</version>
+    <description>PLG_USER_JTFORUM_XML_DESCRIPTION</description>
+    <namespace path="src">JoomlaTR\Plugin\User\Jtforum</namespace>
+    <files>
+        <folder plugin="jtforum">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_user_jtforum.ini</language>
+        <language tag="en-GB">language/en-GB/plg_user_jtforum.sys.ini</language>
+        <language tag="tr-TR">language/tr-TR/plg_user_jtforum.ini</language>
+        <language tag="tr-TR">language/tr-TR/plg_user_jtforum.sys.ini</language>
+    </languages>
+</extension>
