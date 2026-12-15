@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.23] - 2026-12-15
+
+### Fixed
+- Only top-level categories appear as cards on the forum homepage and Categories page, even when a child is featured. Child categories remain accessible through indented navigation links, their parent page and existing URLs. Permissions and per-category counts are unchanged.
+
 ## [1.0.22] - 2026-12-15
 
 ### Changed

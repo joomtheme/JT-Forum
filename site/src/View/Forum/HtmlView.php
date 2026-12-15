@@ -151,29 +151,28 @@ final class HtmlView extends BaseHtmlView
             && AttachmentPolicy::enabled() && $model->canPost($this->selectedCategory['id'], 'forum.attachment.upload');
         $this->attachmentCount = AttachmentPolicy::maxCount();
         $this->attachmentKib = intdiv(AttachmentPolicy::maxBytes(), 1024);
-        $parent = $this->selectedCategory['id'] ?? 1;
+        $directory = $this->topic === null && $this->filter === 'categories';
+        $parent = $directory ? 1 : ($this->selectedCategory['id'] ?? 1);
         $this->children = array_filter(
             $this->categories,
             static fn (array $category): bool => $category['parent_id'] === $parent
         );
 
         if ($this->topic === null) {
-            if ($this->filter === 'categories') {
-                $this->children = $this->categories;
-            } elseif ($this->filter !== 'home' || $this->tagId || $this->offset) {
+            if (!$directory && ($this->filter !== 'home' || $this->tagId || $this->offset)) {
                 $this->children = [];
             }
             if (!$this->selectedCategory && !$this->tagId && !$this->offset && $this->filter === 'home') {
                 $featured = (array) ComponentHelper::getParams('com_jtforum')->get('featured', []);
                 if ($featured) {
-                    $this->children = array_intersect_key($this->categories, array_flip(array_map('intval', $featured)));
+                    $this->children = array_intersect_key($this->children, array_flip(array_map('intval', $featured)));
                 }
             }
             if (!$this->selectedCategory && $this->filter === 'home'
                 && !ComponentHelper::getParams('com_jtforum')->get('show_categories', 1)) {
                 $this->children = [];
             }
-            $this->stats = $model->getCategoryStats($this->children, $this->filter === 'categories');
+            $this->stats = $model->getCategoryStats($this->children, $directory);
         }
 
         if (!$this->getCurrentUser()->guest) {

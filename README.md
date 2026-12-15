@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.22 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.0.23 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.22.zip"><strong>Download JT Forum 1.0.22 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.23.zip"><strong>Download JT Forum 1.0.23 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
 </p>
 
 JT Forum is a free, open-source forum extension for Joomla, built by [Joomla! Türkiye](https://joomlatr.org/). Members use their existing Joomla accounts to ask questions, share answers and follow discussions.
@@ -24,6 +24,7 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 
 ## For your community
 
+- **Browse categories.** The forum homepage and Categories page show only top-level cards. Featuring a child category does not add a homepage card. Open a parent or use the indented links in the navigation to reach its children.
 - **Find a discussion.** Browse categories and Joomla tags, filter by solved or unsolved topics, or search the whole site with Joomla Smart Search. Expand “What does search include?” for the indexing rules. Only public, published forum topic titles in all-language category paths are indexed. Messages and attachments are excluded.
 - **Follow a conversation.** Follow a single topic or an entire category. Members can opt in to email notifications separately.
 - **Share a solution.** Write a formatted reply, attach files and browse images in a keyboard-accessible gallery.
@@ -37,9 +38,9 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 ## Try it on a test site
 
 > [!IMPORTANT]
-> **Test 1.0.22 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
+> **Test 1.0.23 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
 
-Download [`pkg_jtforum-1.0.22.zip`](dist/pkg_jtforum-1.0.22.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.22.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
+Download [`pkg_jtforum-1.0.23.zip`](dist/pkg_jtforum-1.0.23.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.23.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
 
 1. Open **System → Install → Extensions** and upload the package without extracting it.
 2. Under **System → Manage → Extensions**, verify that JT Forum and its five plugins are enabled.
@@ -67,9 +68,9 @@ A **Log in to ask a question** card appears on forum and category pages where ne
 
 If another session saves a change first, the editor restores your draft and warns you. Compare it with the latest message before saving again. Update custom overrides of `default_discussions.php` to include the hidden `jform[revision]` field. Older edit forms without it trigger the same warning. Single-message topics omit the timeline. Longer threads keep the timeline and solution link.
 
-## Direct upgrade from 1.0.1, 1.0.20 or 1.0.21
+## Direct upgrade from 1.0.1, 1.0.20, 1.0.21 or 1.0.22
 
-Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. 1.0.22 blocks uninstall by default. Allowing removal drops the forum tables.** Check schema version 1.0.22, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
+Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. 1.0.23 blocks uninstall by default. Allowing removal drops the forum tables.** Check schema version 1.0.23, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
 
 ## Plugins and troubleshooting
 

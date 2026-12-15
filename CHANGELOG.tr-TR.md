@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## [1.0.23] - 2026-12-15
+
+### Düzeltmeler
+- Forum ana sayfasında ve Kategoriler sayfasında artık yalnızca en üst düzey kategoriler kart olarak gösterilir. Öne çıkarılan alt kategoriler de bu kurala uyar. Alt kategorilere menüdeki girintili bağlantılardan, üst kategori sayfasından ve mevcut adreslerinden erişilebilir. İzinler ve kategori başına konu ve yanıt sayıları korunur.
+
 ## [1.0.22] - 2026-12-15
 
 ### Değişenler
