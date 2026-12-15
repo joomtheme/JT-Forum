@@ -8,7 +8,7 @@ Yalıtılmış bir Joomla 6.2.2 sitesi, PHP 8.3–8.5, Node.js ve Python 3 kulla
 python3 tools/build.py
 python3 tests/check.py
 php tests/permissions.php /path/to/joomla
-(cd dist && sha256sum -c pkg_jtforum-1.0.21.zip.sha256)
+(cd dist && sha256sum -c pkg_jtforum-1.0.22.zip.sha256)
 ```
 
 Install with Joomla’s extension installer. Test a clean site and an upgrade from 1.0.1 with seeded content on both SQL drivers. Check guest, member and moderator access, both languages, keyboard navigation and small screens. Submit a focused PR with reproduction steps, test evidence and rollback guidance.
