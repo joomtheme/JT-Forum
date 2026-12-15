@@ -24,6 +24,24 @@
             <option value="round">COM_JTFORUM_ROUND</option>
             <option value="square">COM_JTFORUM_SQUARE</option>
         </field>
+        <field name="guest_login" type="radio" label="COM_JTFORUM_GUEST_LOGIN"
+            description="COM_JTFORUM_GUEST_LOGIN_DESC" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="guest_discussion" type="radio" label="COM_JTFORUM_GUEST_DISCUSSION"
+            description="COM_JTFORUM_GUEST_DISCUSSION_DESC" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="guest_register" type="radio" label="COM_JTFORUM_GUEST_REGISTER"
+            description="COM_JTFORUM_GUEST_REGISTER_DESC" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
         <field name="show_sidebar" type="radio" label="COM_JTFORUM_SHOW_SIDEBAR" default="1"
             filter="integer" layout="joomla.form.field.radio.switcher">
             <option value="0">JNO</option>
@@ -118,5 +136,13 @@
     <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
         <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL"
             filter="rules" validate="rules" component="com_jtforum" section="component"/>
+    </fieldset>
+    <fieldset name="removal" label="COM_JTFORUM_REMOVAL">
+        <field name="allow_uninstall" type="radio" label="COM_JTFORUM_ALLOW_UNINSTALL"
+            description="COM_JTFORUM_ALLOW_UNINSTALL_DESC" default="0"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
     </fieldset>
 </config>

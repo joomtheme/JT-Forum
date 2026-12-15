@@ -16,6 +16,8 @@ use JoomlaTR\Component\JtForum\Administrator\Helper\ReportOptions;
 
 \defined('_JEXEC') or die;
 
+$reportReasons = [];
+$reportButton = $reportLabel = $reportPlaceholder = $reportSubmit = '';
 if ($this->canReport) {
     $reportReasons = ReportOptions::reasons();
     $reportButton = ReportOptions::text('button');
@@ -303,6 +305,20 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
         </nav>
     <?php endif; ?>
 
+    <?php if ($topicId && $this->guestLogin) : ?>
+        <section class="jtforum-invite jtforum-join" aria-labelledby="jtforum-join-title">
+            <div>
+                <h2 class="h5 mb-1" id="jtforum-join-title"><?php echo Text::_('COM_JTFORUM_JOIN_DISCUSSION'); ?></h2>
+                <p class="mb-0"><?php echo Text::_($this->guestRegister ? 'COM_JTFORUM_LOGIN_OR_REGISTER_TO_REPLY' : 'COM_JTFORUM_LOGIN_TO_REPLY'); ?></p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-primary" href="<?php echo $this->escape($this->guestLogin); ?>"><?php echo Text::_('COM_JTFORUM_LOGIN'); ?></a>
+                <?php if ($this->guestRegister) : ?>
+                    <a class="btn btn-outline-primary" href="<?php echo $this->escape($this->guestRegister); ?>"><?php echo Text::_('COM_JTFORUM_REGISTER'); ?></a>
+                <?php endif; ?>
+            </div>
+        </section>
+    <?php endif; ?>
     <?php if ($this->discussionForm !== null) : ?>
         <details class="mt-4" id="jtforum-editor"<?php echo $this->editing >= 0 || $this->compose ? ' open' : ''; ?>>
             <summary class="btn btn-primary"><?php echo $this->escape(Text::_($this->editing >= 0 ? 'JACTION_EDIT' : ($topicId ? 'COM_JTFORUM_REPLY' : 'COM_JTFORUM_NEW_TOPIC'))); ?></summary>

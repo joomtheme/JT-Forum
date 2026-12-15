@@ -1,7 +1,7 @@
 {
     "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
     "name": "com_jtforum",
-    "version": "1.0.20",
+    "version": "1.0.21",
     "description": "JT Forum web assets",
     "license": "GPL-2.0-or-later",
     "assets": [
@@ -36,7 +36,7 @@
             "name": "com_jtforum.navigation",
             "type": "script",
             "uri": "com_jtforum/navigation.js",
-            "version": "1.0.20",
+            "version": "1.0.21",
             "attributes": {
                 "type": "module"
             }

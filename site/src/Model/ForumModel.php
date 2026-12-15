@@ -272,16 +272,6 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
         }
 
         $db = $this->getDatabase();
-        $replyCount = $db->createQuery()
-            ->select('COUNT(*)')
-            ->from($db->quoteName('#__jtforum_posts', 'p'))
-            ->where($db->quoteName('p.topic_id') . ' = ' . $db->quoteName('t.id'))
-            ->where($db->quoteName('p.state') . ' = 1');
-        $lastReply = $db->createQuery()
-            ->select('MAX(' . $db->quoteName('p.created') . ')')
-            ->from($db->quoteName('#__jtforum_posts', 'p'))
-            ->where($db->quoteName('p.topic_id') . ' = ' . $db->quoteName('t.id'))
-            ->where($db->quoteName('p.state') . ' = 1');
         $participant = $db->createQuery()
             ->select('p.user_id')
             ->from($db->quoteName('#__jtforum_posts', 'p'))
@@ -291,8 +281,6 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
             ->select($db->quoteName(['t.id', 't.catid', 't.title', 't.created', 't.locked', 't.pinned', 't.user_id', 't.view_count']))
             ->select('(' . $participant . ') AS participant_id')
             ->select('COALESCE(answer.id, 0) AS accepted_post_id')
-            ->select('(' . $replyCount . ') AS ' . $db->quoteName('reply_count'))
-            ->select('COALESCE((' . $lastReply . '), ' . $db->quoteName('t.created') . ') AS ' . $db->quoteName('last_activity'))
             ->from($db->quoteName('#__jtforum_topics', 't'))
             ->leftJoin($db->quoteName('#__jtforum_posts', 'answer')
                 . ' ON answer.id = t.accepted_post_id AND answer.topic_id = t.id AND answer.state = 1')
@@ -311,6 +299,32 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
             $query->where('EXISTS (' . $tagQuery . ')')->bind(':tag', $tagId, ParameterType::INTEGER);
         }
         $filter = $this->getState('forum.filter', 'latest');
+
+        // Broad activity sorts would otherwise run two correlated aggregates per topic.
+        // Selective views can use the existing topic/state index for just the matching IDs.
+        if (!$selected && !$tagId && in_array($filter, ['latest', 'all', 'home', 'popular', 'unsolved'], true)) {
+            $stats = $db->createQuery()
+                ->select('topic_id, COUNT(*) AS replies, MAX(created) AS last_reply')
+                ->from($db->quoteName('#__jtforum_posts'))
+                ->where('state = 1')
+                ->group('topic_id');
+            $query->leftJoin('(' . $stats . ') AS activity ON activity.topic_id = t.id')
+                ->select('COALESCE(activity.replies, 0) AS reply_count')
+                ->select('COALESCE(activity.last_reply, t.created) AS last_activity');
+        } else {
+            $replyCount = $db->createQuery()
+                ->select('COUNT(*)')
+                ->from($db->quoteName('#__jtforum_posts', 'p'))
+                ->where($db->quoteName('p.topic_id') . ' = ' . $db->quoteName('t.id'))
+                ->where($db->quoteName('p.state') . ' = 1');
+            $lastReply = $db->createQuery()
+                ->select('MAX(' . $db->quoteName('p.created') . ')')
+                ->from($db->quoteName('#__jtforum_posts', 'p'))
+                ->where($db->quoteName('p.topic_id') . ' = ' . $db->quoteName('t.id'))
+                ->where($db->quoteName('p.state') . ' = 1');
+            $query->select('(' . $replyCount . ') AS reply_count')
+                ->select('COALESCE((' . $lastReply . '), t.created) AS last_activity');
+        }
 
         if (in_array($filter, ['following', 'followedtopics', 'followedcategories'], true)) {
             $userId = (int) $this->getCurrentUser()->id;
