@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 tools/build.py
           cd dist
-          sha256sum -c pkg_jtforum-1.0.22.zip.sha256
+          sha256sum -c pkg_jtforum-1.0.23.zip.sha256
           git diff --exit-code .
       - name: Exercise direct PostgreSQL upgrade on the runner
         if: matrix.php == '8.4'
@@ -44,6 +44,9 @@ jobs:
           sudo -u postgres createdb --owner=jtci jtci21
           unzip -q /tmp/cms.zip -d /tmp/upgrade21
           PGDATABASE=jtci21 bash tests/lifecycle.sh /tmp/upgrade21 1.0.21
+          sudo -u postgres createdb --owner=jtci jtci22
+          unzip -q /tmp/cms.zip -d /tmp/upgrade22
+          PGDATABASE=jtci22 bash tests/lifecycle.sh /tmp/upgrade22 1.0.22
       - name: Static analysis
         if: matrix.php == '8.4'
         run: |
@@ -82,7 +85,7 @@ jobs:
           php-version: '8.4'
           extensions: mysqli, gd, intl, zip, mbstring
           coverage: none
-      - name: Fresh MySQL install and three direct upgrades
+      - name: Fresh MySQL install and four direct upgrades
         run: |
           sudo systemctl start mysql
           curl -fsSL https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip -o /tmp/cms.zip

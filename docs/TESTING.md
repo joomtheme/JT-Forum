@@ -11,7 +11,7 @@ python3 tests/check.py
 php tests/permissions.php /path/to/cms
 JT_CMS=/path/to/cms vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/phpcs --report=summary
-(cd dist && sha256sum -c pkg_jtforum-1.0.22.zip.sha256)
+(cd dist && sha256sum -c pkg_jtforum-1.0.23.zip.sha256)
 ```
 
 Set PGHOST, PGUSER, PGPASSWORD and PGDATABASE for each new empty database. Extract Joomla separately for each run. The integration user needs CREATEDB for the restore check. Use a virtual environment for Python. The SMTP capture uses loopback port 1026 only. Port 9101 must be free. JT_EXECUTABLE can specify local Chromium for a single-engine run. JT_AXE may point to axe.min.js.
@@ -22,6 +22,7 @@ Her çalıştırmada ayrı boş veritabanı için PGHOST, PGUSER, PGPASSWORD ve 
 PGDATABASE=jtqa_old bash tests/lifecycle.sh /tmp/old 1.0.1
 PGDATABASE=jtqa_previous bash tests/lifecycle.sh /tmp/previous 1.0.20
 PGDATABASE=jtqa_21 bash tests/lifecycle.sh /tmp/previous21 1.0.21
+PGDATABASE=jtqa_22 bash tests/lifecycle.sh /tmp/previous22 1.0.22
 pip install playwright aiosmtpd==1.4.6
 python -m playwright install --with-deps chromium firefox webkit
 PGDATABASE=jtqa_ci JT_BROWSERS="chromium firefox webkit" bash tests/site.sh /tmp/qa
