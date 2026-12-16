@@ -111,4 +111,4 @@
 
 ## [1.0.1]
 
-Önceki inceleme paketi dist/ dizininde korunuyor.
+İlk inceleme paketi ve sağlama toplamları [arşivde](archive/1.0.1/) korunuyor.

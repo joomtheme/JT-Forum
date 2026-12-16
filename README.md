@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.3.0/pkg_jtforum-1.3.0.zip"><strong>Download JT Forum 1.3.0 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
+  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.3.0/pkg_jtforum-1.3.0.zip"><strong>Download JT Forum 1.3.0 (ZIP)</strong></a> · <a href="dist/pkg_jtforum-1.3.0.zip.sha256">SHA-256</a> · <a href="archive/">Previous versions</a>
 </p>
 
 JT Forum is a free, open-source forum extension for Joomla, built by [Joomla! Türkiye](https://joomlatr.org/). Members use their existing Joomla accounts to ask questions, share answers and follow discussions.

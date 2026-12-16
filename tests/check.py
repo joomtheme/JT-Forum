@@ -1,10 +1,11 @@
 """Offline source checks. Run from the project root."""
-from hashlib import sha256
+import hashlib
 import json
 import re
 import subprocess
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 files = [Path(p) for p in subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0') if p]
 version = ET.parse('package/pkg_jtforum.xml').findtext('version')
@@ -76,5 +77,28 @@ download, = update.findall('downloads/downloadurl')
 assert download.get('type') == 'full' and download.get('format') == 'zip'
 assert download.text == f'{release}download/v{version}/{zip_path.name}'
 assert update.findtext('infourl') == f'{release}tag/v{version}'
-assert update.findtext('sha256') == sha256(zip_path.read_bytes()).hexdigest()
+digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+assert update.findtext('sha256') == digest
+assert zip_path.with_suffix('.zip.sha256').read_text().split() == [digest, zip_path.name]
 print('Checked package update metadata, platform boundaries and ZIP digest')
+
+# Only the current release belongs in dist. The untracked preview is a CI build.
+assert {p for p in files if p.parent == Path('dist')} == {zip_path, zip_path.with_suffix('.zip.sha256')}
+archived = {p.parent for p in files if p.parts[0] == 'archive'}
+for folder in sorted(archived):
+    old = folder.name
+    assert folder == Path('archive') / old and old != version, folder
+    package_path = folder / f'pkg_jtforum-{old}.zip'
+    assert package_path in files, package_path
+    with ZipFile(package_path) as archive:
+        assert archive.testzip() is None, package_path
+        assert ET.fromstring(archive.read('pkg_jtforum.xml')).findtext('version') == old, package_path
+    if old != '1.0.1':
+        assert folder / f'{old}.md' in files, folder
+    algorithms = ('sha256', 'sha384', 'sha512') if old == '1.0.1' else ('sha256',)
+    for algorithm in algorithms:
+        checksum = package_path.with_suffix('.zip.' + algorithm)
+        assert checksum in files, checksum
+        digest = hashlib.new(algorithm, package_path.read_bytes()).hexdigest()
+        assert checksum.read_text().split() == [digest, package_path.name], checksum
+print('Verified', len(archived), 'archived packages and their checksums')
