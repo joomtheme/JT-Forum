@@ -10,6 +10,9 @@ namespace JoomlaTR\Component\JtForum\Site\View\Forum;
 
 use Joomla\CMS\Access\Access;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Router\SiteRouter;
+use Joomla\CMS\Factory;
+use JoomlaTR\Component\JtForum\Site\Service\Router;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
@@ -138,6 +141,7 @@ final class HtmlView extends BaseHtmlView
 						$this->editRevision = $model->editRevision($message);
                         $this->discussionForm->bind([
                             'title' => $this->topic['title'],
+                            'alias' => $this->topic['alias'],
                             'body' => \JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml::render(
                                 $message['body'],
                                 (int) $message['body_format']
@@ -197,6 +201,40 @@ final class HtmlView extends BaseHtmlView
         }
 
         $document = $this->getDocument();
+
+		if ($document instanceof \Joomla\CMS\Document\HtmlDocument && Factory::getApplication()->get('sef'))
+		{
+			$router = Factory::getContainer()->get(SiteRouter::class)->getComponentRouter('com_jtforum');
+
+			if ($router instanceof Router)
+			{
+				$router->prime($topicId ? [$topicId] : array_merge(array_column($this->records, 'id'), array_column($this->stats, 'id')));
+			}
+
+			if (!empty($this->selectedCategory['public']) && !$this->compose && $this->editing < 0)
+			{
+				$url = 'index.php?option=com_jtforum&view=forum';
+				$url .= $topicId ? '&topicid=' . $topicId : '&catid=' . $this->selectedCategory['id'];
+
+				if (!$topicId && $this->filter !== 'home')
+				{
+					$url .= '&filter=' . $this->filter;
+				}
+
+				if (!$topicId && $this->tagId)
+				{
+					$url .= '&tagid=' . $this->tagId;
+				}
+
+				if ($this->offset)
+				{
+					$url .= '&start=' . $this->offset;
+				}
+
+				$document->addHeadLink(Route::_($url, true, 0, true), 'canonical');
+			}
+		}
+
         $document->getWebAssetManager()->useStyle('com_jtforum.frontend')->useScript('com_jtforum.navigation');
         if ($this->discussionForm !== null) {
             // Keep root-relative links intact and omit TinyMCE's inaccessible resize separator.

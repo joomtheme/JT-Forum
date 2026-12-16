@@ -49,7 +49,7 @@ final class DisplayController extends BaseController
             ));
         }
         // Topic pages are clamped to the last visible reply by the view.
-        $start = max(0, $this->app->getInput()->getInt('start', 0));
+        $start = max(0, $this->app->getInput()->getInt('limitstart', $this->app->getInput()->getInt('start', 0)));
         $model->setState('forum.offset', $model->getState('forum.topic') ? $start : min(100000, $start));
         $model->setState(
             'forum.language',
