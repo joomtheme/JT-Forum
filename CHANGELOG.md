@@ -111,4 +111,4 @@
 
 ## [1.0.1]
 
-Previous review package retained in dist/.
+The original review package and checksums are in [the archive](archive/1.0.1/).

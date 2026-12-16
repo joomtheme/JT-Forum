@@ -13,13 +13,12 @@ php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester
 mkdir -p "$cms/language/tr-TR" "$cms/administrator/language/tr-TR"
 cp tests/langmetadata.xml "$cms/language/tr-TR/"
 cp tests/langmetadata.xml "$cms/administrator/language/tr-TR/"
-version=preview
-if [[ ${2:-} == --updates ]]; then
-    version=1.1.0
-elif [[ ${2:-} == --sef ]]; then
-    version=1.1.2
-fi
-php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-$version.zip"
+case ${2:-} in
+    --updates) package=archive/1.1.0/pkg_jtforum-1.1.0.zip ;;
+    --sef)     package=archive/1.1.2/pkg_jtforum-1.1.2.zip ;;
+    *)         package=dist/pkg_jtforum-preview.zip ;;
+esac
+php "$cms/cli/joomla.php" extension:install --path="$PWD/$package"
 echo "::notice::PostgreSQL $(psql -XAtc 'SHOW server_version')"
 psql -X -f tests/fixture.sql
 php "$cms/cli/joomla.php" config:set live_site=http://127.0.0.1:9101 sef=0 mailer=smtp smtphost=127.0.0.1 smtpport=1026 smtpsecure=none

@@ -62,7 +62,7 @@ def test(page, url):
     page.unroute_all()
     page.goto(admin + 'index.php?option=com_installer&view=install')
     with page.expect_navigation():
-        page.set_input_files('#install_package', f'dist/pkg_jtforum-{previous}.zip')
+        page.set_input_files('#install_package', f'archive/{previous}/pkg_jtforum-{previous}.zip')
     assert sql(version) == previous, page.inner_text('body')
     assert snapshot() == before
     registration = """SELECT e.element,s.type,s.enabled,s.location,e.changelogurl

@@ -9,10 +9,8 @@ php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester
   --admin-username=jtadmin --admin-password="$(openssl rand -hex 16)" --admin-email=test@example.org \
   --db-type=pgsql --db-host="$PGHOST" --db-user="$PGUSER" --db-name="$PGDATABASE" \
   --db-prefix=jt_ --db-pass="$PGPASSWORD"
-install_package() {
-  php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-$1.zip"
-}
-install_package "${2:-1.0.1}"
+version=${2:-1.0.1}
+php "$cms/cli/joomla.php" extension:install --path="$PWD/archive/$version/pkg_jtforum-$version.zip"
 test "$(psql -Atc "SELECT count(*) FROM jt_extensions WHERE element LIKE '%jtforum%' AND enabled=1")" = 7
 psql -v ON_ERROR_STOP=1 <<'SQL'
 INSERT INTO jt_categories (id,parent_id,lft,rgt,level,path,extension,title,alias,published,access,language,created_time,modified_time,params,metadata,description)
@@ -32,7 +30,7 @@ category_snapshot() {
 }
 before=$(category_snapshot)
 test -n "$before"
-install_package preview
+php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-preview.zip"
 test "$(category_snapshot)" = "$before"
 test "$(psql -XAtc "SELECT count(*) FROM jt_jtforum_topics WHERE catid=90 AND support_details IS NULL AND alias='test'")" = 1
 php tests/queries.php "$cms"

@@ -16,7 +16,7 @@ SQL
     --admin-username=jtadmin --admin-password="$(openssl rand -hex 16)" --admin-email=test@example.org \
     --db-type=mysqli --db-host=localhost --db-user="$db" --db-name="$db" --db-prefix=jt_ --db-pass="$password"
   if [[ "$version" != fresh ]]; then
-    php "$site/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-$version.zip"
+    php "$site/cli/joomla.php" extension:install --path="$PWD/archive/$version/pkg_jtforum-$version.zip"
     mysql -uroot "$db" <<'SQL'
 INSERT INTO jt_jtforum_topics (catid,user_id,title,body,created) SELECT 2,id,'İstanbul','Test',NOW() FROM jt_users;
 INSERT INTO jt_jtforum_posts (topic_id,user_id,body,created) SELECT id,user_id,'Yanıt',NOW() FROM jt_jtforum_topics;

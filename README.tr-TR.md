@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.3.0/pkg_jtforum-1.3.0.zip"><strong>JT Forum 1.3.0 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.3.0/pkg_jtforum-1.3.0.zip"><strong>JT Forum 1.3.0 paketini indir (ZIP)</strong></a> · <a href="dist/pkg_jtforum-1.3.0.zip.sha256">SHA-256</a> · <a href="archive/">Eski sürümler</a>
 </p>
 
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
