@@ -102,6 +102,11 @@ def test(browser):
         assert 'Nested message' in page.locator('.jtforum-message').first.inner_text()
     finally:
         sql('UPDATE jt_categories SET access=1 WHERE id=90')
+    visit(page, category + '?compose=1')
+    submit(page, 'Joomla! Türkiye Forumuna Hoş Geldiniz – Forum Kuralları', '')
+    rules = category + '/joomla-turkiye-forumuna-hos-geldiniz-forum-kurallari'
+    assert page.url == rules, page.url
+    canonical(visit(page, rules), rules)
     for alias, expected in [('', 'forum-kurallari-2'), ('support', 'support-2')]:
         visit(page, category + '?compose=1')
         submit(page, 'Forum Kuralları', alias)

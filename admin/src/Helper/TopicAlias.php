@@ -63,8 +63,12 @@ final class TopicAlias
 	 */
 	private static function slug(string $title): string
 	{
-		// Use the same transliteration on the CLI and in either language.
-		$alias = rtrim(substr(OutputFilter::stringURLSafe($title, 'en-GB'), 0, 166), '-');
+		// Joomla expands ö and ü to oe and ue. Use Turkish spelling in all entry points.
+		$title = strtr($title, ['Ö' => 'O', 'ö' => 'o', 'Ü' => 'U', 'ü' => 'u']);
+		$alias = OutputFilter::stringURLSafe($title, 'en-GB');
+
+		// A typographic dash can become a hyphen between two whitespace separators.
+		$alias = rtrim(substr(preg_replace('/-{2,}/', '-', $alias), 0, 166), '-');
 
 		if ($alias === '')
 		{

@@ -85,6 +85,7 @@ This branch previews SEF routing and the new-tab fix. The published 1.1.2 packag
 
 - Enable Joomla’s **Search Engine Friendly URLs** and publish a JT Forum menu item. With a menu alias of `forum`, a topic can use `/forum/duyurular/forum-kurallari` and a nested category can use `/forum/eklentiler-ve-sablonlar/sablonlar-ve-tasarim`. Joomla may include `index.php` depending on URL rewriting.
 - Leave the alias blank on creation to derive it from the title. Anyone authorized to edit the opening post can edit its alias. Title changes alone keep the address stable. Conflicts with another topic or a child category receive suffixes such as `-2` or `-3`. Child categories take precedence.
+- New topic aliases use `turkiye` for “Türkiye” and `ogut` for “Öğüt”. Consecutive hyphens collapse to one. Previously saved aliases stay unchanged.
 - Numeric links continue to work. Changing aliases does not create redirects from previous alias paths. Include the topic form’s `alias` field in custom overrides.
 - The editor’s new-tab option now retains `target="_blank"`. Reapply the setting to links previously saved without it.
 

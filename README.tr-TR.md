@@ -85,6 +85,7 @@ Bu daldaki SEF adresleri ve yeni sekme düzeltmesi, yayımlanan 1.1.2 paketine d
 
 - Joomla’nın **Arama Motoru Dostu URL’ler** seçeneğini açın ve JT Forum menü öğesini yayımlayın. Örneğin menü takma adı `forum` ise `/forum/duyurular/forum-kurallari` bir konuyu, `/forum/eklentiler-ve-sablonlar/sablonlar-ve-tasarim` bir alt kategoriyi açar. Joomla’nın adres yeniden yazma ayarına göre yolda `index.php` kalabilir.
 - Konu oluştururken takma adı boş bırakırsanız sistem başlıktan üretir. Konuyu düzenleme yetkisi olanlar takma adını da değiştirebilir. Yalnızca başlığı değiştirmek adresi değiştirmez. Bir alt kategoriyle veya aynı kategorideki başka bir konuyla çakışan takma ada `-2`, `-3` gibi bir ek gelir. Alt kategori önceliklidir.
+- Yeni konu takma adlarında “Türkiye” için `turkiye`, “Öğüt” için `ogut` kullanılır. Art arda gelen tireler tek tireye indirilir. Daha önce kaydedilen takma adlar korunur.
 - Eski sayısal adresler geçerlidir. Takma adları elle değiştirirseniz eski metin tabanlı adreslerden otomatik yönlendirme yapılmaz. Özel şablonlarda konu formunun `alias` alanını da gösterin.
 - Düzenleyicide yeni sekmede açmayı seçtiğiniz bağlantılarda `target="_blank"` korunur. Önceki sürümlerde silinen bu tercihi yeniden seçip kaydedin.
 

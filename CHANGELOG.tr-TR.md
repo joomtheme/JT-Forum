@@ -7,6 +7,7 @@
 - MySQL ve PostgreSQL için kategori ve konu takma adı üzerinde benzersiz indeks, mevcut konuları gruplar halinde işleyen taşıma ve yinelenebilirlik testleri. Konu takma adı ön yüzde ve yönetimde düzenlenebilir.
 
 ### Düzeltilenler
+- Yeni konu takma adlarında `ö` ve `ü` harfleri `o` ve `u` olarak yazılır. Art arda gelen tireler tek tireye indirilir. Mevcut adresler korunur.
 - Konu ve yanıt bağlantılarında yeni sekme seçimi korunur. Sunucu `rel="noopener noreferrer"` ekler. Diğer bağlantılar aynı sekmede açılır.
 
 ## [1.1.2] - 2026-12-16
