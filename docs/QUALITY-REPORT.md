@@ -22,11 +22,16 @@ Specialized browser tests used Chromium. They covered full and selected quotes, 
 
 The public ZIP and checksum matched the repository copies. The update feed and changelog matched the release tag. ZIP SHA-256 is `b5ffad0fdba608489d2f2a24b16be4f1d432b95359b46116322a5a7af46bf44d`.
 
+### Email notifications
+
+- **Manual check reported by the site operator.** Topic and category follow controls and email preferences worked. The operator received a topic notification in an external inbox after selecting **Follow topic** and **Enable email notifications**. Category email is a separate choice. **Unfollow category** alongside **Enable email notifications** means the category is followed with email off.
+- **Automated checks.** The test suite uses a local SMTP server to check delivery and retries. It does not send to external providers. The manual result covers the tested mailbox only.
+
 ### Findings and limits
 
 - [Local measurements](PERFORMANCE.md) with 100,000 topics and one million replies gave HTTP medians of **1,029.14 ms** for the homepage and **106.06 ms** for the last page of a 10,000-reply topic. Five sequential requests per case cannot establish production capacity.
 - PHPStan level 3 passed. Joomla PHPCS 3.13.6 still reported **5,261 errors and 67 warnings**, down from 5,395 and 70 on v1.2.0. Three spacing and brace rules each gained one finding in `site/tmpl/forum/default_discussions.php`. PHPCS is advisory.
-- [Test coverage](TESTING.md) excludes later Joomla 6.x releases, MariaDB for 1.3.0, full browser runs on PHP 8.3 and 8.5, physical devices, a full accessibility audit and external mail delivery.
+- [Test coverage](TESTING.md) excludes later Joomla 6.x releases, MariaDB for 1.3.0, full browser runs on PHP 8.3 and 8.5, physical devices and a full accessibility audit.
 
 ## Türkçe
 
@@ -48,8 +53,13 @@ Sonuçlar Joomla 6.2.2 üzerinde [v1.3.0](https://github.com/joomtheme/JT-Forum/
 
 Yayımlanan ZIP ve sağlama toplamı dosyası depodaki kopyalarla, güncelleme akışı ve değişiklik günlüğü de sürüm etiketindeki dosyalarla eşleşti. ZIP’in SHA-256 değeri `b5ffad0fdba608489d2f2a24b16be4f1d432b95359b46116322a5a7af46bf44d`.
 
+### E-posta bildirimleri
+
+- **Site yöneticisinin bildirdiği manuel test.** Konu ve kategori takibi ile e-posta ayarları çalıştı. Yönetici **Konuyu takip et** ve **E-posta bildirimlerini aç** seçeneklerini kullandıktan sonra konu bildirimi gerçek e-posta kutusuna ulaştı. Kategori için e-posta tercihi ayrıdır. **Kategori takibini bırak** ile **E-posta bildirimlerini aç** birlikte görünüyorsa kategori takip ediliyor, ancak o kategori için e-posta kapalıdır.
+- **Otomatik testler.** Teslimat ve yeniden gönderim yerel SMTP sunucusunda sınanır. Otomatik testler harici sağlayıcılara e-posta göndermez. Manuel sonuç yalnızca denenen posta kutusu için geçerlidir.
+
 ### Bulgular ve sınırlar
 
 - 100 bin konu ve 1 milyon yanıtla yapılan [yerel ölçümlerde](PERFORMANCE.md) ortanca HTTP yanıt süresi ana sayfada **1.029,14 ms**, 10 bin yanıtlı konunun son sayfasında **106,06 ms** oldu. Her sayfaya art arda gönderilen beş istek canlı ortam kapasitesini belirlemeye yetmez.
 - PHPStan 3. seviye kontrolü geçti. Joomla kurallarıyla PHPCS 3.13.6, v1.2.0’da 5.395 hata ve 70 uyarı, v1.3.0’da **5.261 hata ve 67 uyarı** bildirdi. `site/tmpl/forum/default_discussions.php` dosyasında boşluk ve süslü parantezlerle ilgili üç kuralın her birinde birer ek bulgu var. PHPCS sonuçları sürüm yayımlamayı engellemiyor.
-- Daha yeni Joomla 6.x sürümleri, 1.3.0 ile MariaDB, PHP 8.3 ve 8.5 üzerinde tüm tarayıcı testleri, fiziksel cihazlar, kapsamlı erişilebilirlik denetimi ve harici e-posta teslimi [test kapsamı](TESTING.md) dışında kaldı.
+- Daha yeni Joomla 6.x sürümleri, 1.3.0 ile MariaDB, PHP 8.3 ve 8.5 üzerinde tüm tarayıcı testleri, fiziksel cihazlar ve kapsamlı erişilebilirlik denetimi [test kapsamı](TESTING.md) dışında kaldı.
