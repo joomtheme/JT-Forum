@@ -43,7 +43,11 @@ def dashboard(page, lang, titles):
         assert len({box['y'] for box in positions}) == (3 if width == 390 else 1)
         assert all(box['x'] + box['width'] <= width + 1 for box in positions)
         page.locator('.jtforum').screenshot(path=out / f'dashboard-{lang}-{width}.png')
-    print(lang, 'dashboard links, toolbar and layouts passed')
+    page.goto(admin + 'index.php?option=com_config&view=component&component=com_jtforum')
+    label = 'JT Forum imzasını göster' if lang == 'tr-TR' else 'Show JT Forum credit'
+    assert page.locator('#jform_show_credit-lbl').inner_text().strip() == label
+    assert page.locator('#jform_show_credit1').is_checked()
+    print(lang, 'dashboard links, toolbar, credit option and layouts passed')
 
 
 if __name__ == '__main__':

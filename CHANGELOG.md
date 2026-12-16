@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Optional JT Forum credit at the bottom of forum pages, enabled by default. Only the project name links to GitHub.
+
 ## [1.3.0] - 2026-12-16
 
 ### Added

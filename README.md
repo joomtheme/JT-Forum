@@ -37,6 +37,10 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 - **Moderate in Atum.** Review reports, pin or lock topics, hide replies and mark an answer as the solution. Customize the report form and its reasons in **Options → Content reports**.
 - **Adapt the forum** with light and dark themes, featured categories and an optional sidebar. English and Turkish translations are included.
 
+### Forum credit in the preview build
+
+Under **JT Forum → Options → Appearance**, **Show JT Forum credit** defaults to Yes. Only the name opens the project on GitHub in a new tab. Choose No to remove the entire credit from the page. If you override `forum/default.php`, include the new conditional credit block in your override.
+
 ## Try it on a test site
 
 > [!IMPORTANT]

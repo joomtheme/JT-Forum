@@ -103,6 +103,7 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 880})
             for name, query in [('home', ''), ('topic', topic)]:
                 card = visit(query)
+                assert page.locator('.jtforum-layout > .jtforum-credit:last-child').is_visible()
                 page.evaluate('document.fonts.ready')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
                 if width in (390, 1440):
@@ -162,6 +163,7 @@ with sync_playwright() as pw:
                     assert stamp.evaluate('el => getComputedStyle(el).color') == 'rgb(196, 207, 223)'
                 if width == 390 or width == 1440:
                     page.locator('.jtforum-layout').screenshot(path=out / f'{engine}-{theme}-single-{width}.png')
+                    page.locator('.jtforum-credit').screenshot(path=out / f'{engine}-{theme}-credit-{width}.png')
                     page.locator('.jtforum-permalink').first.press('Enter')
                     check_post_target(0)
                     page.locator('.jtforum-post:target').screenshot(path=out / f'{engine}-{theme}-post-{width}.png')

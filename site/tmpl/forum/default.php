@@ -171,5 +171,19 @@ $appearance = $params->get('appearance', 'auto');
                 </div>
             <?php endif; ?>
         </div>
+<?php
+
+if ($params->get('show_credit', 1))
+{
+	?>
+			<p class="jtforum-credit">
+				<a href="https://github.com/joomtheme/JT-Forum" target="_blank" rel="noopener noreferrer"
+					aria-label="<?php echo $label('credit_link'); ?>"><?php echo $label('forum'); ?></a>
+				· <?php echo $label('credit_description'); ?>
+			</p>
+	<?php
+}
+
+?>
     </div>
 </div>
