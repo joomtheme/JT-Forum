@@ -28,6 +28,7 @@ final class AttachmentPreview
     public static function supports(string $mime): bool
     {
         return self::available() && ($mime === 'image/jpeg'
+            || ($mime === 'image/webp' && AttachmentPolicy::webpAvailable())
             || ($mime === 'image/png' && (imagetypes() & IMG_PNG) !== 0));
     }
 
@@ -40,13 +41,8 @@ final class AttachmentPreview
         if (!$info) {
             throw new \RuntimeException(Text::_('COM_JTFORUM_ATTACHMENT_NOT_FOUND'), 404);
         }
-        // Budget for the GD surface, decoder buffers, resampling and response.
-        $limit = ini_parse_quantity(ini_get('memory_limit'));
-        if ($limit > 0 && $limit - memory_get_usage(true) < $info[0] * $info[1] * 8 + 8388608) {
-            throw new \RuntimeException(Text::_('COM_JTFORUM_ATTACHMENT_NOT_FOUND'), 404);
-        }
-        $source = @imagecreatefromstring($bytes);
-        if ($source === false) {
+        $source = AttachmentPolicy::decodeImage($bytes, $info);
+        if (!$source) {
             throw new \RuntimeException(Text::_('COM_JTFORUM_ATTACHMENT_NOT_FOUND'), 404);
         }
         $scale = min(1, 480 / $info[0], 320 / $info[1]);

@@ -9,15 +9,20 @@ async function draw(link, canvas, thumbnail, signal) {
     // Some hosts strip custom headers. Cross-check the attachment metadata and file signature.
     const header = response.headers.get('X-JTForum-Image');
     const type = link.dataset.mime || header;
-    if (response.status !== 200 || !['image/png', 'image/jpeg'].includes(type)
+    if (response.status !== 200 || !['image/png', 'image/jpeg', 'image/webp'].includes(type)
         || (header !== null && header !== type)
         || !response.headers.get('Content-Disposition')?.startsWith('attachment')
         || response.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/octet-stream') {
         throw new Error('Image unavailable');
     }
     const bytes = new Uint8Array(await response.arrayBuffer());
-    const signature = type === 'image/png' ? [137, 80, 78, 71, 13, 10, 26, 10] : [255, 216, 255];
+    const signature = {
+        'image/png': [137, 80, 78, 71, 13, 10, 26, 10],
+        'image/jpeg': [255, 216, 255],
+        'image/webp': [82, 73, 70, 70], // RIFF
+    }[type];
     if (bytes.byteLength > 1048576 || (link.dataset.size && bytes.byteLength !== Number(link.dataset.size))
+        || (type === 'image/webp' && String.fromCharCode(...bytes.slice(8, 12)) !== 'WEBP')
         || !signature.every((value, i) => bytes[i] === value)) {
         throw new Error('Invalid image data');
     }

@@ -13,9 +13,23 @@ for (const area of document.querySelectorAll('[data-jtforum-upload]')) {
     });
 
     const extensions = input.accept.toLowerCase().split(',');
-    const valid = files => files.length <= count
-        && files.every(file => file.size > 0 && file.size <= limit
-            && extensions.some(extension => file.name.toLowerCase().endsWith(extension)));
+    // Older template overrides only provide a generic error.
+    const fallback = error.textContent.trim();
+    const message = files => {
+        if (files.length > count) {
+            return area.dataset.errorCount || fallback;
+        }
+        for (const file of files) {
+            const name = file.name.toLowerCase();
+            if (!extensions.some(extension => name.endsWith(extension))) {
+                return file.name + ' — ' + (area.dataset.errorType || fallback);
+            }
+            if (!file.size || file.size > limit) {
+                return file.name + ' — ' + ((file.size ? area.dataset.errorSize : area.dataset.errorEmpty) || fallback);
+            }
+        }
+        return '';
+    };
 
     const refresh = () => {
         const files = Array.from(input.files || []);
@@ -25,9 +39,10 @@ for (const area of document.querySelectorAll('[data-jtforum-upload]')) {
             item.textContent = file.name + ' (' + formatter.format(file.size / 1024) + ' KiB)';
             selected.append(item);
         }
-        const okay = valid(files);
-        error.hidden = okay;
-        input.setCustomValidity(okay ? '' : error.textContent.trim());
+        const problem = message(files);
+        error.textContent = problem;
+        error.hidden = !problem;
+        input.setCustomValidity(problem);
     };
 
     input.addEventListener('change', refresh);
@@ -55,10 +70,6 @@ for (const area of document.querySelectorAll('[data-jtforum-upload]')) {
         area.classList.remove('is-dragging');
         const files = Array.from(event.dataTransfer?.files || []);
         if (!files.length) {
-            return;
-        }
-        if (!valid(files)) {
-            error.hidden = false;
             return;
         }
         try {

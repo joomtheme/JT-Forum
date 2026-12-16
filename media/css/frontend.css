@@ -263,6 +263,11 @@
     padding-block: .35rem;
 }
 
+.jtforum-frontend .jtforum-upload {
+    clear: both;
+    overflow-wrap: anywhere;
+}
+
 .jtforum-frontend .jtforum-upload input {
     max-width: 100%;
 }

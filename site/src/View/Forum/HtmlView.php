@@ -61,6 +61,7 @@ final class HtmlView extends BaseHtmlView
     protected bool $canReport = false;
     protected array $attachments = [];
     protected bool $canUpload = false;
+    protected array $attachmentTypes = [];
     protected int $attachmentCount = 0;
     protected int $attachmentKib = 0;
     protected int $offset = 0;
@@ -163,6 +164,10 @@ final class HtmlView extends BaseHtmlView
         }
         $this->canUpload = $this->editing < 0 && $this->discussionForm !== null && $this->selectedCategory !== null
             && AttachmentPolicy::enabled() && $model->canPost($this->selectedCategory['id'], 'forum.attachment.upload');
+        if ($this->canUpload) {
+            $this->attachmentTypes = AttachmentPolicy::allowedTypes();
+            $this->canUpload = (bool) $this->attachmentTypes;
+        }
         $this->attachmentCount = AttachmentPolicy::maxCount();
         $this->attachmentKib = intdiv(AttachmentPolicy::maxBytes(), 1024);
         $directory = $this->topic === null && $this->filter === 'categories';

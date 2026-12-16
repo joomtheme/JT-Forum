@@ -9,6 +9,7 @@
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use JoomlaTR\Component\JtForum\Administrator\Helper\AttachmentPolicy;
 use JoomlaTR\Component\JtForum\Administrator\Helper\AttachmentPreview;
 use JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml;
 use JoomlaTR\Component\JtForum\Administrator\Helper\AttachmentSize;
@@ -119,7 +120,7 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                         </h3>
                         <ul class="jtforum-files list-unstyled mb-0">
                             <?php foreach ($this->attachments[$postId] as $file) : ?>
-                                <?php $isImage = in_array($file['mime'], ['image/png', 'image/jpeg'], true); ?>
+                                <?php $isImage = in_array($file['mime'], AttachmentPolicy::IMAGES, true); ?>
                                 <li class="jtforum-attachment<?php echo $isImage ? ' jtforum-picture' : ''; ?>">
                                     <?php if ($isImage) : ?>
                                         <?php $preview = AttachmentPreview::supports($file['mime']); ?>
@@ -348,14 +349,28 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
             <p class="small text-body-secondary"><?php echo $this->escape(Text::_('COM_JTFORUM_EDITOR_POLICY')); ?></p>
             <?php echo $this->discussionForm->renderField('body'); ?>
             <?php if ($this->canUpload) : ?>
-                <div class="jtforum-upload mb-3" data-jtforum-upload data-max-count="<?php echo $this->attachmentCount; ?>" data-max-bytes="<?php echo $this->attachmentKib * 1024; ?>">
+                <?php
+                $labels = array_map(static fn ($ext) => match ($ext) {
+                    'webp' => Text::_('COM_JTFORUM_ATTACHMENT_STATIC_WEBP'),
+                    'jpg' => 'JPEG',
+                    'txt' => 'UTF-8 TXT',
+                    default => strtoupper($ext),
+                }, array_keys(array_unique($this->attachmentTypes)));
+                $allowed = Text::sprintf('COM_JTFORUM_ATTACHMENT_ALLOWED', implode(', ', $labels));
+                ?>
+                <div class="jtforum-upload mb-3" data-jtforum-upload
+                    data-error-type="<?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_TYPE')); ?>"
+                    data-error-empty="<?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_EMPTY')); ?>"
+                    data-error-count="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_TOO_MANY', $this->attachmentCount)); ?>"
+                    data-error-size="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_TOO_LARGE', $this->attachmentKib)); ?>"
+                    data-max-count="<?php echo $this->attachmentCount; ?>" data-max-bytes="<?php echo $this->attachmentKib * 1024; ?>">
                     <label class="form-label" for="jtforum-attachments"><span class="icon-paperclip me-2" aria-hidden="true"></span><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENTS')); ?></label>
                     <input type="file" class="form-control" id="jtforum-attachments" name="attachments[]" multiple
-                        accept=".png,.jpg,.jpeg,.pdf,.txt" aria-describedby="jtforum-attachment-help">
+                        accept=".<?php echo $this->escape(implode(',.', array_keys($this->attachmentTypes))); ?>" aria-describedby="jtforum-attachment-help jtforum-attachment-error">
                     <p class="small mt-2 mb-1" data-jtforum-drop-hint hidden><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_DROP')); ?></p>
                     <ul class="list-unstyled small mb-1" data-jtforum-selected aria-live="polite"></ul>
-                    <p class="small text-danger mb-1" data-jtforum-error role="alert" hidden><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_LIMIT')); ?></p>
-                    <div class="form-text" id="jtforum-attachment-help"><?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_HELP', $this->attachmentCount, $this->attachmentKib)); ?></div>
+                    <p class="small text-danger mb-1" id="jtforum-attachment-error" data-jtforum-error role="alert" hidden><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_LIMIT')); ?></p>
+                    <div class="form-text" id="jtforum-attachment-help"><?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_HELP', $this->attachmentCount, $this->attachmentKib) . ' ' . $allowed); ?></div>
                 </div>
             <?php endif; ?>
             <input type="hidden" name="start" value="<?php echo $this->offset; ?>">
