@@ -79,6 +79,15 @@ Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak i
 
 Başka bir oturum değişikliği önce kaydederse düzenleyici sizi uyarır ve taslağınızı geri getirir. Yeniden kaydetmeden önce son mesajla karşılaştırın. Özel `default_discussions.php` şablonlarınıza gizli `jform[revision]` alanını ekleyin. Bu alanı içermeyen eski düzenleme formları aynı uyarıyı verir. Tek mesajlı konularda zaman çizelgesi gizlenir. Uzun konularda zaman çizelgesi ve çözüm bağlantısı korunur.
 
+## İncelemedeki değişiklikler
+
+Bu daldaki SEF adresleri ve yeni sekme düzeltmesi, yayımlanan 1.1.2 paketine dahil değildir. [Önizleme testleri](docs/TESTING.md) için ayrı bir site kullanın.
+
+- Joomla’nın **Arama Motoru Dostu URL’ler** seçeneğini açın ve JT Forum menü öğesini yayımlayın. Örneğin menü takma adı `forum` ise `/forum/duyurular/forum-kurallari` bir konuyu, `/forum/eklentiler-ve-sablonlar/sablonlar-ve-tasarim` bir alt kategoriyi açar. Joomla’nın adres yeniden yazma ayarına göre yolda `index.php` kalabilir.
+- Konu oluştururken takma adı boş bırakırsanız sistem başlıktan üretir. Konuyu düzenleme yetkisi olanlar takma adını da değiştirebilir. Yalnızca başlığı değiştirmek adresi değiştirmez. Bir alt kategoriyle veya aynı kategorideki başka bir konuyla çakışan takma ada `-2`, `-3` gibi bir ek gelir. Alt kategori önceliklidir.
+- Eski sayısal adresler geçerlidir. Takma adları elle değiştirirseniz eski metin tabanlı adreslerden otomatik yönlendirme yapılmaz. Özel şablonlarda konu formunun `alias` alanını da gösterin.
+- Düzenleyicide yeni sekmede açmayı seçtiğiniz bağlantılarda `target="_blank"` korunur. Önceki sürümlerde silinen bu tercihi yeniden seçip kaydedin.
+
 ## Konu ve yanıtlarda bağlantılar
 
 Düzenleyicide bağlantı eklerken site kökünden başlayan bir yol (`/kullanim-kosullari` veya `/gizlilik-politikasi`) ya da tam bir HTTP veya HTTPS adresi kullanın. Yalnızca bağlantı adresi ve biçimlendirilmiş metin korunur. Geçersiz bağlantılar metin olarak görünür. Önceki sürümlerde adresi silinen bağlantıları bir kez yeniden ekleyin.

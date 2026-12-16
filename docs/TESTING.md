@@ -6,12 +6,12 @@ Yalnızca jt_ ön ekli, silinebilir test kurulumları kullanın. Canlı site üz
 
 ```sh
 composer install --no-plugins
-python3 tools/build.py
+python3 tools/build.py --preview
 python3 tests/check.py
 php tests/permissions.php /path/to/cms
 JT_CMS=/path/to/cms vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/phpcs --report=summary
-(cd dist && sha256sum -c pkg_jtforum-1.1.2.zip.sha256)
+(cd dist && sha256sum -c pkg_jtforum-preview.zip.sha256)
 ```
 
 Set PGHOST, PGUSER, PGPASSWORD and PGDATABASE for each new empty database. Extract Joomla separately for each run. The integration user needs CREATEDB for the restore check. Use a virtual environment for Python. The SMTP capture uses loopback port 1026 only. Port 9101 must be free. JT_EXECUTABLE can specify local Chromium for a single-engine run. JT_AXE may point to axe.min.js.
@@ -26,10 +26,12 @@ PGDATABASE=jtqa_22 bash tests/lifecycle.sh /tmp/previous22 1.0.22
 PGDATABASE=jtqa_23 bash tests/lifecycle.sh /tmp/previous23 1.0.23
 PGDATABASE=jtqa_110 bash tests/lifecycle.sh /tmp/previous110 1.1.0
 PGDATABASE=jtqa_111 bash tests/lifecycle.sh /tmp/previous111 1.1.1
+PGDATABASE=jtqa_112 bash tests/lifecycle.sh /tmp/previous112 1.1.2
 pip install playwright aiosmtpd==1.4.6
 python -m playwright install --with-deps chromium firefox webkit
 PGDATABASE=jtqa_ci JT_BROWSERS="chromium firefox webkit" bash tests/site.sh /tmp/qa
 PGDATABASE=jtqa_updates bash tests/site.sh /tmp/updates --updates
+PGDATABASE=jtqa_sef bash tests/site.sh /tmp/sef --sef
 ```
 
 The fixture provides Turkish metadata for JT Forum translations only. The gallery, dashboard and support field tests use Chromium. Check both dashboard languages, category-specific options, older choices, draft recovery, website visibility and sidebar tags. See PERFORMANCE.md for the synthetic data and BACKUP-RESTORE.md before any upgrade. Delete disposable databases and protected backup directories after testing according to your retention policy.
@@ -49,3 +51,13 @@ Follow the Joomla 6.2 [update server](https://github.com/joomla/Manual/blob/main
 After main passes CI, create an annotated tag and run `release.yml` on main. After publication, run `bash tools/publish-feed.sh 1.1.2` with the release version from a clean checkout of that tag. The script verifies the anonymous GitHub downloads against the tag and checksum before advancing the dedicated `joomla-updates` branch. Never merge development changes directly into that branch. Compare both public XML URLs from the package manifest with the tag after caches refresh.
 
 Joomla 6.2 kılavuzlarına göre sürüm PR’ında akışa oluşturduğunuz ZIP’in SHA-256 değerini yazın. Eski değişiklik kayıtlarını koruyup yenisini başa ekleyin. Ana dalın kontrolleri geçince açıklamalı sürüm etiketini oluşturun ve ana dalda `release.yml` iş akışını çalıştırın. Yayımdan sonra etiketin temiz bir kopyasında sürüm numarasıyla `bash tools/publish-feed.sh 1.1.2` komutunu çalıştırın. Betik dosyaları oturum açmadan GitHub’dan indirir, etiketle ve SHA-256 ile karşılaştırır, ardından `joomla-updates` dalını ilerletir. Bu dala geliştirme değişikliklerini doğrudan birleştirmeyin. Önbellek yenilendiğinde paket bildirimindeki iki XML adresini de etiketle karşılaştırın.
+
+## SEF preview / SEF önizlemesi
+
+The untracked `dist/pkg_jtforum-preview.zip` keeps the last manifest version. Install it only on a disposable copy. The release ZIP, update tests and public feed stay pinned to 1.1.2. The review branch uses `1.1.2pl1` only as a Joomla SQL revision so it sorts after 1.1.2 in both the installer and maintenance view. Assign a release version and align the schema, manifests, build and CI after review.
+
+The upgrade adds a nullable topic alias and a unique index on `(catid, alias)`. The installer fills missing aliases in transactions of up to 250 topics. Reinstalling resumes incomplete work. Keep the content guard enabled for later category changes. Use a synchronized backup for rollback. The `--sef` suite upgrades 1.1.2 twice, checks collision ordering and exercises Atum, Finder, language menus, guest and member access, pagination and login. Turkish language metadata is a test fixture. No full translation pack is installed.
+
+Git’e eklenmeyen `dist/pkg_jtforum-preview.zip` son yayımlanan sürümün bildirim numarasını taşır. Yalnızca silinebilir bir kopyaya yükleyin. Yayımlanan ZIP, güncelleme testleri ve genel akış 1.1.2’de kalır. `1.1.2pl1` yalnızca Joomla kurulum ve bakım ekranlarında 1.1.2’den sonra sıralanan SQL şema kaydıdır. İnceleme sonrasında sürümü seçip şemayı, bildirimleri, derlemeyi ve CI adımlarını eşleştirin.
+
+Güncelleme, boş bırakılabilen konu takma adı sütununu ve `(catid, alias)` benzersiz indeksini ekler. Kurucu eksik takma adları en fazla 250 konuluk işlemlerle tamamlar. Yarım kalan işlem paketi yeniden yüklediğinizde devam eder. Kategori değişiklikleri için içerik koruması açık kalmalıdır. Geri dönüşte aynı anda alınan yedekleri birlikte geri yükleyin. `--sef` testi 1.1.2 üzerine iki kez kurulum yapar. Çakışma sırasını, Atum’u, Akıllı Arama’yı, dil menülerini, ziyaretçi ve üye erişimini, sayfalamayı ve giriş dönüşünü denetler. Türkçe için test dil tanımı kullanılır. Tam çeviri paketi yüklenmez.

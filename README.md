@@ -79,6 +79,15 @@ A **Log in to ask a question** card appears on forum and category pages where ne
 
 If another session saves a change first, the editor restores your draft and warns you. Compare it with the latest message before saving again. Update custom overrides of `default_discussions.php` to include the hidden `jform[revision]` field. Older edit forms without it trigger the same warning. Single-message topics omit the timeline. Longer threads keep the timeline and solution link.
 
+## Changes under review
+
+This branch previews SEF routing and the new-tab fix. The published 1.1.2 package predates both. Use an isolated site for [preview testing](docs/TESTING.md).
+
+- Enable Joomla’s **Search Engine Friendly URLs** and publish a JT Forum menu item. With a menu alias of `forum`, a topic can use `/forum/duyurular/forum-kurallari` and a nested category can use `/forum/eklentiler-ve-sablonlar/sablonlar-ve-tasarim`. Joomla may include `index.php` depending on URL rewriting.
+- Leave the alias blank on creation to derive it from the title. Anyone authorized to edit the opening post can edit its alias. Title changes alone keep the address stable. Conflicts with another topic or a child category receive suffixes such as `-2` or `-3`. Child categories take precedence.
+- Numeric links continue to work. Changing aliases does not create redirects from previous alias paths. Include the topic form’s `alias` field in custom overrides.
+- The editor’s new-tab option now retains `target="_blank"`. Reapply the setting to links previously saved without it.
+
 ## Links in topics and replies
 
 Use a site-root path such as `/kullanim-kosullari` or `/gizlilik-politikasi`, or enter a full HTTP or HTTPS address in the editor. Only the destination and formatted label are retained. Invalid links display as text. Reinsert any destinations stripped by earlier versions.

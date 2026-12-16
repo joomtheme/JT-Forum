@@ -1,5 +1,14 @@
 # Sürüm geçmişi
 
+## [Yayımlanmamış]
+
+### Eklenenler
+- Joomla menü yolunu, tüm üst kategorilerin takma adlarını ve konuya kaydedilen takma adı kullanan SEF adresleri. Eski sayısal bağlantılar çalışmaya devam eder. Herkese açık kategori ve konu sayfaları kanonik adreslerini bildirir.
+- MySQL ve PostgreSQL için kategori ve konu takma adı üzerinde benzersiz indeks, mevcut konuları gruplar halinde işleyen taşıma ve yinelenebilirlik testleri. Konu takma adı ön yüzde ve yönetimde düzenlenebilir.
+
+### Düzeltilenler
+- Konu ve yanıt bağlantılarında yeni sekme seçimi korunur. Sunucu `rel="noopener noreferrer"` ekler. Diğer bağlantılar aynı sekmede açılır.
+
 ## [1.1.2] - 2026-12-16
 
 ### Düzeltilenler
