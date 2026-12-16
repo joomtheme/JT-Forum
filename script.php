@@ -112,13 +112,13 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
         // Check against the incoming package, not the older RC's installed SQL files.
         $updates = $adapter->getParent()->getPath('source') . '/admin/sql/updates';
 
-		if (!is_file($updates . '/' . $driver . '/1.1.0.sql'))
+		if (!is_file($updates . '/' . $driver . '/1.1.1.sql'))
 		{
             throw new \RuntimeException('Incoming migration files missing');
         }
         $changes = new ChangeSet($db, $updates);
 
-		if ($changes->getSchema() !== '1.1.0')
+		if ($changes->getSchema() !== '1.1.1')
 		{
             throw new \RuntimeException('Incoming schema marker missing');
         }

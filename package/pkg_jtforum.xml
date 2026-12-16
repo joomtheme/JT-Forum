@@ -8,7 +8,7 @@
     <license>GPL-2.0-or-later</license>
     <authorEmail>info@joomlatr.org</authorEmail>
     <authorUrl>https://joomlatr.org</authorUrl>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
     <description>PKG_JTFORUM_XML_DESCRIPTION</description>
     <blockChildUninstall>true</blockChildUninstall>
     <scriptfile>script.php</scriptfile>
@@ -24,4 +24,8 @@
         <language tag="en-GB">en-GB/pkg_jtforum.sys.ini</language>
         <language tag="tr-TR">tr-TR/pkg_jtforum.sys.ini</language>
     </languages>
+    <updateservers>
+        <server type="extension" priority="1" name="JT Forum">https://raw.githubusercontent.com/joomtheme/JT-Forum/joomla-updates/updates/update.xml</server>
+    </updateservers>
+    <changelogurl>https://raw.githubusercontent.com/joomtheme/JT-Forum/joomla-updates/updates/changelog.xml</changelogurl>
 </extension>
