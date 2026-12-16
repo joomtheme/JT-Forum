@@ -124,10 +124,14 @@ Updates preserve plugin states. Keep the content guard enabled. For missing cate
 
 [Changelog](CHANGELOG.md) · [Contributing and testing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
+## Testing and recovery
+
+[1.3.0 quality report](docs/QUALITY-REPORT.md#english) · [Performance measurements](docs/PERFORMANCE.md) · [Release notes](docs/1.3.0.md)
+
+[Testing guide](docs/TESTING.md) · [Backup and recovery](docs/BACKUP-RESTORE.md#english)
+
 ## Feedback and license
 
 [Report a bug or suggest a feature](https://github.com/joomtheme/JT-Forum/issues). For bugs, include your Joomla and PHP versions, steps to reproduce, and the expected and actual results.
 
 JT Forum is licensed under the [GNU General Public License v2.0 or later](LICENSE).
-
-[Backup and recovery](docs/BACKUP-RESTORE.md) · [Testing](docs/TESTING.md) · [Quality report](docs/QUALITY-REPORT.md)

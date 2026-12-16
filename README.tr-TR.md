@@ -124,10 +124,14 @@ Güncelleme eklenti durumlarını korur. İçerik korumasını açık tutun. Gö
 
 [Sürüm geçmişi](CHANGELOG.tr-TR.md) · [Katkı ve testler](CONTRIBUTING.md) · [Güvenlik](SECURITY.md)
 
+## Test ve kurtarma
+
+[1.3.0 kalite raporu](docs/QUALITY-REPORT.md#türkçe) · [Performans ölçümleri](docs/PERFORMANCE.md) · [Sürüm notları](docs/1.3.0.md#türkçe)
+
+[Test rehberi](docs/TESTING.md) · [Yedekleme ve kurtarma](docs/BACKUP-RESTORE.md#türkçe)
+
 ## Geri bildirim ve lisans
 
 [Hata bildirin veya özellik önerin](https://github.com/joomtheme/JT-Forum/issues). Hata bildiriminde Joomla ve PHP sürümlerinizi, sorunu tekrarlamak için izlediğiniz adımları, beklediğiniz sonucu ve karşılaştığınız durumu belirtin.
 
 JT Forum, [GNU Genel Kamu Lisansı’nın 2.0 veya sonraki bir sürümü](LICENSE) kapsamında sunulur.
-
-[Yedekleme ve kurtarma](docs/BACKUP-RESTORE.md) · [Test rehberi](docs/TESTING.md) · [Kalite raporu](docs/QUALITY-REPORT.md)
