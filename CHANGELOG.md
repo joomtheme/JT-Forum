@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0] - 2026-12-16
+
+### Added
+- Configure optional or required Joomla version, PHP version and hosting fields per category. Order version choices independently. An optional website field explains who can see it. All fields default to off.
+- Display technical details once per topic. Validate submissions on the server, preserve drafts, retain retired choices and allow older topics to be edited. Include details in privacy exports and erase them on anonymization.
+- Hide the sidebar tag list independently of topic tags, assignment and filters. The default is visible.
+
+### Changed
+- The Atum dashboard now groups topics, open reports and categories in responsive cards.
+- MySQL and PostgreSQL add one nullable topic column. Direct upgrade tests include 1.0.23 and check category settings and access rules.
+
+### Fixed
+- Administrator edits now submit the original revision and restore drafts on validation errors or conflicts. Revision checks include changes to technical details.
+
 ## [1.0.23] - 2026-12-15
 
 ### Fixed

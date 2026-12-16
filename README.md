@@ -4,10 +4,8 @@
 
 <h1 align="center">JT Forum</h1>
 
-Development builds from this branch write `dist/pkg_jtforum-1.1.0.zip`. The latest release remains 1.0.23.
-
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.23 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.1.0 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -15,7 +13,7 @@ Development builds from this branch write `dist/pkg_jtforum-1.1.0.zip`. The late
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.23.zip"><strong>Download JT Forum 1.0.23 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.1.0.zip"><strong>Download JT Forum 1.1.0 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
 </p>
 
 JT Forum is a free, open-source forum extension for Joomla, built by [Joomla! Türkiye](https://joomlatr.org/). Members use their existing Joomla accounts to ask questions, share answers and follow discussions.
@@ -40,9 +38,9 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 ## Try it on a test site
 
 > [!IMPORTANT]
-> **Test 1.0.23 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
+> **Test 1.1.0 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
 
-Download [`pkg_jtforum-1.0.23.zip`](dist/pkg_jtforum-1.0.23.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.0.23.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
+Download [`pkg_jtforum-1.1.0.zip`](dist/pkg_jtforum-1.1.0.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.1.0.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
 
 1. Open **System → Install → Extensions** and upload the package without extracting it.
 2. Under **System → Manage → Extensions**, verify that JT Forum and its five plugins are enabled.
@@ -50,6 +48,17 @@ Download [`pkg_jtforum-1.0.23.zip`](dist/pkg_jtforum-1.0.23.zip) and verify its 
 4. Add a forum menu item. Check the category as a guest, then sign in as a member and post a question.
 
 File uploads and notification emails start disabled.
+
+## Dashboard, support fields and tags
+
+In **Components → JT Forum**, use the **All topics**, **Open reports** and **Categories** cards. **Options** stays in the toolbar for authorized administrators.
+
+1. Choose **Manage categories**, edit a forum category and open **Support Fields**. Each category has its own settings. All fields start disabled.
+2. Set Joomla version, PHP version and Hosting to optional or required. Enter one version choice per line in display order for each enabled list. You can include “Unknown” or “Other”. Hosting accepts up to 120 characters.
+3. Website is always optional when enabled. **Anyone who can read the topic can see the address**, including guests on public topics. Use an HTTP or HTTPS URL without credentials.
+4. Save and create a topic in that category. Populated values appear in **Technical details** below the title. Replies do not ask for them. Existing topics can be edited without filling newly required fields. Removing an option keeps previously saved answers. Disabling a field hides its value without deleting it.
+
+To hide only the sidebar tag list, set **Options → Appearance → Show tags in forum sidebar** to **No**. The default is **Yes**. Category navigation, tag assignment, topic tags and filter links continue to work.
 
 ## Set up topic email notifications
 
@@ -70,9 +79,9 @@ A **Log in to ask a question** card appears on forum and category pages where ne
 
 If another session saves a change first, the editor restores your draft and warns you. Compare it with the latest message before saving again. Update custom overrides of `default_discussions.php` to include the hidden `jform[revision]` field. Older edit forms without it trigger the same warning. Single-message topics omit the timeline. Longer threads keep the timeline and solution link.
 
-## Direct upgrade from 1.0.1, 1.0.20, 1.0.21 or 1.0.22
+## Direct upgrade from 1.0.1, 1.0.20, 1.0.21, 1.0.22 or 1.0.23
 
-Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. 1.0.23 blocks uninstall by default. Allowing removal drops the forum tables.** Check schema version 1.0.23, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
+Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. 1.1.0 blocks uninstall by default. Allowing removal drops the forum tables.** If you override the forum or moderation templates, merge the support layout and revision field into your overrides before enabling required fields. Check schema version 1.1.0, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
 
 ## Plugins and troubleshooting
 
