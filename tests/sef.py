@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
-from dashboard import admin, login
+from dashboard import admin, login, out
 from updates import sql
 
 host = 'http://127.0.0.1:9101'
@@ -129,10 +129,18 @@ if __name__ == '__main__':
         test(browser)
         subprocess.run(['psql', '-X', '-f', 'tests/sef_languages.sql'], check=True)
         page = browser.new_page()
-        for prefix in ('/en/community', '/tr/topluluk'):
+        for prefix, description in [('/en/community', 'Open Source Joomla Forum Component'),
+                                    ('/tr/topluluk', 'Açık Kaynak Joomla Forum Bileşeni')]:
             url = host + prefix + '/joomla/forum-kurallari'
             visit(page, url)
             canonical(page, url)
+            credit = page.locator('.jtforum-credit')
+            assert ' '.join(credit.inner_text().split()) == 'JT Forum · ' + description
+            link = credit.locator('a')
+            assert link.inner_text() == 'JT Forum' and link.get_attribute('href') == 'https://github.com/joomtheme/JT-Forum'
+            assert link.get_attribute('target') == '_blank'
+            assert set(link.get_attribute('rel').split()) == {'noopener', 'noreferrer'}
+            credit.screenshot(path=out / f'credit-{prefix[1:3]}.png')
             visit(page, host + prefix + '/topic/1')
             canonical(page, url)
         visit(page, host + '/tr/topluluk/joomla/support/forum-kurallari')

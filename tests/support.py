@@ -21,9 +21,13 @@ def settings(page):
     page.goto(admin + 'index.php?option=com_config&view=component&component=com_jtforum')
     assert page.locator('#jform_show_sidebar_tags1').is_checked()
     page.locator('#jform_show_sidebar_tags0').evaluate('el => el.click()')
+    page.locator('#jform_show_credit0').evaluate('el => el.click()')
     page.locator('#toolbar button').first.click()
     page.wait_for_load_state('load')
     assert sql("SELECT params::jsonb->>'show_sidebar_tags' FROM jt_extensions WHERE element='com_jtforum'") == '0'
+    page.goto(base + '&topicid=1')
+    assert page.locator('.jtforum-frontend').count() and not page.locator('.jtforum-credit').count()
+    assert not page.locator('.jtforum-frontend a[href="https://github.com/joomtheme/JT-Forum"]').count()
     page.goto(admin + 'index.php?option=com_categories&task=category.edit&extension=com_jtforum&id=90')
     page.get_by_role('tab', name='Support Fields').click()
     control = '#jform_params_support_'

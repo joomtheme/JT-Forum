@@ -37,6 +37,10 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 - **Forumu Atum’dan yönetin.** Bildirimleri inceleyin, konuları sabitleyin veya kilitleyin, yanıtları gizleyin ve çözümü işaretleyin. Form metinlerini ve bildirim nedenlerini **Seçenekler → İçerik bildirimleri** bölümünden düzenleyin.
 - **Görünümü özelleştirin.** Açık veya koyu temayı seçin, kategorileri öne çıkarın ve kenar çubuğunu ayarlayın. Türkçe ve İngilizce çeviriler pakete dahildir.
 
+### Önizleme paketinde forum imzası
+
+**JT Forum → Seçenekler → Görünüm** bölümünde **JT Forum imzasını göster** varsayılan olarak açıktır. Yalnızca proje adına tıklandığında GitHub sayfası yeni sekmede açılır. **Hayır** seçeneği imzayı sayfadan tamamen kaldırır. Özel bir `forum/default.php` şablonu kullanıyorsanız imzayı gösteren koşullu bölümü şablonunuza ekleyin.
+
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]

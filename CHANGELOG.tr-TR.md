@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## [Yayımlanmamış]
+
+### Eklenenler
+- Forum sayfalarının altına varsayılan olarak açık olan JT Forum imzası eklendi. Yalnızca proje adı GitHub’a bağlantı verir. İmza Görünüm sekmesinden kapatılabilir.
+
 ## [1.3.0] - 2026-12-16
 
 ### Eklenenler
