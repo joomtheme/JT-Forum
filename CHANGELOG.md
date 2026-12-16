@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.1] - 2026-12-16
+
+### Added
+- Joomla can check for full-package updates and show bilingual release notes. The stable feed includes Joomla and PHP requirements, the full release ZIP URL and its SHA-256 digest.
+- Automated checks cover direct upgrades from 1.1.0, manual upload in Atum and installation from a local test feed with data, settings and plugin state comparisons.
+
+### Changed
+- Install the full package manually once on 1.1.0 or earlier to register the update site. The MySQL and PostgreSQL schema markers advance to 1.1.1 without table changes.
+
 ## [1.1.0] - 2026-12-16
 
 ### Added

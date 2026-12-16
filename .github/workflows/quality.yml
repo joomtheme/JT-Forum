@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 tools/build.py
           cd dist
-          sha256sum -c pkg_jtforum-1.1.0.zip.sha256
+          sha256sum -c pkg_jtforum-1.1.1.zip.sha256
           git diff --exit-code .
       - name: Exercise direct PostgreSQL upgrade on the runner
         if: matrix.php == '8.4'
@@ -50,6 +50,9 @@ jobs:
           sudo -u postgres createdb --owner=jtci jtci23
           unzip -q /tmp/cms.zip -d /tmp/upgrade23
           PGDATABASE=jtci23 bash tests/lifecycle.sh /tmp/upgrade23 1.0.23
+          sudo -u postgres createdb --owner=jtci jtci110
+          unzip -q /tmp/cms.zip -d /tmp/upgrade110
+          PGDATABASE=jtci110 bash tests/lifecycle.sh /tmp/upgrade110 1.1.0
       - name: Static analysis
         if: matrix.php == '8.4'
         run: |
@@ -79,6 +82,9 @@ jobs:
           python -m playwright install --with-deps chromium firefox webkit
           export JT_BROWSERS="chromium firefox webkit"
           bash tests/site.sh /tmp/qa
+          createdb jtqa_updates
+          unzip -q /tmp/cms.zip -d /tmp/updates
+          PGDATABASE=jtqa_updates bash tests/site.sh /tmp/updates --updates
   mysql:
     runs-on: ubuntu-latest
     steps:
@@ -88,7 +94,7 @@ jobs:
           php-version: '8.4'
           extensions: mysqli, gd, intl, zip, mbstring
           coverage: none
-      - name: Fresh MySQL install and five direct upgrades
+      - name: Fresh MySQL install and six direct upgrades
         run: |
           python3 tools/build.py
           sudo systemctl start mysql

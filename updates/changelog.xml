@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<changelogs>
+    <changelog>
+        <element>pkg_jtforum</element>
+        <type>package</type>
+        <version>1.1.1</version>
+        <addition>
+            <item>Joomla can now check for updates to the full JT Forum package and display its changelog.</item>
+            <item>Joomla artık JT Forum paketinin tamamı için güncellemeleri denetleyebilir ve değişiklik günlüğünü gösterebilir.</item>
+        </addition>
+        <note>
+            <item>On 1.1.0 or earlier, install the full ZIP manually once to register the update server. Keep the existing installation.</item>
+            <item>1.1.0 veya önceki bir sürümde güncelleme sunucusunu kaydetmek için tam ZIP paketini bir kez elle yükleyin. Mevcut kurulumu kaldırmayın.</item>
+        </note>
+    </changelog>
+</changelogs>
