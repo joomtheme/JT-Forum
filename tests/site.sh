@@ -30,6 +30,8 @@ if [[ ${2:-} != --updates ]]; then
         bash tests/aliases.sh "$cms"
         php "$cms/cli/joomla.php" config:set sef=1 sef_rewrite=1
     else
+        php tests/attachments.php "$cms"
+        php -d disable_functions=imagecreatefromstring tests/attachments.php "$cms" --no-decoder
         php tests/support.php "$cms"
         python3 tests/integration.py "$cms"
     fi
