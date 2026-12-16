@@ -18,6 +18,9 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 
 final class HtmlView extends BaseHtmlView
 {
+    protected array $supportFields = [];
+    protected array $supportDraft = [];
+    protected string $editRevision = '';
     protected ?Form $editForm = null;
     protected int $editing = -1;
     protected array $editable = [];
@@ -66,12 +69,15 @@ final class HtmlView extends BaseHtmlView
             $this->editing = (int) $model->getState('moderation.edit', -1);
             $editor = $model->getState('moderation.editor');
             $editor->setCurrentUser($this->getCurrentUser());
-            if ((int) $this->topic['state'] === 1 && isset($editor->getCategories()[(int) $this->topic['catid']])) {
+            $category = $editor->getCategories()[(int) $this->topic['catid']] ?? null;
+            $this->supportFields = $category['support'] ?? [];
+            if ((int) $this->topic['state'] === 1 && $category) {
                 foreach (array_merge([$this->topic], $this->items) as $index => $record) {
                     $post = $index ? (int) $record['id'] : 0;
                     if ((int) $record['state'] === 1 && $editor->canEdit($this->topic, $record)) {
                         $this->editable[$post] = true;
                         if ($this->editing === $post) {
+                            $this->editRevision = $editor->editRevision($record);
                             $this->editForm = $editor->getForm($post ? 'reply' : 'topic');
                             $this->editForm->bind([
                                 'title' => $this->topic['title'],
@@ -94,6 +100,10 @@ final class HtmlView extends BaseHtmlView
         $document = $this->getDocument();
         $toolbar = $document->getToolbar();
         if ($this->editForm) {
+            if ($draft = $model->getState('moderation.draft')) {
+                $this->editForm->bind($draft);
+                $this->supportDraft = $draft['support'] ?? [];
+            }
             // TinyMCE's resize separator lacks an accessible value. Scope this to the body field.
             $document->addScriptOptions('plg_editor_tinymce', ['tinyMCE' => ['body' => ['resize' => false]]]);
             $this->getDocument()->getWebAssetManager()->useScript('form.validate');

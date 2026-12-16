@@ -111,6 +111,10 @@ $button = function (string $action, int $post = 0) use ($base, $id): void {
         <?php echo HTMLHelper::_('uitab.startTabSet', 'forumTabs', ['active' => $this->offset ? 'replies' : 'topic', 'breakpoint' => 768]); ?>
         <?php echo HTMLHelper::_('uitab.addTab', 'forumTabs', 'topic', Text::_('COM_JTFORUM_MOD_OPENING')); ?>
         <h2 class="h4 mt-3"><?php echo $this->escape($this->topic['title']); ?></h2>
+        <?php echo \Joomla\CMS\Layout\LayoutHelper::render('support', [
+            'fields' => $this->supportFields,
+            'topic' => $this->topic,
+        ], JPATH_ADMINISTRATOR . '/components/com_jtforum/layouts'); ?>
         <div class="mb-3"><?php echo MessageHtml::render($this->topic['body'], (int) $this->topic['body_format']); ?></div>
         <?php if (!empty($this->attachments[0])) : ?>
             <h3 class="h6"><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENTS')); ?></h3>

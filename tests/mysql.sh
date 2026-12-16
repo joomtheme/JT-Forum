@@ -2,7 +2,7 @@
 # A clean GitHub-hosted runner with a local MySQL server and root client defaults.
 set -euo pipefail
 echo "::notice::PHP $(php -r 'echo PHP_VERSION;') MySQL $(mysql -uroot -NBe 'select version()')"
-for version in 1.0.1 1.0.20 1.0.21 1.0.22 fresh; do
+for version in 1.0.1 1.0.20 1.0.21 1.0.22 1.0.23 fresh; do
   db="jtqa_${version//./}"
   site=$(mktemp -d)
   unzip -q "$1" -d "$site"
@@ -23,7 +23,8 @@ INSERT INTO jt_jtforum_posts (topic_id,user_id,body,created) SELECT id,user_id,'
 SQL
   fi
   php "$site/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.1.0.zip"
-  test "$(mysql -uroot "$db" -NBe "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.0.23
+  test "$(mysql -uroot "$db" -NBe "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.1.0
+  test "$(mysql -uroot "$db" -NBe 'SELECT COUNT(*) FROM jt_jtforum_topics WHERE support_details IS NOT NULL')" = 0
   if [[ "$version" != fresh ]]; then
     php tests/queries.php "$site"
     test "$(mysql -uroot "$db" -NBe 'SELECT body FROM jt_jtforum_posts')" = 'Yanıt'

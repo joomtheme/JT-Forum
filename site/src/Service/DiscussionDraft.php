@@ -8,6 +8,7 @@
 
 namespace JoomlaTR\Component\JtForum\Site\Service;
 
+use JoomlaTR\Component\JtForum\Administrator\Helper\SupportFields;
 use Joomla\Session\SessionInterface;
 use JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml;
 
@@ -35,12 +36,14 @@ final class DiscussionDraft
             }
         }
 
+        $support = SupportFields::draft((array) ($data['support'] ?? []));
+
         // Bound session storage while allowing independent tabs.
         $drafts = array_slice($session->get(self::KEY, []), -2, null, true);
         $drafts[$key] = [
             'context' => [$user, $topic, $category, $edit],
             'expires' => time() + 300,
-            'fields' => compact('title', 'body', 'tags'),
+            'fields' => compact('title', 'body', 'tags', 'support'),
         ];
         $session->set(self::KEY, $drafts);
 

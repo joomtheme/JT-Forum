@@ -55,7 +55,7 @@ final class Erasure
                     ->set('body = ' . $db->quote(''))->where('user_id = :owner')
                     ->bind(':owner', $id, ParameterType::INTEGER);
                 if ($opening) {
-                    $query->set('title = ' . $db->quote('[…]'));
+                    $query->set('support_details = NULL')->set('title = ' . $db->quote('[…]'));
                 }
                 $db->setQuery($query)->execute();
             }

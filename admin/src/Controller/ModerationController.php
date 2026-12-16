@@ -8,6 +8,7 @@
 
 namespace JoomlaTR\Component\JtForum\Administrator\Controller;
 
+use JoomlaTR\Component\JtForum\Site\Service\DiscussionDraft;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
@@ -55,7 +56,10 @@ final class ModerationController extends BaseController
             try {
                 $editor->editMessage($id, $post, $values);
             } catch (\InvalidArgumentException $error) {
-                $this->setRedirect(Route::_($url . '&editpost=' . $post, false), Text::_('COM_JTFORUM_MOD_INVALID'), 'warning');
+                /** @var \Joomla\CMS\Application\AdministratorApplication $app */
+                $app = $this->app;
+                $key = DiscussionDraft::save($app->getSession(), (int) $app->getIdentity()->id, $id, 0, $post, $values);
+                $this->setRedirect(Route::_($url . '&editpost=' . $post . '&draft=' . $key, false), $error->getMessage(), 'warning');
 
                 return;
             }
