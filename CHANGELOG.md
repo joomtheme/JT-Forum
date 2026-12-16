@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.3.0] - 2026-12-16
 
 ### Added
 - Static WebP uploads, thumbnails and gallery viewing. Uploads require a working GD WebP decoder. Animated images are excluded.
@@ -8,6 +8,10 @@
 
 ### Changed
 - The file chooser and help list only available formats. File selection and drag-and-drop distinguish unsupported types, empty files, size and count limits.
+
+### Fixed
+- After posting or following Beginning, Latest, accepted answer or direct links, only the destination post number is highlighted. Keyboard focus remains visible.
+- Joomla’s update dialog now reads the changelog from the matching release tag to avoid stale cached notes from the previous version.
 
 ## [1.2.0] - 2026-12-16
 

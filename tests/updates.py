@@ -16,7 +16,7 @@ from dashboard import admin, login, out
 manifest = ET.parse('package/pkg_jtforum.xml')
 current = manifest.findtext('version')
 package = Path(f'dist/pkg_jtforum-{current}.zip')
-previous = '1.1.2'
+previous = '1.2.0'
 site = manifest.findtext('updateservers/server')
 changes = manifest.findtext('changelogurl')
 
@@ -69,6 +69,8 @@ def test(page, url):
         FROM jt_update_sites s JOIN jt_update_sites_extensions x USING(update_site_id)
         JOIN jt_extensions e USING(extension_id) WHERE e.element LIKE '%jtforum%'"""
     assert sql(registration) == f'pkg_jtforum|extension|1|{site}|{changes}', sql(registration)
+    aliases = sql('SELECT alias FROM jt_jtforum_topics ORDER BY id')
+    assert aliases.splitlines() == ['joomla-6-ile-cok-dilli-bir-site-nasil-kurulur', 'news']
     print('Manual upgrade, data and package registration passed', previous)
     sql(f"UPDATE jt_update_sites SET location='{url}update.xml',last_check_timestamp=0 WHERE location='{site}'")
     page.goto(admin + 'index.php?option=com_installer&view=update')
@@ -88,9 +90,7 @@ def test(page, url):
     with page.expect_navigation():
         page.get_by_role('button', name='Update', exact=True).click()
     assert sql(version) == current, page.inner_text('body')
-    assert sql('SELECT alias FROM jt_jtforum_topics ORDER BY id').splitlines() == [
-        'joomla-6-ile-cok-dilli-bir-site-nasil-kurulur', 'news'
-    ]
+    assert sql('SELECT alias FROM jt_jtforum_topics ORDER BY id') == aliases
     assert snapshot() == before
     assert not sql("SELECT version FROM jt_updates WHERE element='pkg_jtforum'")
     assert sql(registration) == f'pkg_jtforum|extension|1|{site}|{changes}', sql(registration)

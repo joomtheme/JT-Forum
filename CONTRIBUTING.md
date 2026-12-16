@@ -11,6 +11,6 @@ php tests/permissions.php /path/to/joomla
 (cd dist && sha256sum -c pkg_jtforum-preview.zip.sha256)
 ```
 
-Install with Joomla’s extension installer. Test a clean site and direct upgrades from 1.0.1, 1.0.20–1.0.23, 1.1.0, 1.1.1 and 1.1.2 with seeded content on both SQL drivers. Check guest, member and moderator access, both languages, keyboard navigation and small screens. Submit a focused PR with reproduction steps, test evidence and rollback guidance.
+Install with Joomla’s extension installer. Test a clean site and direct upgrades from 1.0.1, 1.0.20–1.0.23, 1.1.0, 1.1.1, 1.1.2 and 1.2.0 with seeded content on both SQL drivers. Check guest, member and moderator access, both languages, keyboard navigation and small screens. Submit a focused PR with reproduction steps, test evidence and rollback guidance.
 
-Joomla eklenti yöneticisini kullanın. Her iki SQL sürücüsünde temiz kurulumu ve örnek içerikle 1.0.1, 1.0.20–1.0.23, 1.1.0, 1.1.1 ve 1.1.2 sürümlerinden doğrudan güncellemeyi sınayın. Ziyaretçi, üye ve moderatör erişimini, iki dili, klavye kullanımını ve küçük ekranları kontrol edin. Çekme isteğine sorunu tekrarlama adımlarını, test sonuçlarını ve geri dönüş yöntemini ekleyin.
+Joomla eklenti yöneticisini kullanın. Her iki SQL sürücüsünde temiz kurulumu ve örnek içerikle 1.0.1, 1.0.20–1.0.23, 1.1.0, 1.1.1, 1.1.2 ve 1.2.0 sürümlerinden doğrudan güncellemeyi sınayın. Ziyaretçi, üye ve moderatör erişimini, iki dili, klavye kullanımını ve küçük ekranları kontrol edin. Çekme isteğine sorunu tekrarlama adımlarını, test sonuçlarını ve geri dönüş yöntemini ekleyin.

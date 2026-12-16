@@ -3,6 +3,23 @@
     <changelog>
         <element>pkg_jtforum</element>
         <type>package</type>
+        <version>1.3.0</version>
+        <addition>
+            <item>Upload static WebP images and manage allowed file types individually in Options.</item>
+            <item>Statik WebP görselleri yükleyebilir ve izin verilen dosya türlerini Seçenekler bölümünde ayrı ayrı yönetebilirsiniz.</item>
+        </addition>
+        <fix>
+            <item>Posting a reply or using the timeline now highlights just the destination post number.</item>
+            <item>Yanıt gönderince veya zaman çizelgesini kullanınca yalnızca ilgili ileti numarası vurgulanır.</item>
+        </fix>
+        <note>
+            <item>WebP uploads require GD with WebP decoding. Existing download permissions are preserved.</item>
+            <item>WebP yüklemek için GD’nin WebP desteği gerekir. Mevcut indirme izinleri korunur.</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>pkg_jtforum</element>
+        <type>package</type>
         <version>1.2.0</version>
         <addition>
             <item>Joomla SEF URLs use the menu, category path and editable topic alias. Numeric links still work.</item>
