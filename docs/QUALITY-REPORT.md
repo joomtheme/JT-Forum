@@ -1,35 +1,55 @@
-# JT Forum 1.0.22 QA
+# JT Forum 1.3.0 · Quality report / Kalite raporu
 
-Baseline v1.0.21. Joomla 6.2.2 was used throughout. Local PHP 8.4.27 with PostgreSQL 17.12 and MariaDB 11.8.9 covered clean installation, direct 1.0.21 upgrade, category counters and page boundaries. MariaDB upgrade snapshots matched for topics, posts, users, categories, ACL assets, private attachment records, subscriptions and extension settings. PostgreSQL exercised the uninstall guard, concurrent edits, member and moderator actions, local SMTP retry and restoration to a separate database with two private file digests.
+2026-12-16 · [English](#english) · [Türkçe](#türkçe) · [1.3.0](1.3.0.md) · [1.0.21 / 1.0.22](https://github.com/joomtheme/JT-Forum/blob/v1.0.22/docs/QUALITY-REPORT.md)
 
-The local Chromium 156.0.8078.79 run used PHP 8.4.27 and PostgreSQL 17.12. Two independent sessions loaded the same topic, the first saved, and the second retained its Turkish draft and saw a conflict. The stored title remained the first writer’s. Separate model tests exercised a stale reply, missing revision and simultaneous edits. A Finder search returned a Joomla article and a forum topic together. SEF login returned to the second page. Turkish extension strings used fixture metadata with English core fallback. Registration controls and guest, locked and read-only states were checked.
+## English
 
-CI on this branch used PHP 8.3.37, 8.4.28 and 8.5.13 for source, permissions and package checks. PHP 8.4.28 ran MySQL 8.4.13 installation and upgrades, plus PostgreSQL 18.7 integration with Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2. The two-session and upload tests run on Chromium. The browser suite checks 320, 375, 390, 768, 1024, 1440 and 1920 px, with a smaller dark-theme subset. Check the workflow annotations for versions on subsequent runs.
+**Recommendation for JoomlaTR.org** — Start with a limited pilot. The installation and upgrade checks passed. The forum homepage had the highest median response time in the local test. Measure it again with the site's template, caching and expected concurrency before opening the forum to everyone. Rehearse [recovery](BACKUP-RESTORE.md#english) with the database, site and private files together.
 
-PHPStan level 3 passed. Advisory Joomla PHPCS decreased from 5,671 errors and 73 warnings to 5,538 and 71 using the same locked ruleset. No new findings by file, rule and message. Changes were limited to touched code. No full browser matrix on PHP 8.3/8.5, full multilingual menus, manual assistive technology audit, production concurrency test or later Joomla 6.x test. See PERFORMANCE.md for variability.
+### What passed
+
+Results apply to [v1.3.0](https://github.com/joomtheme/JT-Forum/releases/tag/v1.3.0) on Joomla 6.2.2. See the [release commit checks](https://github.com/joomtheme/JT-Forum/actions/runs/49831838514), [publication](https://github.com/joomtheme/JT-Forum/actions/runs/49833155996) and [checks after archiving earlier packages](https://github.com/joomtheme/JT-Forum/actions/runs/49839082378).
+
+| Environment | Verified scope |
+| --- | --- |
+| PHP 8.3.37, 8.4.28, 8.5.13 | PHP and JavaScript syntax, XML, translations, permission fixtures and package checks |
+| PHP 8.4.28 with MySQL 8.4.13 and PostgreSQL 18.7 | Fresh install and direct upgrades from 1.0.1, 1.0.20–1.0.23, 1.1.0–1.1.2 and 1.2.0. Schema 1.3.0, aliases, counters and pagination |
+| PHP 8.4.28 with PostgreSQL 18.7 | Settings, ACL, disabled plugin state, uninstall protection, moderation, conflicting edits, subscriptions and local SMTP retry. Restore to a separate database compared eight tables and two private file digests |
+| Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2 on the PostgreSQL job | [Responsive checks](../tests/browser.py) at 320, 375, 390, 768, 1024, 1440 and 1920 px. Dark mode covered a subset |
+| Local PHP 8.4.27, PostgreSQL 17.12, Chromium 156.0.8078.79 | Joomla discovered 1.3.0 from the public feed on an isolated 1.2.0 site. The changelog opened and the update preserved the data, settings, permissions and plugin states checked by the test |
+
+Specialized browser tests used Chromium. They covered full and selected quotes, drafts and source links, attachment switches and gallery, post links and keyboard focus, SEF routing, login return and two-session edit conflicts. [Attachment validation](../tests/attachments.php) covered static WebP, rejection of animated WebP and missing decoder support. Turkish tests used extension translations with test language metadata and English core fallback.
+
+The public ZIP and checksum matched the repository copies. The update feed and changelog matched the release tag. ZIP SHA-256 is `b5ffad0fdba608489d2f2a24b16be4f1d432b95359b46116322a5a7af46bf44d`.
+
+### Findings and limits
+
+- [Local measurements](PERFORMANCE.md) with 100,000 topics and one million replies gave HTTP medians of **1,029.14 ms** for the homepage and **106.06 ms** for the last page of a 10,000-reply topic. Five sequential requests per case cannot establish production capacity.
+- PHPStan level 3 passed. Joomla PHPCS 3.13.6 still reported **5,261 errors and 67 warnings**, down from 5,395 and 70 on v1.2.0. Three spacing and brace rules each gained one finding in `site/tmpl/forum/default_discussions.php`. PHPCS is advisory.
+- [Test coverage](TESTING.md) excludes later Joomla 6.x releases, MariaDB for 1.3.0, full browser runs on PHP 8.3 and 8.5, physical devices, a full accessibility audit and external mail delivery.
 
 ## Türkçe
 
-Karşılaştırma sürümü v1.0.21, Joomla sürümü 6.2.2’dir. Yerel PHP 8.4.27 ile PostgreSQL 17.12 ve MariaDB 11.8.9 üzerinde temiz kurulum, 1.0.21’den yükseltme, kategori sayaçları ve sayfa sınırları sınandı. MariaDB’de yükseltme öncesi ve sonrası içerik, kullanıcı, kategori, yetki, ek, abonelik ve ayar kayıtları eşleşti. PostgreSQL’de kaldırma koruması, üye ve moderatör işlemleri, eş zamanlı düzenleme, yerel SMTP ve iki özel dosyayla geri yükleme denendi.
+**JoomlaTR.org için öneri** — Sınırlı bir pilotla başlayın. Kurulum ve yükseltme kontrolleri geçti. Yerel ölçümde ortanca yanıt süresi en yüksek sayfa forum ana sayfasıydı. Forumu herkese açmadan önce sitenin şablonu, önbellek ayarları ve beklenen eş zamanlı kullanıcı sayısıyla ölçümü tekrarlayın. Veritabanını, siteyi ve özel dosyaları birlikte [geri yüklemeyi](BACKUP-RESTORE.md#türkçe) deneyin.
 
-Yerel Chromium 156.0.8078.79, PHP 8.4.27 ve PostgreSQL 17.12 ile iki oturumda aynı konu açıldı. İlk kayıt korundu, diğer oturum uyarı aldı ve Türkçe taslağı geri geldi. Eski yanıt, eksik sürüm alanı ve eş zamanlı kayıtlar ayrıca modelde denendi. Arama hem Joomla makalesi hem forum konusu getirdi. SEF üzerinden giriş ikinci sayfaya döndü. Türkçe forum metinleri için test üst verisi kullanıldı, çekirdek İngilizceye dönebildi. Üyelik, ziyaretçi, kilit ve salt okunur kategori kuralları denendi.
+### Başarılı kontroller
 
-CI ortamında PHP 8.3.37, 8.4.28 ve 8.5.13 ile kaynak, izin ve paket denetimleri yapıldı. PHP 8.4.28 ile MySQL 8.4.13 kurulum ve yükseltmeleri, PostgreSQL 18.7 ile Chromium 160.0.8195.19, Firefox 162.0 ve WebKit 27.2 testleri çalıştı. İki oturum ve ek yükleme senaryoları Chromium’a özgüdür. Yedi ekran genişliği ve koyu temada daha dar bir örnek kümesi denendi.
+Sonuçlar Joomla 6.2.2 üzerinde [v1.3.0](https://github.com/joomtheme/JT-Forum/releases/tag/v1.3.0) için geçerlidir. [Sürüm kontrolleri](https://github.com/joomtheme/JT-Forum/actions/runs/49831838514), [yayımlama işlemi](https://github.com/joomtheme/JT-Forum/actions/runs/49833155996) ve [eski paketler arşivlendikten sonraki kontroller](https://github.com/joomtheme/JT-Forum/actions/runs/49839082378) GitHub’da kayıtlıdır.
 
-PHPStan düzey 3 geçti. Aynı kurallarla PHPCS 5.671 hata ve 73 uyarıdan 5.538 hata ve 71 uyarıya indi. Dosya, kural ve mesaj bazında yeni bulgu yok. PHP 8.3 ve 8.5’te tam tarayıcı matrisi, tüm çok dilli menüler, manuel ekran okuyucu, yoğun canlı trafik ve sonraki Joomla 6.x sürümleri doğrulanmadı. Ölçüm değişkenliği PERFORMANCE.md dosyasındadır.
+| Ortam | Doğrulanan kapsam |
+| --- | --- |
+| PHP 8.3.37, 8.4.28, 8.5.13 | PHP ve JavaScript sözdizimi, XML, çeviriler, örnek yetkiler ve paket kontrolleri |
+| PHP 8.4.28 ile MySQL 8.4.13 ve PostgreSQL 18.7 | Temiz kurulum ve 1.0.1, 1.0.20–1.0.23, 1.1.0–1.1.2 ve 1.2.0 sürümlerinden doğrudan yükseltme. 1.3.0 şeması, takma adlar, sayaçlar ve sayfalama |
+| PHP 8.4.28 ile PostgreSQL 18.7 | Ayarlar, erişim izinleri, kapalı eklentinin durumunun korunması, kaldırma koruması, moderasyon, düzenleme çakışmaları, abonelikler ve yerel SMTP ile yeniden gönderim. Ayrı bir veritabanına geri yükleme sonrasında sekiz tablo ve iki özel dosyanın özetleri karşılaştırıldı |
+| PostgreSQL testinde Chromium 160.0.8195.19, Firefox 162.0 ve WebKit 27.2 | 320, 375, 390, 768, 1024, 1440 ve 1920 piksel genişlikte [ekran düzeni kontrolleri](../tests/browser.py). Koyu tema bunların bir bölümünde denendi |
+| Yerel PHP 8.4.27, PostgreSQL 17.12, Chromium 156.0.8078.79 | Yalıtılmış 1.2.0 kurulumunda Joomla, herkese açık güncelleme akışından 1.3.0’ı buldu. Değişiklik günlüğü açıldı. Güncelleme sonrasında test kapsamındaki veriler, ayarlar, yetkiler ve eklenti durumları korundu |
 
-# JT Forum 1.0.21 QA
+Özelliğe özel tarayıcı testlerinde Chromium kullanıldı. Tam ve seçili metin alıntıları, taslaklar, kaynak bağlantıları, dosya türü ayarları, galeri, ileti bağlantıları, klavye odağı, SEF adresleri, giriş sonrası dönüş ve iki oturumda düzenleme çakışmaları sınandı. [Dosya doğrulama testleri](../tests/attachments.php) statik WebP’yi, hareketli WebP’nin reddini ve kod çözücü bulunmadığındaki davranışı kapsadı. Türkçe testlerinde JT Forum çevirileri ve geçici dil tanımı kullanıldı. Joomla çekirdek metinleri İngilizce kaldı.
 
-Local baseline: Joomla 6.2.2, PHP 8.4.27, PostgreSQL 17, MariaDB 11.8. Clean installs and both direct upgrade paths passed. PostgreSQL also covered default uninstall refusal, explicit removal on a separate site and a restore into a new database with two matching private file digests.
+Yayımlanan ZIP ve sağlama toplamı dosyası depodaki kopyalarla, güncelleme akışı ve değişiklik günlüğü de sürüm etiketindeki dosyalarla eşleşti. ZIP’in SHA-256 değeri `b5ffad0fdba608489d2f2a24b16be4f1d432b95359b46116322a5a7af46bf44d`.
 
-The isolated test suite exercised member edits, blocked writes, moderation, visibility, concurrent replies, likes, subscriptions and accepted answers. A loopback SMTP sink returned a temporary failure, then captured one retry. A scheduled Turkish notification and unsubscribe checks passed. No production mail was sent. Chromium covered seven widths, registration switches, keyboard login return, RTL, dark mode, uploads and the gallery. A SEF topic login returned to page two. Turkish testing used fixture metadata. No assertion of WCAG conformance or production capacity is made.
+### Bulgular ve sınırlar
 
-PHPStan level 3 passed. The Joomla coding standard audit is advisory and has substantial existing findings. Do not auto-format the entire repository as a side effect of release work. See PERFORMANCE.md for timings.
-
-## Türkçe
-
-Joomla 6.2.2 ve PHP 8.4.27 ile PostgreSQL 17 ve MariaDB 11.8 üzerinde temiz kurulum ve iki doğrudan yükseltme yolu geçti. PostgreSQL’de kaldırma koruması, ayrı sitede izinli kaldırma ve iki özel ekle geri yükleme sınandı.
-
-Üye düzenlemeleri, engelli hesaplar, moderasyon, eş zamanlı yanıtlar, beğeniler, abonelikler ve çözüm seçimi denendi. Yerel posta sunucusu geçici hatadan sonra tek teslim aldı. Türkçe zamanlanmış bildirim ve abonelik iptali geçti. Chromium ile yedi genişlik, üyelik seçenekleri, klavyeyle giriş, sağdan sola görünüm, koyu tema, yükleme ve galeri denendi. SEF bağlantısıyla giriş ikinci sayfaya döndü. Türkçe denemesinde test dil bilgisi kullanıldı. Tam WCAG uygunluğu ve canlı kapasite doğrulanmadı.
-
-PHPStan düzey 3 geçti. Joomla kod standardı denetimi çok sayıda eski bulgu bildiriyor. Ölçümler PERFORMANCE.md dosyasındadır.
+- 100 bin konu ve 1 milyon yanıtla yapılan [yerel ölçümlerde](PERFORMANCE.md) ortanca HTTP yanıt süresi ana sayfada **1.029,14 ms**, 10 bin yanıtlı konunun son sayfasında **106,06 ms** oldu. Her sayfaya art arda gönderilen beş istek canlı ortam kapasitesini belirlemeye yetmez.
+- PHPStan 3. seviye kontrolü geçti. Joomla kurallarıyla PHPCS 3.13.6, v1.2.0’da 5.395 hata ve 70 uyarı, v1.3.0’da **5.261 hata ve 67 uyarı** bildirdi. `site/tmpl/forum/default_discussions.php` dosyasında boşluk ve süslü parantezlerle ilgili üç kuralın her birinde birer ek bulgu var. PHPCS sonuçları sürüm yayımlamayı engellemiyor.
+- Daha yeni Joomla 6.x sürümleri, 1.3.0 ile MariaDB, PHP 8.3 ve 8.5 üzerinde tüm tarayıcı testleri, fiziksel cihazlar, kapsamlı erişilebilirlik denetimi ve harici e-posta teslimi [test kapsamı](TESTING.md) dışında kaldı.

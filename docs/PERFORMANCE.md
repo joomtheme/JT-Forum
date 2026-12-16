@@ -1,4 +1,57 @@
-# PostgreSQL model benchmarks / PostgreSQL model ölçümleri
+# JT Forum performance / Performans ölçümleri
+
+## 1.3.0 · 2026-12-16
+
+[Model CSV](measurements/1.3.0-model.csv) · [HTTP CSV](measurements/1.3.0-http.csv) · [Quality report](QUALITY-REPORT.md#english) · [Kalite raporu](QUALITY-REPORT.md#türkçe)
+
+Joomla 6.2.2 · PHP 8.4.27 · PostgreSQL 17.12 · 4 CPU · 32 GiB · Cassiopeia
+
+| View / Görünüm | Model queries / Sorgu | Model P50 (ms) | HTTP P50 (ms) | HTTP min–max (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Home / Ana sayfa | 2 | 708.509 | 1029.14 | 882.84–1071.23 |
+| Category / Kategori | 1 | 241.919 | 438.58 | 392.71–533.78 |
+| Categories / Kategoriler | 1 | 444.887 | 677.71 | 595.49–773.66 |
+| Popular / Popüler | 1 | 729.075 | 785.41 | 744.99–941.71 |
+| Latest / Son konular | 1 | 501.657 | 655.12 | 627.54–758.93 |
+| Solved / Çözüldü | 1 | 126.115 | 219.64 | 208.85–389.44 |
+| First page / İlk sayfa | 4 | 2.540 | 111.05 | 107.18–124.93 |
+| Last page with solution / Çözümün bulunduğu son sayfa | 4 | 3.674 | 106.06 | 96.81–130.17 |
+
+### Method
+
+The [fixture](../tests/scale.sql) adds 10 categories, 100,000 users, 100,000 topics, 1 million replies, 100,000 subscriptions and 100,000 queued notifications. Topic 1 has 10,000 replies. The last HTTP request starts at offset 9950 and checks for accepted reply 9999. CSV case names differ between model and HTTP for the directory (`categories` / `directory`) and last page (`last` / `solution`).
+
+- Each case discarded one warm-up. The [model](../tests/benchmark.php) preloads categories. Counts exclude that lookup and the rest of the Joomla request. SQL timings use DebugMonitor. Each case has five samples except the two thread pages with 100 each. Nearest-rank model P95/P99 were 2.991/4.856 ms on the first page and 3.828/3.911 ms on the last.
+- [HTTP](../tests/latency.py) measured five sequential guest requests per page on the local PHP development server with SEF off, including HTML but excluding assets. The homepage had the highest HTTP median. Five requests cannot estimate tail latency or concurrent capacity. The historical runs below are separate experiments.
+
+### Yöntem
+
+[Test verileri](../tests/scale.sql) 10 kategori, 100 bin kullanıcı, 100 bin konu, 1 milyon yanıt, 100 bin abonelik ve kuyrukta 100 bin bildirim içerir. İlk konuda 10 bin yanıt vardır. Son sayfa isteği 9950 konumundan başlar ve kabul edilen 9999 numaralı yanıtı denetler. Kategori dizini ve son sayfa, model ve HTTP dosyalarında sırasıyla `categories` / `directory` ve `last` / `solution` adlarıyla yer alır.
+
+- Her senaryoda ilk ısınma turu ölçüm dışında tutuldu. [Model](../tests/benchmark.php) kategorileri önceden yükler. Sorgu sayısına bu işlem ve Joomla isteğinin geri kalanı dâhil değildir. SQL süreleri DebugMonitor ile ölçüldü. Konunun ilk ve son sayfalarında 100’er, diğer senaryolarda beşer örnek alındı. Sıralı model sürelerinin 95. ve 99. değerleri ilk sayfada 2,991 ve 4,856 ms, son sayfada 3,828 ve 3,911 ms oldu.
+- [HTTP ölçümü](../tests/latency.py) yerel PHP geliştirme sunucusunda SEF kapalıyken her sayfaya ziyaretçi olarak art arda gönderilen beş isteği kapsar. HTML dâhil edildi, ek kaynaklar indirilmedi. En yüksek ortanca süre ana sayfada görüldü. Beş istekle uç gecikmeler veya eş zamanlı kullanıcı kapasitesi kestirilemez. Aşağıdaki geçmiş ölçümler ayrı deneylere aittir.
+
+### Reproduce / Tekrarlama
+
+Use only a fresh, disposable JT Forum 1.3.0 installation in `jtbench130qa` with prefix `jt_`, a local PostgreSQL socket, SEF, mail and scheduled tasks off. Set `cms` to the Joomla root. The SQL below fills missing aliases only in this synthetic dataset. Run the last command in another terminal, then stop the server.
+
+Yalnızca `jtbench130qa` adlı geçici veritabanında `jt_` ön ekiyle temiz bir JT Forum 1.3.0 kurulumu kullanın. Yerel PostgreSQL soketini kullanın, SEF’i, e-postayı ve zamanlanmış görevleri kapatın. `cms` değişkenini Joomla kök dizinine ayarlayın. SQL komutu yalnızca yapay verilerde eksik takma adları tamamlar. Son komutu ayrı bir terminalde çalıştırıp sunucuyu durdurun.
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -d jtbench130qa -v n=100000 -f tests/scale.sql &&
+  psql -X -v ON_ERROR_STOP=1 -d jtbench130qa -c "UPDATE jt_jtforum_topics SET alias='topic-' || id WHERE alias IS NULL" -c 'ANALYZE jt_jtforum_topics'
+php tests/benchmark.php "$cms" 5 home categories latest category solved popular
+php tests/benchmark.php "$cms" 100 first last
+php -S 127.0.0.1:9110 -t "$cms"
+
+python3 tests/latency.py
+```
+
+---
+
+## Historical measurements / Geçmiş ölçümler
+
+### 1.0.20–1.0.21
 
 Joomla 6.2.2, PHP 8.4.27, PostgreSQL 17, local Unix socket, four CPU quota and 32 GiB memory limit. Each case ran once for warm-up and five times for measurement. Values are medians in milliseconds. SQL times are Joomla DebugMonitor intervals. Model time excludes full HTTP rendering. Samples are insufficient for stable tail percentiles.
 
@@ -30,7 +83,7 @@ Peak PHP bytes across cases were 8,083,640 and 8,083,368 respectively. On 1,000 
 
 PHP bellek zirvesi sırasıyla 8.083.640 ve 8.083.368 bayttı. 1.000 konu ve tek konuda 10.000 yanıtla ana sayfa ortancaları 732,7 ve 48,8 ms oldu. Yalnızca geniş sıralama sorguları değişti. Önbellek, sorgu planları ve sistem yükü sonuçları etkiler. İkinci ölçümde son sayfa yavaşladı. Büyük toplama sorgularının maliyeti hâlâ yüksektir.
 
-## Additional measurements / Ek ölçümler
+### Additional measurements / Ek ölçümler
 
 On the large site with SEF off, serve Joomla at 127.0.0.1:9110 and run `python3 tests/latency.py`. Six sequential HTTP requests per path including one warm-up, no subresources. Responses include the Cassiopeia template. Run `php tests/benchmark.php /path/to/cms 100 first last dashboard` for the separate warm model sample.
 
@@ -57,7 +110,7 @@ With the disposable jtbench database selected in PGDATABASE, configure Joomla SM
 
 PGDATABASE ile geçici jtbench veritabanını seçin. Joomla SMTP ayarını yalnızca yerel 127.0.0.1 adresinde 1026 portuna, kimlik doğrulama ve TLS olmadan yapılandırın. Test izinleri değiştirir, postayı açar ve bir grup iletiyi işler. 100.000 bekleyen kayıttan 50 ayrı ileti yerel yakalayıcıya 3.040,38 ms içinde teslim edildi. 611 veritabanı çağrısı ve 14.975.888 bayt PHP bellek zirvesi ölçüldü. Bu sonuç canlı sunucu kapasitesini göstermez.
 
-## 1.0.22 vs v1.0.21
+### 1.0.22 vs v1.0.21
 
 Joomla 6.2.2, PHP 8.4.27, PostgreSQL 17.12, same local socket and 100,000-topic scale database above, same PHP development server on loopback, SEF off. The two Joomla trees had identical settings. The 1.0.22 measurements used the final PHP queries before the last CSS-only visibility and contrast adjustments. Four rounds alternated version order (AB, BA, AB, BA). Run these commands per version in each round, with the matching installation served at 127.0.0.1:9110 for HTTP.
 
