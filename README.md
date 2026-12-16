@@ -71,6 +71,14 @@ To hide only the sidebar tag list, set **Options → Appearance → Show tags in
 
 Members can leave **Receive System Emails** disabled. In an isolated JT Forum 1.0.22 test on Joomla 6.2.2, we switched only this setting **OFF → ON → OFF** for the same recipient and topic. Category permissions and the topic email subscription stayed unchanged. Each fresh reply from the other account produced exactly one email in the local SMTP inbox and the queue emptied after each run.
 
+## Attachment types in the development build
+
+These controls are in the test ZIP and are not included in the published 1.2.0 package.
+
+Under **JT Forum → Options → Attachments**, enable attachments and choose which formats members can upload. PNG, JPEG (.jpg and .jpeg), static WebP, PDF and UTF-8 TXT have separate switches, all on by default. Attachments remain off by default on a new site. Category permissions still apply. Turning off a format preserves access to previously uploaded files. Turn off all five formats to hide the file chooser while keeping existing downloads available.
+
+WebP uploads require PHP GD with WebP decoding. Keep GD and libwebp updated. The form omits WebP when the decoder is unavailable. Animated WebP is rejected. Images are limited to 4096 pixels per side and 16 megapixels in total. The maximum is three files per message and 1024 KiB per file. Administrators can lower these limits. If you override `default_discussions.php`, update the file chooser, help and gallery markup to reflect the active formats.
+
 ## Guest invitations
 
 A **Log in to ask a question** card appears on forum and category pages where new members can post. Open topics that accept replies have one invitation below the discussion. Login returns readers to the same page. Under **Options → Appearance**, independently control the login card, discussion invitation and registration link. All default to on. Registration also requires Joomla to allow new accounts. On sites with custom groups, check the default new user group's permissions in each category.

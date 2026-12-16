@@ -1,5 +1,14 @@
 # Sürüm geçmişi
 
+## [Yayımlanmamış]
+
+### Eklenenler
+- Statik WebP yükleme, küçük resim ve galeri desteği eklendi. WebP yüklemek için GD’nin WebP desteği gerekir. Hareketli görseller kabul edilmez.
+- PNG, JPEG, WebP, PDF ve UTF-8 TXT yüklemeleri ayrı ayrı yönetilebilir. Mevcut dosyaların indirme izinleri korunur.
+
+### Değişenler
+- Dosya seçici ve yardım metni yalnızca kullanılabilir türleri gösterir. Dosya seçerken veya sürükleyip bırakırken desteklenmeyen tür, boş dosya, boyut ve adet sınırı için ayrı uyarılar gösterilir.
+
 ## [1.2.0] - 2026-12-16
 
 ### Eklenenler

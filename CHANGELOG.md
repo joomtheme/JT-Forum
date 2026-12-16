@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Static WebP uploads, thumbnails and gallery viewing. Uploads require a working GD WebP decoder. Animated images are excluded.
+- Separate switches for PNG, JPEG, WebP, PDF and UTF-8 TXT uploads. Existing files keep their download permissions.
+
+### Changed
+- The file chooser and help list only available formats. File selection and drag-and-drop distinguish unsupported types, empty files, size and count limits.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

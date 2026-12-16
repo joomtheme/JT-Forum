@@ -71,6 +71,14 @@ Yalnızca yan menüdeki etiket listesini gizlemek için **Seçenekler → Görü
 
 Üyeler **Sistem E-postalarını Al** (Receive System Emails) seçeneğini kapalı bırakabilir. Joomla 6.2.2 üzerindeki yalıtılmış JT Forum 1.0.22 testinde aynı alıcı ve konu için yalnızca bu ayarı **Kapalı → Açık → Kapalı** olarak değiştirdik. Kategori izinleri ve konuya ait e-posta aboneliği aynı kaldı. Diğer hesabın her yeni yanıtı için yerel SMTP sunucusuna tam olarak bir e-posta ulaştı ve her çalıştırmada kuyruk boşaldı.
 
+## Test paketinde dosya türleri
+
+Bu ayarlar test paketinde yer alır. Yayımlanmış 1.2.0 sürümüne dahil değildir.
+
+**JT Forum → Seçenekler → Dosya ekleri** bölümünde ekleri etkinleştirin ve üyelerin yükleyebileceği türleri seçin. PNG, JPEG (.jpg ve .jpeg), statik WebP, PDF ve UTF-8 TXT için ayrı seçenekler bulunur. Beş tür de başlangıçta seçilidir. Yeni kurulumlarda dosya ekleri varsayılan olarak kapalıdır. Kategori izinleri geçerlidir. Bir türü kapatmak eski dosyalara erişimi değiştirmez. Beş türü de kapatırsanız dosya seçici gizlenir ve mevcut dosyalar indirilebilir.
+
+WebP yüklemek için sunucudaki PHP GD uzantısının WebP okuyabilmesi gerekir. GD ve libwebp kütüphanelerini güncel tutun. Sunucuda bu destek yoksa formda WebP gösterilmez. Hareketli WebP kabul edilmez. Görsellerde her kenar en fazla 4096 piksel, toplam boyut en fazla 16 megapiksel olabilir. Bir mesaja en fazla üç dosya eklenebilir. Dosya başına sınır 1024 KiB’dir. Yöneticiler bu sınırları düşürebilir. Özel `default_discussions.php` şablonunuz varsa dosya seçiciyi, yardım metnini ve galeriyi etkin türlere göre güncelleyin.
+
 ## Ziyaretçi davetleri
 
 Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak için giriş yapın** kartı görünür. Yanıt yazılabilen açık konuların altında tek bir katılım daveti bulunur. Girişten sonra aynı sayfaya dönülür. **Seçenekler → Görünüm** altında kartı, tartışma davetini ve üyelik bağlantısını ayrı ayrı kapatabilirsiniz. Üçü de başlangıçta açıktır. Joomla üyeliğe izin vermiyorsa kayıt bağlantısı gösterilmez. Özel üyelik grupları kullanıyorsanız Joomla’nın yeni kullanıcı grubunun kategori izinlerini kontrol edin.
