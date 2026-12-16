@@ -130,8 +130,8 @@ final class HtmlView extends BaseHtmlView
 				$this->supportDraft = $draft['support'] ?? [];
 			}
 
-            // TinyMCE's resize separator lacks an accessible value. Scope this to the body field.
-            $document->addScriptOptions('plg_editor_tinymce', ['tinyMCE' => ['body' => ['resize' => false]]]);
+            // Keep root-relative links intact and omit TinyMCE's inaccessible resize separator.
+            $document->addScriptOptions('plg_editor_tinymce', ['tinyMCE' => ['body' => ['resize' => false, 'convert_urls' => false]]]);
             $this->getDocument()->getWebAssetManager()->useScript('form.validate');
             $toolbar->apply('moderation.applyEdit');
             $toolbar->save('moderation.save');
