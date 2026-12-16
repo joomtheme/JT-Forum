@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 tools/build.py
           cd dist
-          sha256sum -c pkg_jtforum-1.0.23.zip.sha256
+          sha256sum -c pkg_jtforum-1.1.0.zip.sha256
           git diff --exit-code .
       - name: Exercise direct PostgreSQL upgrade on the runner
         if: matrix.php == '8.4'
@@ -87,6 +87,7 @@ jobs:
           coverage: none
       - name: Fresh MySQL install and four direct upgrades
         run: |
+          python3 tools/build.py
           sudo systemctl start mysql
           curl -fsSL https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip -o /tmp/cms.zip
           echo '1866010a481cd5c089ab14c839849dcc345427343f0b372ad402a92a23ef6263  /tmp/cms.zip' | sha256sum -c -

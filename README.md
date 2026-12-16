@@ -4,6 +4,8 @@
 
 <h1 align="center">JT Forum</h1>
 
+Development builds from this branch write `dist/pkg_jtforum-1.1.0.zip`. The latest release remains 1.0.23.
+
 <p align="center">
   <img src="docs/images/platform.svg" alt="JT Forum 1.0.23 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>

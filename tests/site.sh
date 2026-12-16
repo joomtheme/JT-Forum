@@ -5,13 +5,15 @@ cms=$(realpath "${1:?Joomla root}")
 [[ ${PGDATABASE:?} == jtqa* ]]
 test -f "$cms/installation/joomla.php"
 test ! -e "$cms/configuration.php"
+export JT_ADMIN_PASSWORD="$(openssl rand -hex 16)"
 php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester \
-  --admin-username=jtadmin --admin-password="$(openssl rand -hex 16)" --admin-email=test@example.org \
+  --admin-username=jtadmin --admin-password="$JT_ADMIN_PASSWORD" --admin-email=test@example.org \
   --db-type=pgsql --db-host="$PGHOST" --db-user="$PGUSER" --db-name="$PGDATABASE" \
   --db-prefix=jt_ --db-pass="$PGPASSWORD"
 mkdir -p "$cms/language/tr-TR" "$cms/administrator/language/tr-TR"
 cp tests/langmetadata.xml "$cms/language/tr-TR/"
-php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.0.23.zip"
+cp tests/langmetadata.xml "$cms/administrator/language/tr-TR/"
+php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.1.0.zip"
 echo "::notice::PostgreSQL $(psql -XAtc 'SHOW server_version')"
 psql -X -f tests/fixture.sql
 php "$cms/cli/joomla.php" config:set live_site=http://127.0.0.1:9101 sef=0 mailer=smtp smtphost=127.0.0.1 smtpport=1026 smtpsecure=none
@@ -29,4 +31,5 @@ for engine in ${JT_BROWSERS:-chromium}; do
 done
 python3 tests/conflict.py
 python3 tests/gallery.py
+python3 tests/dashboard.py
 bash tests/recovery.sh "$cms"
