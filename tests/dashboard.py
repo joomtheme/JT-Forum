@@ -22,7 +22,7 @@ def login(page):
 
 
 def dashboard(page, lang, titles):
-    subprocess.run(['psql', '-XAtc', f"""UPDATE jt_users SET params=jsonb_set(params::jsonb,
+    subprocess.run(['psql', '-XAtc', f"""UPDATE jt_users SET params=jsonb_set(COALESCE(NULLIF(params, ''), '{{}}')::jsonb,
         '{{admin_language}}','"{lang}"')::text WHERE username='jtadmin'"""], check=True)
     login(page)
     page.goto(admin + 'index.php?option=com_jtforum')
