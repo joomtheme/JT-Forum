@@ -1,4 +1,5 @@
 """Build the tracked Joomla sources and verify each archive against its inputs."""
+from argparse import ArgumentParser
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -46,8 +47,15 @@ for child in manifest.findall('files/file'):
     xml = f'{name}.xml' if group else 'jtforum.xml'
     package['packages/' + child.text] = archive(sources(prefix), xml)
 assert len([k for k in package if k.startswith('packages/')]) == 6
-target = root / 'dist' / f'pkg_jtforum-{version}.zip'
-target.write_bytes(archive(package, 'pkg_jtforum.xml'))
+parser = ArgumentParser()
+parser.add_argument('--preview', action='store_true', help='Build a disposable test ZIP without touching the release')
+args = parser.parse_args()
+name = 'preview' if args.preview else version
+target = root / 'dist' / f'pkg_jtforum-{name}.zip'
+payload = archive(package, 'pkg_jtforum.xml')
+if not args.preview and target.exists() and target.read_bytes() != payload:
+    raise SystemExit('Versioned ZIP differs. Use --preview for development or select a new release version.')
+target.write_bytes(payload)
 digest = sha256(target.read_bytes()).hexdigest()
 target.with_suffix('.zip.sha256').write_text(f'{digest}  {target.name}\n')
 print(digest, target.name)
