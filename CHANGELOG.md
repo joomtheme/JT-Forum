@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.2.0] - 2026-12-16
 
 ### Added
 - SEF paths based on the Joomla menu, full category hierarchy and stored topic alias. Numeric links still resolve. Public category and topic pages declare canonical URLs.

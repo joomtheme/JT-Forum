@@ -7,7 +7,7 @@
     <license>GPL-2.0-or-later</license>
     <authorEmail>info@joomlatr.org</authorEmail>
     <authorUrl>https://joomlatr.org</authorUrl>
-    <version>1.1.2</version>
+    <version>1.2.0</version>
     <description>PLG_USER_JTFORUM_XML_DESCRIPTION</description>
     <namespace path="src">JoomlaTR\Plugin\User\Jtforum</namespace>
     <files>

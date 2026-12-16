@@ -1,6 +1,6 @@
 # Sürüm geçmişi
 
-## [Yayımlanmamış]
+## [1.2.0] - 2026-12-16
 
 ### Eklenenler
 - Joomla menü yolunu, tüm üst kategorilerin takma adlarını ve konuya kaydedilen takma adı kullanan SEF adresleri. Eski sayısal bağlantılar çalışmaya devam eder. Herkese açık kategori ve konu sayfaları kanonik adreslerini bildirir.

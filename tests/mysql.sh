@@ -23,7 +23,7 @@ INSERT INTO jt_jtforum_posts (topic_id,user_id,body,created) SELECT id,user_id,'
 SQL
   fi
   php "$site/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-preview.zip"
-  test "$(mysql -uroot "$db" -NBe "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.1.2pl1
+  test "$(mysql -uroot "$db" -NBe "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.2.0
   test "$(mysql -uroot "$db" -NBe 'SELECT COUNT(*) FROM jt_jtforum_topics WHERE support_details IS NOT NULL')" = 0
   if [[ "$version" != fresh ]]; then
     test "$(mysql -uroot "$db" -NBe 'SELECT COUNT(*) FROM jt_jtforum_topics WHERE alias IS NOT NULL')" = 1

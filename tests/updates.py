@@ -16,7 +16,7 @@ from dashboard import admin, login, out
 manifest = ET.parse('package/pkg_jtforum.xml')
 current = manifest.findtext('version')
 package = Path(f'dist/pkg_jtforum-{current}.zip')
-previous = '1.1.1'
+previous = '1.1.2'
 site = manifest.findtext('updateservers/server')
 changes = manifest.findtext('changelogurl')
 
@@ -27,7 +27,7 @@ def sql(query):
 
 def snapshot():
     queries = [
-        'SELECT * FROM jt_jtforum_topics',
+        "SELECT to_jsonb(t) - 'alias' AS existing FROM jt_jtforum_topics t",
         'SELECT * FROM jt_jtforum_posts',
         'SELECT * FROM jt_jtforum_subscriptions',
         "SELECT * FROM jt_categories WHERE extension='com_jtforum'",
@@ -88,6 +88,9 @@ def test(page, url):
     with page.expect_navigation():
         page.get_by_role('button', name='Update', exact=True).click()
     assert sql(version) == current, page.inner_text('body')
+    assert sql('SELECT alias FROM jt_jtforum_topics ORDER BY id').splitlines() == [
+        'joomla-6-ile-cok-dilli-bir-site-nasil-kurulur', 'news'
+    ]
     assert snapshot() == before
     assert not sql("SELECT version FROM jt_updates WHERE element='pkg_jtforum'")
     assert sql(registration) == f'pkg_jtforum|extension|1|{site}|{changes}', sql(registration)

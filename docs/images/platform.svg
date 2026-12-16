@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="382" height="24" viewBox="0 0 382 24" role="img" aria-labelledby="title">
-  <title id="title">1.1.2 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later</title>
+  <title id="title">1.2.0 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later</title>
   <g fill="#33475b">
     <rect width="58" height="24" rx="5" fill="#175793"/>
     <rect x="64" width="109" height="24" rx="5"/>
@@ -7,7 +7,7 @@
     <rect x="277" width="105" height="24" rx="5" fill="#126657"/>
   </g>
   <g fill="#fff" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
-    <text x="29" y="16">1.1.2</text><text x="118" y="16">Joomla 6.2.2+</text>
+    <text x="29" y="16">1.2.0</text><text x="118" y="16">Joomla 6.2.2+</text>
     <text x="225" y="16">PHP 8.3–8.5</text><text x="329" y="16">GPL-2.0-or-later</text>
   </g>
 </svg>

@@ -18,7 +18,7 @@ use Joomla\Database\ParameterType;
 /**
  * Share the category's URL namespace with its immediate subcategories.
  *
- * @since  Unreleased
+ * @since  1.2.0
  */
 final class TopicAlias
 {
