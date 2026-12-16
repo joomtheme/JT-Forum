@@ -5,6 +5,8 @@
         <type>package</type>
         <version>1.3.0</version>
         <addition>
+            <item>Quote a post or selected text with a link to the original and type your reply underneath.</item>
+            <item>Alıntıla düğmesiyle iletiyi veya seçilen metni kaynak bağlantısıyla ekleyip altına yanıt yazabilirsiniz.</item>
             <item>Upload static WebP images and manage allowed file types individually in Options.</item>
             <item>Statik WebP görselleri yükleyebilir ve izin verilen dosya türlerini Seçenekler bölümünde ayrı ayrı yönetebilirsiniz.</item>
         </addition>

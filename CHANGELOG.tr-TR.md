@@ -3,6 +3,7 @@
 ## [1.3.0] - 2026-12-16
 
 ### Eklenenler
+- Alıntıla düğmesi iletiyi veya seçilen bölümü yazar adı ve kaynak bağlantısıyla taslağa ekler. İmleç alıntının altına yerleşir.
 - Statik WebP yükleme, küçük resim ve galeri desteği eklendi. WebP yüklemek için GD’nin WebP desteği gerekir. Hareketli görseller kabul edilmez.
 - PNG, JPEG, WebP, PDF ve UTF-8 TXT yüklemeleri ayrı ayrı yönetilebilir. Mevcut dosyaların indirme izinleri korunur.
 

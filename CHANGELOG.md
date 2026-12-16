@@ -3,6 +3,7 @@
 ## [1.3.0] - 2026-12-16
 
 ### Added
+- Quote a post or a selection with the author and source link. The editor keeps the draft and places the cursor below the quote.
 - Static WebP uploads, thumbnails and gallery viewing. Uploads require a working GD WebP decoder. Animated images are excluded.
 - Separate switches for PNG, JPEG, WebP, PDF and UTF-8 TXT uploads. Existing files keep their download permissions.
 

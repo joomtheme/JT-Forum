@@ -28,6 +28,7 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 - **Konu bulun.** Kategorilere ve Joomla etiketlerine göz atın. Çözülen veya çözüm bekleyen konuları filtreleyin. Joomla Akıllı Arama ile site genelinde arama yapın. “Arama neleri kapsar?” bölümünde dizin kurallarını görebilirsiniz. Forumdan yalnızca kategori yolu herkese ve tüm dillere açık olan yayımlanmış konu başlıkları dizine eklenir. Mesajlar ve ekler kapsam dışıdır.
 - **Tartışmaları takip edin.** Tek bir konuyu veya tüm kategoriyi takip edebilirsiniz. E-posta bildirimlerini ayrıca açabilirsiniz.
 - **İletiler arasında gezinin.** Başlangıç, Son ileti veya kabul edilen yanıt bağlantısını izlediğinizde ilgili ileti numarası vurgulanır. İleti numarasına tıklayarak doğrudan o iletiye gidebilirsiniz.
+- **Alıntı yapın.** İletinin altındaki **Alıntıla** düğmesi yazar adını, kaynak bağlantısını ve metni taslağınıza ekler. Yalnızca bir bölümü alıntılamak için önce o bölümü seçin. Yanıtınızı alıntının altına yazın. Dosya ekleri kopyalanmaz. Yayımlanan alıntı bağımsız bir kopyadır. Kaynak ileti sonradan düzenlense veya kaldırılsa bile alıntı değişmez.
 - **Çözüm paylaşın.** Yanıtınızı biçimlendirin, dosya ekleyin ve galerideki görseller arasında klavyeyle gezinin.
 
 ## Site yöneticileri ve moderatörler için
@@ -76,7 +77,7 @@ Yalnızca yan menüdeki etiket listesini gizlemek için **Seçenekler → Görü
 
 **JT Forum → Seçenekler → Dosya ekleri** bölümünde ekleri etkinleştirin ve üyelerin yükleyebileceği türleri seçin. PNG, JPEG (.jpg ve .jpeg), statik WebP, PDF ve UTF-8 TXT için ayrı seçenekler bulunur. Beş tür de başlangıçta seçilidir. Yeni kurulumlarda dosya ekleri varsayılan olarak kapalıdır. Kategori izinleri geçerlidir. Bir türü kapatmak eski dosyalara erişimi değiştirmez. Beş türü de kapatırsanız dosya seçici gizlenir ve mevcut dosyalar indirilebilir.
 
-WebP yüklemek için sunucudaki PHP GD uzantısının WebP okuyabilmesi gerekir. GD ve libwebp kütüphanelerini güncel tutun. Sunucuda bu destek yoksa formda WebP gösterilmez. Hareketli WebP kabul edilmez. Görsellerde her kenar en fazla 4096 piksel, toplam boyut en fazla 16 megapiksel olabilir. Bir mesaja en fazla üç dosya eklenebilir. Dosya başına sınır 1024 KiB’dir. Yöneticiler bu sınırları düşürebilir. Özel `default_discussions.php` şablonunuz varsa dosya seçiciyi, yardım metnini ve galeriyi etkin türlere göre güncelleyin.
+WebP yüklemek için sunucudaki PHP GD uzantısının WebP okuyabilmesi gerekir. GD ve libwebp kütüphanelerini güncel tutun. Sunucuda bu destek yoksa formda WebP gösterilmez. Hareketli WebP kabul edilmez. Görsellerde her kenar en fazla 4096 piksel, toplam boyut en fazla 16 megapiksel olabilir. Bir mesaja en fazla üç dosya eklenebilir. Dosya başına sınır 1024 KiB’dir. Yöneticiler bu sınırları düşürebilir. Özel `default_discussions.php` şablonunuz varsa Alıntıla düğmesini, dosya seçiciyi, yardım metnini ve galeriyi etkin türlere göre güncelleyin.
 
 ## Ziyaretçi davetleri
 

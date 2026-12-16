@@ -28,6 +28,7 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 - **Find a discussion.** Browse categories and Joomla tags, filter by solved or unsolved topics, or search the whole site with Joomla Smart Search. Expand “What does search include?” for the indexing rules. Only public, published forum topic titles in all-language category paths are indexed. Messages and attachments are excluded.
 - **Follow a conversation.** Follow a single topic or an entire category. Members can opt in to email notifications separately.
 - **Navigate a topic.** Beginning, Latest and accepted answer links highlight the destination post number. Select a post number to open its direct link.
+- **Quote a post.** Use **Quote** below a post to add the author, a link to the source and the text to your draft. Select a passage first to quote only that part. Type your reply below the quote. Attachments are excluded. Published quotes are independent copies, so later edits or removal of the original do not change them.
 - **Share a solution.** Write a formatted reply, attach files and browse images in a keyboard-accessible gallery.
 
 ## For site owners and moderators
@@ -76,7 +77,7 @@ Members can leave **Receive System Emails** disabled. In an isolated JT Forum 1.
 
 Under **JT Forum → Options → Attachments**, enable attachments and choose which formats members can upload. PNG, JPEG (.jpg and .jpeg), static WebP, PDF and UTF-8 TXT have separate switches, all on by default. Attachments remain off by default on a new site. Category permissions still apply. Turning off a format preserves access to previously uploaded files. Turn off all five formats to hide the file chooser while keeping existing downloads available.
 
-WebP uploads require PHP GD with WebP decoding. Keep GD and libwebp updated. The form omits WebP when the decoder is unavailable. Animated WebP is rejected. Images are limited to 4096 pixels per side and 16 megapixels in total. The maximum is three files per message and 1024 KiB per file. Administrators can lower these limits. If you override `default_discussions.php`, update the file chooser, help and gallery markup to reflect the active formats.
+WebP uploads require PHP GD with WebP decoding. Keep GD and libwebp updated. The form omits WebP when the decoder is unavailable. Animated WebP is rejected. Images are limited to 4096 pixels per side and 16 megapixels in total. The maximum is three files per message and 1024 KiB per file. Administrators can lower these limits. If you override `default_discussions.php`, update the Quote button, file chooser, help and gallery markup to reflect the active formats.
 
 ## Guest invitations
 
