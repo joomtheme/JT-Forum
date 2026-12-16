@@ -641,7 +641,19 @@
     font-weight: 600;
 }
 .jtforum-frontend .jtforum-permalink { order: 1; margin-inline-start: auto; padding: .4rem; white-space: nowrap; }
-.jtforum-frontend .jtforum-post:target { outline: 2px solid var(--jtforum-accent); outline-offset: 3px; }
+/* Mark the destination at its post number, including keyboard jumps from the timeline. */
+.jtforum-frontend .jtforum-post:target > .jtforum-author .jtforum-permalink {
+    background-color: var(--jtforum-soft);
+    border-radius: var(--jtforum-radius);
+    font-weight: 700;
+}
+.jtforum-frontend .jtforum-post:target:focus {
+    outline: none;
+}
+.jtforum-frontend .jtforum-post:target:focus-visible > .jtforum-author .jtforum-permalink {
+    background-color: var(--jtforum-accent);
+    color: var(--jtforum-paper);
+}
 .jtforum-frontend :is(.jtforum-post, #jtforum-replies, .jtforum-message [id]) { scroll-margin-block-start: 6rem; }
 .jtforum-frontend .jtforum-discussions { min-inline-size: 0; }
 .jtforum-frontend .jtforum-rail {

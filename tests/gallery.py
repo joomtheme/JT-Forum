@@ -56,7 +56,12 @@ with sync_playwright() as pw:
     upload.set_input_files([{'name': 'örnek.png', 'mimeType': 'image/png', 'buffer': png}, image])
     assert not notice.is_visible() and upload.evaluate('input => input.checkValidity()')
     page.locator('.jtforum-compose button[type=submit]').last.click()
-    page.wait_for_selector('.jtforum-enlarge')
+    reply = page.locator('.jtforum-post:target')
+    reply.locator('.jtforum-enlarge').last.wait_for()
+    assert 'duyurular.webp' in reply.inner_text()
+    assert reply.evaluate("el => getComputedStyle(el).outlineStyle === 'none'")
+    assert reply.locator('.jtforum-permalink').evaluate("el => el.hash === location.hash")
+    reply.screenshot(path=out / 'webp-reply.png')
     link = page.locator('.jtforum-picture a').last.evaluate('a => a.href')
     assert browser.new_context().request.get(link).status == 404
     assert page.request.get(link).body() == webp
