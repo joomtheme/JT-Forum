@@ -90,12 +90,13 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
             <?php
             $accepted = $index > 0 && (int) $record['id'] === (int) $this->topic['accepted_post_id'];
             $author = $this->authors[(int) $record['user_id']] ?? Text::_('COM_JTFORUM_UNKNOWN_USER');
+			$position = $index ? $this->offset + $index + 1 : 1;
             $postId = $index === 0 ? 0 : (int) $record['id'];
             $reaction = $this->reactions[$postId] ?? ['total' => 0, 'liked' => 0];
             ?>
             <?php if ($index === 1) : ?><div id="jtforum-replies" tabindex="-1"></div><?php endif; ?>
             <article id="jtforum-post-<?php echo $postId; ?>" tabindex="-1"
-                data-position="<?php echo $index ? $this->offset + $index + 1 : 1; ?>"
+				data-position="<?php echo $position; ?>"
                 class="jtforum-post<?php echo $accepted ? ' jtforum-accepted' : ''; ?>">
                 <?php if ($index > 0 && (int) $record['id'] === (int) $this->topic['accepted_post_id']) : ?>
                     <p class="fw-semibold jtforum-solution"><span class="icon-check-circle" aria-hidden="true"></span> <?php echo $this->escape(Text::_('COM_JTFORUM_SOLVED')); ?></p>
@@ -103,7 +104,7 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                 <div class="jtforum-author mb-3">
                     <a class="jtforum-permalink" href="<?php echo $this->escape(Route::_($pageUrl . '&start=' . ($index ? $this->offset : 0), false)); ?>#jtforum-post-<?php echo $postId; ?>">
                         <span class="visually-hidden"><?php echo $this->escape(Text::_('COM_JTFORUM_PERMALINK')); ?></span>
-                        #<?php echo $index ? $this->offset + $index + 1 : 1; ?>
+						#<?php echo $position; ?>
                     </a>
                     <span class="jtforum-avatar" aria-hidden="true"><?php echo $this->escape(mb_strtoupper(mb_substr($author, 0, 1))); ?></span>
                     <div>
@@ -120,7 +121,7 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                         </h3>
                         <ul class="jtforum-files list-unstyled mb-0">
                             <?php foreach ($this->attachments[$postId] as $file) : ?>
-                                <?php $isImage = in_array($file['mime'], AttachmentPolicy::IMAGES, true); ?>
+								<?php $isImage = in_array($file['mime'], AttachmentPolicy::IMAGES, true); ?>
                                 <li class="jtforum-attachment<?php echo $isImage ? ' jtforum-picture' : ''; ?>">
                                     <?php if ($isImage) : ?>
                                         <?php $preview = AttachmentPreview::supports($file['mime']); ?>
@@ -153,12 +154,12 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                 <div class="jtforum-actions">
                     <?php if ($this->discussionForm && $this->editing < 0) : ?>
                         <a class="btn btn-sm btn-outline-secondary" href="#jtforum-editor"><?php echo $this->escape(Text::_('COM_JTFORUM_REPLY')); ?></a>
-                        <button type="button" class="btn btn-sm btn-outline-secondary jtforum-quote" hidden
-                            aria-controls="jtforum-editor"
-                            aria-label="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_QUOTE_POST', $index ? $this->offset + $index + 1 : 1, $author)); ?>">
-                            <span class="fa-solid fa-quote-left me-1" aria-hidden="true"></span>
-                            <?php echo $this->escape(Text::_('COM_JTFORUM_QUOTE')); ?>
-                        </button>
+						<button type="button" class="btn btn-sm btn-outline-secondary jtforum-quote" hidden
+							aria-controls="jtforum-editor"
+							aria-label="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_QUOTE_POST', $position, $author)); ?>">
+							<span class="fa-solid fa-quote-left me-1" aria-hidden="true"></span>
+							<?php echo $this->escape(Text::_('COM_JTFORUM_QUOTE')); ?>
+						</button>
                     <?php endif; ?>
                     <?php if (isset($this->editable[$postId])) : ?>
                         <a class="btn btn-sm btn-outline-secondary" href="<?php echo $this->escape(Route::_($pageUrl . '&start=' . $this->offset . '&editpost=' . $postId, false)); ?>#jtforum-editor">
@@ -353,33 +354,42 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                 <?php endif; ?>
             <?php endif; ?>
             <p class="small text-body-secondary"><?php echo $this->escape(Text::_('COM_JTFORUM_EDITOR_POLICY')); ?></p>
-            <?php if ($topicId && $this->editing < 0) : ?>
-                <p class="text-danger" id="jtforum-quote-limit" role="alert" tabindex="-1" hidden><?php echo $this->escape(Text::_('COM_JTFORUM_QUOTE_LIMIT')); ?></p>
-            <?php endif; ?>
+			<?php if ($topicId && $this->editing < 0) : ?>
+				<p class="text-danger" id="jtforum-quote-limit" role="alert" tabindex="-1" hidden>
+					<?php echo $this->escape(Text::_('COM_JTFORUM_QUOTE_LIMIT')); ?>
+				</p>
+			<?php endif; ?>
             <?php echo $this->discussionForm->renderField('body'); ?>
             <?php if ($this->canUpload) : ?>
-                <?php
-                $labels = array_map(static fn ($ext) => match ($ext) {
-                    'webp' => Text::_('COM_JTFORUM_ATTACHMENT_STATIC_WEBP'),
-                    'jpg' => 'JPEG',
-                    'txt' => 'UTF-8 TXT',
-                    default => strtoupper($ext),
-                }, array_keys(array_unique($this->attachmentTypes)));
-                $allowed = Text::sprintf('COM_JTFORUM_ATTACHMENT_ALLOWED', implode(', ', $labels));
-                ?>
-                <div class="jtforum-upload mb-3" data-jtforum-upload
-                    data-error-type="<?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_TYPE')); ?>"
-                    data-error-empty="<?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_EMPTY')); ?>"
-                    data-error-count="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_TOO_MANY', $this->attachmentCount)); ?>"
-                    data-error-size="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_TOO_LARGE', $this->attachmentKib)); ?>"
-                    data-max-count="<?php echo $this->attachmentCount; ?>" data-max-bytes="<?php echo $this->attachmentKib * 1024; ?>">
+				<?php
+				$formatLabel = static fn ($ext) => match ($ext) {
+					'webp' => Text::_('COM_JTFORUM_ATTACHMENT_STATIC_WEBP'),
+					'jpg' => 'JPEG',
+					'txt' => 'UTF-8 TXT',
+					default => strtoupper($ext),
+				};
+				$labels = array_map($formatLabel, array_keys(array_unique($this->attachmentTypes)));
+				$limits = Text::sprintf('COM_JTFORUM_ATTACHMENT_HELP', $this->attachmentCount, $this->attachmentKib);
+				$allowed = Text::sprintf('COM_JTFORUM_ATTACHMENT_ALLOWED', implode(', ', $labels));
+				?>
+				<div class="jtforum-upload mb-3" data-jtforum-upload
+					data-error-type="<?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_TYPE')); ?>"
+					data-error-empty="<?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_EMPTY')); ?>"
+					data-error-count="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_TOO_MANY', $this->attachmentCount)); ?>"
+					data-error-size="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_TOO_LARGE', $this->attachmentKib)); ?>"
+					data-max-count="<?php echo $this->attachmentCount; ?>" data-max-bytes="<?php echo $this->attachmentKib * 1024; ?>">
                     <label class="form-label" for="jtforum-attachments"><span class="icon-paperclip me-2" aria-hidden="true"></span><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENTS')); ?></label>
                     <input type="file" class="form-control" id="jtforum-attachments" name="attachments[]" multiple
-                        accept=".<?php echo $this->escape(implode(',.', array_keys($this->attachmentTypes))); ?>" aria-describedby="jtforum-attachment-help jtforum-attachment-error">
+						accept=".<?php echo $this->escape(implode(',.', array_keys($this->attachmentTypes))); ?>"
+						aria-describedby="jtforum-attachment-help jtforum-attachment-error">
                     <p class="small mt-2 mb-1" data-jtforum-drop-hint hidden><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_DROP')); ?></p>
                     <ul class="list-unstyled small mb-1" data-jtforum-selected aria-live="polite"></ul>
-                    <p class="small text-danger mb-1" id="jtforum-attachment-error" data-jtforum-error role="alert" hidden><?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_LIMIT')); ?></p>
-                    <div class="form-text" id="jtforum-attachment-help"><?php echo $this->escape(Text::sprintf('COM_JTFORUM_ATTACHMENT_HELP', $this->attachmentCount, $this->attachmentKib) . ' ' . $allowed); ?></div>
+					<p class="small text-danger mb-1" id="jtforum-attachment-error" data-jtforum-error role="alert" hidden>
+						<?php echo $this->escape(Text::_('COM_JTFORUM_ATTACHMENT_LIMIT')); ?>
+					</p>
+					<div class="form-text" id="jtforum-attachment-help">
+						<?php echo $this->escape($limits . ' ' . $allowed); ?>
+					</div>
                 </div>
             <?php endif; ?>
             <input type="hidden" name="start" value="<?php echo $this->offset; ?>">

@@ -61,7 +61,15 @@ final class HtmlView extends BaseHtmlView
     protected bool $canReport = false;
     protected array $attachments = [];
     protected bool $canUpload = false;
-    protected array $attachmentTypes = [];
+
+	/**
+	 * Extensions and MIME types permitted for new uploads.
+	 *
+	 * @var    array
+	 * @since  1.3.0
+	 */
+	protected array $attachmentTypes = [];
+
     protected int $attachmentCount = 0;
     protected int $attachmentKib = 0;
     protected int $offset = 0;
@@ -164,10 +172,13 @@ final class HtmlView extends BaseHtmlView
         }
         $this->canUpload = $this->editing < 0 && $this->discussionForm !== null && $this->selectedCategory !== null
             && AttachmentPolicy::enabled() && $model->canPost($this->selectedCategory['id'], 'forum.attachment.upload');
-        if ($this->canUpload) {
-            $this->attachmentTypes = AttachmentPolicy::allowedTypes();
-            $this->canUpload = (bool) $this->attachmentTypes;
-        }
+
+		if ($this->canUpload)
+		{
+			$this->attachmentTypes = AttachmentPolicy::allowedTypes();
+			$this->canUpload = (bool) $this->attachmentTypes;
+		}
+
         $this->attachmentCount = AttachmentPolicy::maxCount();
         $this->attachmentKib = intdiv(AttachmentPolicy::maxBytes(), 1024);
         $directory = $this->topic === null && $this->filter === 'categories';
@@ -245,9 +256,12 @@ final class HtmlView extends BaseHtmlView
             // Keep root-relative links intact and omit TinyMCE's inaccessible resize separator.
             $document->addScriptOptions('plg_editor_tinymce', ['tinyMCE' => ['body' => ['resize' => false, 'convert_urls' => false]]]);
         }
-        if ($this->discussionForm !== null && $this->topic !== null && $this->editing < 0) {
-            $document->getWebAssetManager()->useScript('com_jtforum.quotes');
-        }
+
+		if ($this->discussionForm !== null && $this->topic !== null && $this->editing < 0)
+		{
+			$document->getWebAssetManager()->useScript('com_jtforum.quotes');
+		}
+
         if ($this->discussionForm !== null && $this->canTag && $this->availableTags) {
             Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
             Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');
