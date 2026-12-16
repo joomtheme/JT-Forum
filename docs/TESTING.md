@@ -27,6 +27,7 @@ PGDATABASE=jtqa_23 bash tests/lifecycle.sh /tmp/previous23 1.0.23
 PGDATABASE=jtqa_110 bash tests/lifecycle.sh /tmp/previous110 1.1.0
 PGDATABASE=jtqa_111 bash tests/lifecycle.sh /tmp/previous111 1.1.1
 PGDATABASE=jtqa_112 bash tests/lifecycle.sh /tmp/previous112 1.1.2
+PGDATABASE=jtqa_120 bash tests/lifecycle.sh /tmp/previous120 1.2.0
 pip install playwright aiosmtpd==1.4.6
 python -m playwright install --with-deps chromium firefox webkit
 PGDATABASE=jtqa_ci JT_BROWSERS="chromium firefox webkit" bash tests/site.sh /tmp/qa
@@ -40,17 +41,17 @@ Test verileri yalnızca JT Forum çevirileri için Türkçe dil bilgisi içerir.
 
 ## Joomla updates / Joomla güncellemeleri
 
-The `--updates` test installs 1.1.0 on a disposable site, uploads 1.1.2 in Atum and checks package registration. It serves the exact current ZIP and changelog over loopback, changing only the feed URLs. It checks discovery, opens the changelog, installs via Extensions Update and compares data, ACL, settings and plugin states. The fresh installation suite also creates, edits and reloads a topic and reply in TinyMCE to check links.
+The `--updates` test installs 1.1.0 on a disposable site, uploads 1.2.0 in Atum and checks package registration. It serves the exact current ZIP and changelog over loopback, changing only the feed URLs. It checks discovery, opens the changelog, installs via Extensions Update and compares data, ACL, settings and plugin states. The fresh installation suite also creates, edits and reloads a topic and reply in TinyMCE to check links.
 
-`--updates` testi geçici bir siteye 1.1.0 kurar, Atum üzerinden 1.1.2 paketini yükler ve paket kaydını denetler. Yalnızca akıştaki adresleri değiştirerek güncel ZIP dosyasını ve değişiklik günlüğünü yerel sunucudan sunar. Güncellemeyi bulur, değişiklik günlüğünü açar, Joomla üzerinden yükler ve verileri, izinleri, ayarları ve eklenti durumlarını karşılaştırır. Temiz kurulum testi ayrıca TinyMCE ile bir konu ve yanıt oluşturur, düzenler ve sayfayı yenileyerek bağlantıları sınar.
+`--updates` testi geçici bir siteye 1.1.0 kurar, Atum üzerinden 1.2.0 paketini yükler ve paket kaydını denetler. Yalnızca akıştaki adresleri değiştirerek güncel ZIP dosyasını ve değişiklik günlüğünü yerel sunucudan sunar. Güncellemeyi bulur, değişiklik günlüğünü açar, Joomla üzerinden yükler ve verileri, izinleri, ayarları ve eklenti durumlarını karşılaştırır. Temiz kurulum testi ayrıca TinyMCE ile bir konu ve yanıt oluşturur, düzenler ve sayfayı yenileyerek bağlantıları sınar.
 
 ### Publishing the feed / Akışı yayımlama
 
-Follow the Joomla 6.2 [update server](https://github.com/joomla/Manual/blob/main/versioned_docs/version-6.2/building-extensions/install-update/update-server.md) and [changelog](https://github.com/joomla/Manual/blob/main/versioned_docs/version-6.2/building-extensions/install-update/installation/change-log.md) guides. In the release PR update the feed with the built ZIP digest and prepend a changelog entry. Retain earlier entries for installed versions.
+Follow the Joomla 6.2 [update server](https://github.com/joomla/Manual/blob/main/versioned_docs/version-6.2/building-extensions/install-update/update-server.md) and [changelog](https://github.com/joomla/Manual/blob/main/versioned_docs/version-6.2/building-extensions/install-update/installation/change-log.md) guides. In the release PR update the feed with the built ZIP digest and prepend a changelog entry. Retain earlier entries for installed versions. Use the release tag in the update feed’s changelog URL so the dialog cannot reuse a cached copy from the previous release. Keep the stable URL in the package manifest.
 
-After main passes CI, create an annotated tag and run `release.yml` on main. After publication, run `bash tools/publish-feed.sh 1.2.0` with the release version from a clean checkout of that tag. The script verifies the anonymous GitHub downloads against the tag and checksum before advancing the dedicated `joomla-updates` branch. Never merge development changes directly into that branch. Compare both public XML URLs from the package manifest with the tag after caches refresh.
+After main passes CI, create an annotated tag and run `release.yml` on main. After publication, run `bash tools/publish-feed.sh 1.3.0` with the release version from a clean checkout of that tag. The script verifies the anonymous GitHub downloads against the tag and checksum before advancing the dedicated `joomla-updates` branch. Never merge development changes directly into that branch. Compare both public XML URLs from the package manifest with the tag after caches refresh.
 
-Joomla 6.2 kılavuzlarına göre sürüm PR’ında akışa oluşturduğunuz ZIP’in SHA-256 değerini yazın. Eski değişiklik kayıtlarını koruyup yenisini başa ekleyin. Ana dalın kontrolleri geçince açıklamalı sürüm etiketini oluşturun ve ana dalda `release.yml` iş akışını çalıştırın. Yayımdan sonra etiketin temiz bir kopyasında sürüm numarasıyla `bash tools/publish-feed.sh 1.2.0` komutunu çalıştırın. Betik dosyaları oturum açmadan GitHub’dan indirir, etiketle ve SHA-256 ile karşılaştırır, ardından `joomla-updates` dalını ilerletir. Bu dala geliştirme değişikliklerini doğrudan birleştirmeyin. Önbellek yenilendiğinde paket bildirimindeki iki XML adresini de etiketle karşılaştırın.
+Joomla 6.2 kılavuzlarına göre sürüm PR’ında akışa oluşturduğunuz ZIP’in SHA-256 değerini yazın. Eski değişiklik kayıtlarını koruyup yenisini başa ekleyin. Güncelleme penceresinde eski önbellek kaydının kullanılmaması için akıştaki değişiklik günlüğü adresinde sürüm etiketini kullanın. Paket bildirimindeki sabit adresi koruyun. Ana dalın kontrolleri geçince açıklamalı sürüm etiketini oluşturun ve ana dalda `release.yml` iş akışını çalıştırın. Yayımdan sonra etiketin temiz bir kopyasında sürüm numarasıyla `bash tools/publish-feed.sh 1.3.0` komutunu çalıştırın. Betik dosyaları oturum açmadan GitHub’dan indirir, etiketle ve SHA-256 ile karşılaştırır, ardından `joomla-updates` dalını ilerletir. Bu dala geliştirme değişikliklerini doğrudan birleştirmeyin. Önbellek yenilendiğinde paket bildirimindeki iki XML adresini de etiketle karşılaştırın.
 
 ## SEF migration / SEF geçişi
 

@@ -129,6 +129,31 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
+        <field name="attachment_png" type="radio" label="COM_JTFORUM_ATTACHMENT_PNG"
+            default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="attachment_jpeg" type="radio" label="COM_JTFORUM_ATTACHMENT_JPEG"
+            default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="attachment_webp" description="COM_JTFORUM_ATTACHMENT_WEBP_DESC" type="radio" label="COM_JTFORUM_ATTACHMENT_WEBP"
+            default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="attachment_pdf" type="radio" label="COM_JTFORUM_ATTACHMENT_PDF"
+            default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="attachment_txt" type="radio" label="COM_JTFORUM_ATTACHMENT_TXT"
+            default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
         <field name="attachment_storage_base" type="text" label="COM_JTFORUM_STORAGE_BASE"
             description="COM_JTFORUM_STORAGE_BASE_DESC" filter="string" />
         <field name="quota_mib" type="number" label="COM_JTFORUM_QUOTA_MIB" default="512" min="1" max="1048576" filter="integer"/>

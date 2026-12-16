@@ -1,5 +1,19 @@
 # Sürüm geçmişi
 
+## [1.3.0] - 2026-12-16
+
+### Eklenenler
+- Alıntıla düğmesi iletiyi veya seçilen bölümü yazar adı ve kaynak bağlantısıyla taslağa ekler. İmleç alıntının altına yerleşir.
+- Statik WebP yükleme, küçük resim ve galeri desteği eklendi. WebP yüklemek için GD’nin WebP desteği gerekir. Hareketli görseller kabul edilmez.
+- PNG, JPEG, WebP, PDF ve UTF-8 TXT yüklemeleri ayrı ayrı yönetilebilir. Mevcut dosyaların indirme izinleri korunur.
+
+### Değişenler
+- Dosya seçici ve yardım metni yalnızca kullanılabilir türleri gösterir. Dosya seçerken veya sürükleyip bırakırken desteklenmeyen tür, boş dosya, boyut ve adet sınırı için ayrı uyarılar gösterilir.
+
+### Düzeltilenler
+- Yanıt gönderdikten sonra ve Başlangıç, Son ileti, çözüm veya doğrudan ileti bağlantılarıyla gezinirken tüm iletiyi çevreleyen mavi çerçeve kaldırıldı. Yalnızca ileti numarası vurgulanır ve klavye odağı görünür kalır.
+- Joomla güncelleme penceresi değişiklik günlüğünü sürüm etiketinden alır. Böylece önceki sürümden önbellekte kalan dosya yeni sürümün notlarını gizlemez.
+
 ## [1.2.0] - 2026-12-16
 
 ### Eklenenler

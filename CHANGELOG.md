@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0] - 2026-12-16
+
+### Added
+- Quote a post or a selection with the author and source link. The editor keeps the draft and places the cursor below the quote.
+- Static WebP uploads, thumbnails and gallery viewing. Uploads require a working GD WebP decoder. Animated images are excluded.
+- Separate switches for PNG, JPEG, WebP, PDF and UTF-8 TXT uploads. Existing files keep their download permissions.
+
+### Changed
+- The file chooser and help list only available formats. File selection and drag-and-drop distinguish unsupported types, empty files, size and count limits.
+
+### Fixed
+- After posting or following Beginning, Latest, accepted answer or direct links, only the destination post number is highlighted. Keyboard focus remains visible.
+- Joomla’s update dialog now reads the changelog from the matching release tag to avoid stale cached notes from the previous version.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

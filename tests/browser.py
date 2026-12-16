@@ -36,6 +36,16 @@ def visit(query='', expected=1):
     return page.locator('.jtforum-invite')
 
 
+def check_post_target(post_id):
+    page.wait_for_url(f'**/*#jtforum-post-{post_id}')
+    post = page.locator(f'#jtforum-post-{post_id}:target')
+    post.wait_for()
+    assert post.evaluate("el => getComputedStyle(el).outlineStyle === 'none'")
+    number = post.locator('.jtforum-permalink')
+    assert number.evaluate("el => el.hash === location.hash && getComputedStyle(el).fontWeight === '700'")
+    assert page.locator('.jtforum-post:target').count() == 1
+
+
 def check_category_grids(guest):
     role = 'guest' if guest else 'registered'
     topics, replies = sql("""SELECT count(DISTINCT t.id), count(p.id) FROM jt_jtforum_topics t
@@ -121,12 +131,15 @@ with sync_playwright() as pw:
         assert 'Joomla article fixture' in results and 'çok dilli' in results, results
         visit('&topicid=1')
         page.locator('.jtforum-rail .jtforum-answer').click()
-        page.wait_for_url('**/*#jtforum-post-52')
+        check_post_target(52)
         assert 'start=50' in page.url and page.locator('#jtforum-post-52').count()
         page.locator('.jtforum-timeline a').first.click()
-        page.wait_for_url('**/*#jtforum-post-0')
+        check_post_target(0)
         page.locator('.jtforum-timeline a').last.click()
-        page.wait_for_url('**/*#jtforum-post-53')
+        check_post_target(53)
+        page.keyboard.press('Tab')
+        assert page.locator('#jtforum-post-53 .jtforum-permalink:focus-visible').evaluate(
+            "el => getComputedStyle(el).outlineStyle !== 'none'")
         visit('&catid=90')
         visit('&catid=91', 0)
         visit('&topicid=2', 0)
@@ -149,6 +162,9 @@ with sync_playwright() as pw:
                     assert stamp.evaluate('el => getComputedStyle(el).color') == 'rgb(196, 207, 223)'
                 if width == 390 or width == 1440:
                     page.locator('.jtforum-layout').screenshot(path=out / f'{engine}-{theme}-single-{width}.png')
+                    page.locator('.jtforum-permalink').first.press('Enter')
+                    check_post_target(0)
+                    page.locator('.jtforum-post:target').screenshot(path=out / f'{engine}-{theme}-post-{width}.png')
                 drawer.locator('summary').first.press('Enter')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 drawer.locator('summary').first.press('Enter')
@@ -183,6 +199,9 @@ with sync_playwright() as pw:
         assert not page.locator('.jtforum-invite').count()
         visit('', 0)
         check_category_grids(guest=False)
+        sql('UPDATE jt_jtforum_topics SET locked=1 WHERE id=1')
+        visit(topic, 0)
+        assert not page.locator('.jtforum-quote').count()
         print('Login return, settings and ACL passed')
     finally:
         sql('UPDATE jt_jtforum_topics SET locked=0 WHERE id=1')

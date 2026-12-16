@@ -210,8 +210,25 @@
 }
 
 .jtforum-frontend .jtforum-rich-message blockquote {
-    border-inline-start: 3px solid var(--jtforum-border);
-    padding-inline-start: 1rem;
+    margin: 0 0 1rem;
+    padding: .75rem 1rem;
+    border-inline-start: 3px solid var(--jtforum-accent);
+    background-color: var(--jtforum-soft);
+    border-radius: .3rem;
+}
+
+.jtforum-frontend .jtforum-rich-message blockquote > p {
+    margin-block-end: .4rem;
+}
+
+.jtforum-frontend .jtforum-rich-message blockquote > :last-child {
+    margin-block-end: 0;
+}
+
+.jtforum-frontend .jtforum-rich-message blockquote > p:first-child > strong:only-child > a {
+    color: var(--jtforum-accent);
+    text-decoration: underline;
+    text-underline-offset: .15em;
 }
 
 .jtforum-frontend .jtforum-follow-panel {
@@ -261,6 +278,11 @@
     align-items: baseline;
     gap: .5rem;
     padding-block: .35rem;
+}
+
+.jtforum-frontend .jtforum-upload {
+    clear: both;
+    overflow-wrap: anywhere;
 }
 
 .jtforum-frontend .jtforum-upload input {
@@ -636,7 +658,19 @@
     font-weight: 600;
 }
 .jtforum-frontend .jtforum-permalink { order: 1; margin-inline-start: auto; padding: .4rem; white-space: nowrap; }
-.jtforum-frontend .jtforum-post:target { outline: 2px solid var(--jtforum-accent); outline-offset: 3px; }
+/* Mark the destination at its post number, including keyboard jumps from the timeline. */
+.jtforum-frontend .jtforum-post:target > .jtforum-author .jtforum-permalink {
+    background-color: var(--jtforum-soft);
+    border-radius: var(--jtforum-radius);
+    font-weight: 700;
+}
+.jtforum-frontend .jtforum-post:target:focus {
+    outline: none;
+}
+.jtforum-frontend .jtforum-post:target:focus-visible > .jtforum-author .jtforum-permalink {
+    background-color: var(--jtforum-accent);
+    color: var(--jtforum-paper);
+}
 .jtforum-frontend :is(.jtforum-post, #jtforum-replies, .jtforum-message [id]) { scroll-margin-block-start: 6rem; }
 .jtforum-frontend .jtforum-discussions { min-inline-size: 0; }
 .jtforum-frontend .jtforum-rail {

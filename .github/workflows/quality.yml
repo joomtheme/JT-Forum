@@ -59,6 +59,9 @@ jobs:
           sudo -u postgres createdb --owner=jtci jtci112
           unzip -q /tmp/cms.zip -d /tmp/upgrade112
           PGDATABASE=jtci112 bash tests/lifecycle.sh /tmp/upgrade112 1.1.2
+          sudo -u postgres createdb --owner=jtci jtci120
+          unzip -q /tmp/cms.zip -d /tmp/upgrade120
+          PGDATABASE=jtci120 bash tests/lifecycle.sh /tmp/upgrade120 1.2.0
       - name: Static analysis
         if: matrix.php == '8.4'
         run: |
@@ -111,7 +114,7 @@ jobs:
           php-version: '8.4'
           extensions: mysqli, gd, intl, zip, mbstring
           coverage: none
-      - name: Fresh MySQL install and eight direct upgrades
+      - name: Fresh MySQL install and nine direct upgrades
         run: |
           python3 tools/build.py --preview
           sudo systemctl start mysql

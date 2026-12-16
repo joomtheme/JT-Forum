@@ -21,5 +21,8 @@ for asset in "$zip" "$zip.sha256"; do
     cmp "dist/$asset" "$dir/$asset"
 done
 (cd "$dir" && sha256sum -c "$zip.sha256")
+# The update dialog must be able to fetch this version's changelog before discovery.
+curl -fsSL --proto '=https' --retry 3 \
+    "https://raw.githubusercontent.com/joomtheme/JT-Forum/$tag/updates/changelog.xml" | cmp updates/changelog.xml -
 # Never force the feed branch. It must advance only to verified release commits.
 git push origin "$commit:refs/heads/joomla-updates"

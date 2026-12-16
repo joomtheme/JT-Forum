@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.2.0 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.3.0 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.2.0/pkg_jtforum-1.2.0.zip"><strong>JT Forum 1.2.0 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.3.0/pkg_jtforum-1.3.0.zip"><strong>JT Forum 1.3.0 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
 </p>
 
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
@@ -27,6 +27,8 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 - **Kategorilere göz atın.** Forum ana sayfasında ve Kategoriler sayfasında yalnızca en üst düzey kategorilerin kartları görünür. Alt kategoriler öne çıkarılsa bile ana sayfada kart olarak gösterilmez. Alt kategorilere üst kategoriyi açarak veya menüdeki girintili bağlantılardan ulaşabilirsiniz.
 - **Konu bulun.** Kategorilere ve Joomla etiketlerine göz atın. Çözülen veya çözüm bekleyen konuları filtreleyin. Joomla Akıllı Arama ile site genelinde arama yapın. “Arama neleri kapsar?” bölümünde dizin kurallarını görebilirsiniz. Forumdan yalnızca kategori yolu herkese ve tüm dillere açık olan yayımlanmış konu başlıkları dizine eklenir. Mesajlar ve ekler kapsam dışıdır.
 - **Tartışmaları takip edin.** Tek bir konuyu veya tüm kategoriyi takip edebilirsiniz. E-posta bildirimlerini ayrıca açabilirsiniz.
+- **İletiler arasında gezinin.** Başlangıç, Son ileti veya kabul edilen yanıt bağlantısını izlediğinizde ilgili ileti numarası vurgulanır. İleti numarasına tıklayarak doğrudan o iletiye gidebilirsiniz.
+- **Alıntı yapın.** İletinin altındaki **Alıntıla** düğmesi yazar adını, kaynak bağlantısını ve metni taslağınıza ekler. Yalnızca bir bölümü alıntılamak için önce o bölümü seçin. Yanıtınızı alıntının altına yazın. Dosya ekleri kopyalanmaz. Yayımlanan alıntı bağımsız bir kopyadır. Kaynak ileti sonradan düzenlense veya kaldırılsa bile alıntı değişmez.
 - **Çözüm paylaşın.** Yanıtınızı biçimlendirin, dosya ekleyin ve galerideki görseller arasında klavyeyle gezinin.
 
 ## Site yöneticileri ve moderatörler için
@@ -38,9 +40,9 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]
-> **1.2.0 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
+> **1.3.0 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
 
-[`pkg_jtforum-1.2.0.zip`](dist/pkg_jtforum-1.2.0.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.2.0.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
+[`pkg_jtforum-1.3.0.zip`](dist/pkg_jtforum-1.3.0.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.3.0.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
 
 1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
 2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
@@ -71,6 +73,12 @@ Yalnızca yan menüdeki etiket listesini gizlemek için **Seçenekler → Görü
 
 Üyeler **Sistem E-postalarını Al** (Receive System Emails) seçeneğini kapalı bırakabilir. Joomla 6.2.2 üzerindeki yalıtılmış JT Forum 1.0.22 testinde aynı alıcı ve konu için yalnızca bu ayarı **Kapalı → Açık → Kapalı** olarak değiştirdik. Kategori izinleri ve konuya ait e-posta aboneliği aynı kaldı. Diğer hesabın her yeni yanıtı için yerel SMTP sunucusuna tam olarak bir e-posta ulaştı ve her çalıştırmada kuyruk boşaldı.
 
+## İzin verilen dosya türleri
+
+**JT Forum → Seçenekler → Dosya ekleri** bölümünde ekleri etkinleştirin ve üyelerin yükleyebileceği türleri seçin. PNG, JPEG (.jpg ve .jpeg), statik WebP, PDF ve UTF-8 TXT için ayrı seçenekler bulunur. Beş tür de başlangıçta seçilidir. Yeni kurulumlarda dosya ekleri varsayılan olarak kapalıdır. Kategori izinleri geçerlidir. Bir türü kapatmak eski dosyalara erişimi değiştirmez. Beş türü de kapatırsanız dosya seçici gizlenir ve mevcut dosyalar indirilebilir.
+
+WebP yüklemek için sunucudaki PHP GD uzantısının WebP okuyabilmesi gerekir. GD ve libwebp kütüphanelerini güncel tutun. Sunucuda bu destek yoksa formda WebP gösterilmez. Hareketli WebP kabul edilmez. Görsellerde her kenar en fazla 4096 piksel, toplam boyut en fazla 16 megapiksel olabilir. Bir mesaja en fazla üç dosya eklenebilir. Dosya başına sınır 1024 KiB’dir. Yöneticiler bu sınırları düşürebilir. Özel `default_discussions.php` şablonunuz varsa Alıntıla düğmesini, dosya seçiciyi, yardım metnini ve galeriyi etkin türlere göre güncelleyin.
+
 ## Ziyaretçi davetleri
 
 Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak için giriş yapın** kartı görünür. Yanıt yazılabilen açık konuların altında tek bir katılım daveti bulunur. Girişten sonra aynı sayfaya dönülür. **Seçenekler → Görünüm** altında kartı, tartışma davetini ve üyelik bağlantısını ayrı ayrı kapatabilirsiniz. Üçü de başlangıçta açıktır. Joomla üyeliğe izin vermiyorsa kayıt bağlantısı gösterilmez. Özel üyelik grupları kullanıyorsanız Joomla’nın yeni kullanıcı grubunun kategori izinlerini kontrol edin.
@@ -94,15 +102,15 @@ Düzenleyicide bağlantı eklerken site kökünden başlayan bir yol (`/kullanim
 
 ## Joomla üzerinden güncelleme
 
-**1.1.1 veya 1.1.2 kullanıyorsanız** aşağıdaki eklenti güncelleme adımlarını izleyin.
+**1.1.1, 1.1.2 veya 1.2.0 kullanıyorsanız** aşağıdaki eklenti güncelleme adımlarını izleyin.
 
-**1.1.0 veya daha eski bir sürüm kullanıyorsanız 1.2.0 tam ZIP paketini bir kez elle yükleyin.** Önce yedek alın. Test kopyasında **Sistem → Kurulum → Eklentiler** ekranından paketi mevcut kurulumun üzerine yükleyin. Joomla, bileşen ve beş eklenti için tek bir **JT Forum** güncelleme sitesi kaydeder. Yeni kurulumlarda bu kayıt kendiliğinden oluşur.
+**1.1.0 veya daha eski bir sürüm kullanıyorsanız 1.3.0 tam ZIP paketini bir kez elle yükleyin.** Önce yedek alın. Test kopyasında **Sistem → Kurulum → Eklentiler** ekranından paketi mevcut kurulumun üzerine yükleyin. Joomla, bileşen ve beş eklenti için tek bir **JT Forum** güncelleme sitesi kaydeder. Yeni kurulumlarda bu kayıt kendiliğinden oluşur.
 
 Sonraki uyumlu sürümler için **Sistem → Güncelleme → Eklentiler** ekranında güncellemeleri denetleyin. Değişiklik günlüğünü inceleyin, JT Forum paketini seçin ve **Güncelle** düğmesine basın. Zaten en son sürümü kullanıyorsanız listede JT Forum görünmez. Beklediğiniz bir sürüm görünmüyorsa **Sistem → Yönet → Güncelleme Siteleri** ekranında JT Forum kaydının etkin olduğunu ve sunucunun [güncelleme akışına](https://raw.githubusercontent.com/joomtheme/JT-Forum/joomla-updates/updates/update.xml) HTTPS üzerinden erişebildiğini doğrulayın.
 
 ### Doğrudan yükseltme ve geri dönüş
 
-Yedeğe veritabanını, site dosyalarını ve özel ek dizinini dahil edin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.2.0 sürümünde kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Forum veya moderasyon şablonlarını özelleştirdiyseniz zorunlu alanları açmadan önce destek alanı düzenini ve gizli sürüm alanını şablonlarınıza ekleyin. Şema sürümünü (1.2.0), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
+Yedeğe veritabanını, site dosyalarını ve özel ek dizinini dahil edin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.3.0 sürümünde kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Forum veya moderasyon şablonlarını özelleştirdiyseniz zorunlu alanları açmadan önce destek alanı düzenini ve gizli sürüm alanını şablonlarınıza ekleyin. Şema sürümünü (1.3.0), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
 
 ## Eklentiler ve sorun giderme
 

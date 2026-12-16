@@ -60,7 +60,8 @@ for entry in (update, log):
     assert entry.findtext('type') == package.getroot().get('type') == 'package'
     assert entry.findtext('version') == version
 assert update.findtext('client') == 'site'
-assert update.findtext('changelogurl') == package.findtext('changelogurl') == feed + 'changelog.xml'
+assert package.findtext('changelogurl') == feed + 'changelog.xml'
+assert update.findtext('changelogurl') == f'https://raw.githubusercontent.com/joomtheme/JT-Forum/v{version}/updates/changelog.xml'
 assert any(item.text for item in log.findall('*/item'))
 assert update.findtext('tags/tag') == 'stable'
 assert update.findtext('php_minimum') == '8.3.0'
