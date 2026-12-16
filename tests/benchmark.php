@@ -2,6 +2,8 @@
 
 require __DIR__ . '/bootstrap.php';
 
+$app = Joomla\CMS\Factory::getApplication();
+$app->createExtensionNamespaceMap();
 $model = new JoomlaTR\Component\JtForum\Site\Model\ForumModel(['ignore_request' => true]);
 $model->setDatabase($db);
 $model->setCurrentUser(new Joomla\CMS\User\User());
@@ -11,8 +13,6 @@ if (count($categories) !== 10) {
 }
 $cases = array_slice($argv, 3) ?: ['home', 'categories', 'latest', 'category', 'solved', 'popular', 'first', 'last'];
 if (in_array('dashboard', $cases, true)) {
-    $app = Joomla\CMS\Factory::getApplication();
-    $app->createExtensionNamespaceMap();
     $dashboard = $app->bootComponent('com_jtforum')->getMVCFactory()->createModel('Dashboard', 'Administrator', ['ignore_request' => true]);
     $admin = $db->setQuery('SELECT user_id FROM #__user_usergroup_map WHERE group_id = 8')->loadResult();
     $dashboard->setCurrentUser($c->get(Joomla\CMS\User\UserFactoryInterface::class)->loadUserById((int) $admin));
