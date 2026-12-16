@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.1.1 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.1.2 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.1.1/pkg_jtforum-1.1.1.zip"><strong>JT Forum 1.1.1 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.1.2/pkg_jtforum-1.1.2.zip"><strong>JT Forum 1.1.2 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
 </p>
 
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
@@ -38,9 +38,9 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]
-> **1.1.1 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
+> **1.1.2 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
 
-[`pkg_jtforum-1.1.1.zip`](dist/pkg_jtforum-1.1.1.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.1.1.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
+[`pkg_jtforum-1.1.2.zip`](dist/pkg_jtforum-1.1.2.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.1.2.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
 
 1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
 2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
@@ -79,15 +79,21 @@ Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak i
 
 Başka bir oturum değişikliği önce kaydederse düzenleyici sizi uyarır ve taslağınızı geri getirir. Yeniden kaydetmeden önce son mesajla karşılaştırın. Özel `default_discussions.php` şablonlarınıza gizli `jform[revision]` alanını ekleyin. Bu alanı içermeyen eski düzenleme formları aynı uyarıyı verir. Tek mesajlı konularda zaman çizelgesi gizlenir. Uzun konularda zaman çizelgesi ve çözüm bağlantısı korunur.
 
+## Konu ve yanıtlarda bağlantılar
+
+Düzenleyicide bağlantı eklerken site kökünden başlayan bir yol (`/kullanim-kosullari` veya `/gizlilik-politikasi`) ya da tam bir HTTP veya HTTPS adresi kullanın. Yalnızca bağlantı adresi ve biçimlendirilmiş metin korunur. Geçersiz bağlantılar metin olarak görünür. Önceki sürümlerde adresi silinen bağlantıları bir kez yeniden ekleyin.
+
 ## Joomla üzerinden güncelleme
 
-**1.1.0 veya daha eski bir sürüm kullanıyorsanız 1.1.1 tam ZIP paketini bir kez elle yükleyin.** Önce yedek alın. Test kopyasında **Sistem → Kurulum → Eklentiler** ekranından paketi mevcut kurulumun üzerine yükleyin. Joomla, bileşen ve beş eklenti için tek bir **JT Forum** güncelleme sitesi kaydeder. Yeni kurulumlarda bu kayıt kendiliğinden oluşur.
+**1.1.1 kullanıyorsanız** aşağıdaki eklenti güncelleme adımlarını izleyin.
+
+**1.1.0 veya daha eski bir sürüm kullanıyorsanız 1.1.2 tam ZIP paketini bir kez elle yükleyin.** Önce yedek alın. Test kopyasında **Sistem → Kurulum → Eklentiler** ekranından paketi mevcut kurulumun üzerine yükleyin. Joomla, bileşen ve beş eklenti için tek bir **JT Forum** güncelleme sitesi kaydeder. Yeni kurulumlarda bu kayıt kendiliğinden oluşur.
 
 Sonraki uyumlu sürümler için **Sistem → Güncelleme → Eklentiler** ekranında güncellemeleri denetleyin. Değişiklik günlüğünü inceleyin, JT Forum paketini seçin ve **Güncelle** düğmesine basın. Zaten en son sürümü kullanıyorsanız listede JT Forum görünmez. Beklediğiniz bir sürüm görünmüyorsa **Sistem → Yönet → Güncelleme Siteleri** ekranında JT Forum kaydının etkin olduğunu ve sunucunun [güncelleme akışına](https://raw.githubusercontent.com/joomtheme/JT-Forum/joomla-updates/updates/update.xml) HTTPS üzerinden erişebildiğini doğrulayın.
 
 ### Doğrudan yükseltme ve geri dönüş
 
-Yedeğe veritabanını, site dosyalarını ve özel ek dizinini dahil edin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.1.1 sürümünde kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Forum veya moderasyon şablonlarını özelleştirdiyseniz zorunlu alanları açmadan önce destek alanı düzenini ve gizli sürüm alanını şablonlarınıza ekleyin. Şema sürümünü (1.1.1), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
+Yedeğe veritabanını, site dosyalarını ve özel ek dizinini dahil edin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.1.2 sürümünde kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Forum veya moderasyon şablonlarını özelleştirdiyseniz zorunlu alanları açmadan önce destek alanı düzenini ve gizli sürüm alanını şablonlarınıza ekleyin. Şema sürümünü (1.1.2), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
 
 ## Eklentiler ve sorun giderme
 

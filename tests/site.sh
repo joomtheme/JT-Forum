@@ -13,7 +13,7 @@ php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester
 mkdir -p "$cms/language/tr-TR" "$cms/administrator/language/tr-TR"
 cp tests/langmetadata.xml "$cms/language/tr-TR/"
 cp tests/langmetadata.xml "$cms/administrator/language/tr-TR/"
-version=1.1.1
+version=1.1.2
 if [[ ${2:-} == --updates ]]; then
     version=1.1.0
 fi
@@ -42,6 +42,7 @@ for engine in ${JT_BROWSERS:-chromium}; do
 done
 python3 tests/conflict.py
 python3 tests/gallery.py
+python3 tests/links.py
 python3 tests/dashboard.py
 python3 tests/support.py
 bash tests/recovery.sh "$cms"

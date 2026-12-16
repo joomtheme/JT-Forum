@@ -32,12 +32,12 @@ category_snapshot() {
 }
 before=$(category_snapshot)
 test -n "$before"
-install_package 1.1.1
+install_package 1.1.2
 test "$(category_snapshot)" = "$before"
 test "$(psql -XAtc 'SELECT count(*) FROM jt_jtforum_topics WHERE catid=90 AND support_details IS NULL')" = 1
 php tests/queries.php "$cms"
 test "$(psql -Atc "SELECT enabled FROM jt_extensions WHERE element='jtforum' AND folder='task'")" = 0
-test "$(psql -Atc "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.1.1
+test "$(psql -Atc "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.1.2
 test "$(psql -Atc "SELECT count(*) FROM jt_jtforum_posts p JOIN jt_jtforum_topics t ON p.topic_id=t.id AND p.user_id=t.user_id WHERE p.body='Yanıt'")" = 1
 test "$(psql -Atc "SELECT count(*) FROM pg_indexes WHERE indexname='jt_jtforum_notify'")" = 1
 package_id=$(psql -Atc "SELECT extension_id FROM jt_extensions WHERE element='pkg_jtforum'")

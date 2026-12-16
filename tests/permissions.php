@@ -1,6 +1,7 @@
 <?php
 
 use Joomla\CMS\User\User;
+use JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml;
 use JoomlaTR\Component\JtForum\Site\Model\ForumModel;
 
 define('_JEXEC', 1);
@@ -8,6 +9,7 @@ define('JPATH_BASE', realpath($argv[1]));
 require JPATH_BASE . '/includes/defines.php';
 require JPATH_BASE . '/libraries/bootstrap.php';
 require __DIR__ . '/../admin/src/Helper/SupportFields.php';
+require __DIR__ . '/../admin/src/Helper/MessageHtml.php';
 require __DIR__ . '/../site/src/Model/ForumModel.php';
 
 function check(bool $condition, string $case): void
@@ -48,3 +50,18 @@ $rows = [
 ];
 check(array_keys(ForumModel::visibleTree($rows)) === [2, 6], 'Ancestor visibility');
 echo "Permission fixtures passed\n";
+
+foreach (['/kullanim-kosullari', '/gizlilik-politikasi', '/üye?q=a&amp;b=c#x', 'https://example.org/yardım', 'http://example.org/'] as $href) {
+    $link = '<a href="' . $href . '"><b>Üye</b></a>';
+    $input = '<a style="color:red" target="_blank" onclick="unused()" href="' . $href . '"><b>Üye</b></a>';
+    check(MessageHtml::sanitize($input) === $link, 'Only the link destination survives');
+    check(MessageHtml::render($link, 1) === $link, 'Re-filtering a link');
+}
+foreach (['', 'other', 'javascript:void(0)', 'data:text/plain,hello', 'ftp://example.org', '//example.org',
+          '/\\example.org', '/invalid path', '/bad%xy', 'https://', 'https://user@example.org', 'https://bad host',
+          'http://example.org:99999', 'java&#x09;script:void(0)', '&#47;&#47;example.org'] as $href) {
+    check(MessageHtml::sanitize('<a href="' . $href . '">label</a>') === 'label', 'Invalid destination ' . $href);
+}
+check(MessageHtml::render('<b>old</b>', 0) === '&lt;b&gt;old&lt;/b&gt;', 'Legacy plain text');
+check(MessageHtml::sanitize('<p style="color:red">ok</p><script>unused()</script><iframe></iframe><img src="/x">') === '<p>ok</p>', 'Restricted content');
+echo "Message filtering passed\n";

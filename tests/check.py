@@ -61,7 +61,7 @@ for entry in (update, log):
     assert entry.findtext('version') == version
 assert update.findtext('client') == 'site'
 assert update.findtext('changelogurl') == package.findtext('changelogurl') == feed + 'changelog.xml'
-assert log.findtext('addition/item')
+assert any(item.text for item in log.findall('*/item'))
 assert update.findtext('tags/tag') == 'stable'
 assert update.findtext('php_minimum') == '8.3.0'
 platform = update.find('targetplatform')

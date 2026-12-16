@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.2] - 2026-12-16
+
+### Fixed
+- Preserve site-root paths and full HTTP and HTTPS links when saving or editing topics and replies. TinyMCE keeps forum destinations intact. Invalid links keep their labels. The server strips all link attributes except validated destinations.
+
+### Changed
+- Editor help explains accepted links. Reinsert addresses lost in earlier versions.
+- Tests cover editor round trips and installation of the exact release package over 1.1.1 via a loopback update feed. Database schema markers advance without table changes.
+
 ## [1.1.1] - 2026-12-16
 
 ### Added
