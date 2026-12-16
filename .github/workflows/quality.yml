@@ -94,6 +94,14 @@ jobs:
           createdb jtqa_sef
           unzip -q /tmp/cms.zip -d /tmp/sef
           PGDATABASE=jtqa_sef bash tests/site.sh /tmp/sef --sef
+      - name: Share the tested Joomla preview ZIP for review
+        if: github.event_name == 'pull_request' && matrix.php == '8.4'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          path: dist/pkg_jtforum-preview.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
   mysql:
     runs-on: ubuntu-latest
     steps:
