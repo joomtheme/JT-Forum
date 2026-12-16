@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 tools/build.py
           cd dist
-          sha256sum -c pkg_jtforum-1.0.23.zip.sha256
+          sha256sum -c pkg_jtforum-1.1.0.zip.sha256
           git diff --exit-code .
       - name: Exercise direct PostgreSQL upgrade on the runner
         if: matrix.php == '8.4'

@@ -21,7 +21,7 @@ SELECT 2,id,'Test','Opening',CURRENT_TIMESTAMP FROM jt_users;
 INSERT INTO jt_jtforum_posts (topic_id,user_id,body,created)
 SELECT id,user_id,'Yanıt',CURRENT_TIMESTAMP FROM jt_jtforum_topics;
 SQL
-install_package 1.0.23
+install_package 1.1.0
 php tests/queries.php "$cms"
 test "$(psql -Atc "SELECT enabled FROM jt_extensions WHERE element='jtforum' AND folder='task'")" = 0
 test "$(psql -Atc "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.0.23

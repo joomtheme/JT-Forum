@@ -22,7 +22,7 @@ INSERT INTO jt_jtforum_topics (catid,user_id,title,body,created) SELECT 2,id,'İ
 INSERT INTO jt_jtforum_posts (topic_id,user_id,body,created) SELECT id,user_id,'Yanıt',NOW() FROM jt_jtforum_topics;
 SQL
   fi
-  php "$site/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.0.23.zip"
+  php "$site/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.1.0.zip"
   test "$(mysql -uroot "$db" -NBe "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.0.23
   if [[ "$version" != fresh ]]; then
     php tests/queries.php "$site"
