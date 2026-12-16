@@ -47,6 +47,11 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
+        <field name="show_sidebar_tags" type="radio" label="COM_JTFORUM_SHOW_SIDEBAR_TAGS" default="1"
+            filter="integer" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
         <field name="compact_sidebar" type="radio" label="COM_JTFORUM_COMPACT_SIDEBAR" default="0"
             filter="integer" layout="joomla.form.field.radio.switcher">
             <option value="0">JNO</option>

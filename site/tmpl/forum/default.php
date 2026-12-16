@@ -59,7 +59,7 @@ $appearance = $params->get('appearance', 'auto');
                         <?php endforeach; ?>
                     </ul>
                 </details>
-                <?php if ($this->availableTags) : ?>
+                <?php if ($this->availableTags && $params->get('show_sidebar_tags', 1)) : ?>
                     <details class="jtforum-navigation-group">
                         <summary><?php echo $label('tags'); ?></summary>
                         <?php foreach ($this->availableTags as $tag) : ?>
