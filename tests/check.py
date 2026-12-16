@@ -1,4 +1,5 @@
 """Offline source checks. Run from the project root."""
+from hashlib import sha256
 import json
 import re
 import subprocess
@@ -45,3 +46,34 @@ for path in files:
             if '://' not in url and not url.startswith('#'):
                 assert Path(url.split('#')[0]).exists(), url
 print('Checked', len(files), 'tracked paths for', version)
+
+# Joomla's package client is site (0). An omitted client defaults to administrator.
+package = ET.parse('package/pkg_jtforum.xml')
+feed = 'https://raw.githubusercontent.com/joomtheme/JT-Forum/joomla-updates/updates/'
+release = 'https://github.com/joomtheme/JT-Forum/releases/'
+server, = package.findall('updateservers/server')
+assert server.get('type') == 'extension' and server.text == feed + 'update.xml'
+update, = ET.parse('updates/update.xml').findall('update')
+log, = ET.parse('updates/changelog.xml').findall(f"changelog[version='{version}']")
+for entry in (update, log):
+    assert entry.findtext('element') == 'pkg_' + package.findtext('packagename')
+    assert entry.findtext('type') == package.getroot().get('type') == 'package'
+    assert entry.findtext('version') == version
+assert update.findtext('client') == 'site'
+assert update.findtext('changelogurl') == package.findtext('changelogurl') == feed + 'changelog.xml'
+assert log.findtext('addition/item')
+assert update.findtext('tags/tag') == 'stable'
+assert update.findtext('php_minimum') == '8.3.0'
+platform = update.find('targetplatform')
+assert platform.get('name') == 'joomla'
+for cms in ('6.2.2', '6.2.10', '6.3.0', '6.10.0'):
+    assert re.match(platform.get('version'), cms), cms
+for cms in ('5.4.0', '6.1.99', '6.2.0', '6.2.1', '7.0.0'):
+    assert not re.match(platform.get('version'), cms), cms
+zip_path = Path(f'dist/pkg_jtforum-{version}.zip')
+download, = update.findall('downloads/downloadurl')
+assert download.get('type') == 'full' and download.get('format') == 'zip'
+assert download.text == f'{release}download/v{version}/{zip_path.name}'
+assert update.findtext('infourl') == f'{release}tag/v{version}'
+assert update.findtext('sha256') == sha256(zip_path.read_bytes()).hexdigest()
+print('Checked package update metadata, platform boundaries and ZIP digest')

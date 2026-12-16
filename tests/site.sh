@@ -13,20 +13,30 @@ php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester
 mkdir -p "$cms/language/tr-TR" "$cms/administrator/language/tr-TR"
 cp tests/langmetadata.xml "$cms/language/tr-TR/"
 cp tests/langmetadata.xml "$cms/administrator/language/tr-TR/"
-php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-1.1.0.zip"
+version=1.1.1
+if [[ ${2:-} == --updates ]]; then
+    version=1.1.0
+fi
+php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-$version.zip"
 echo "::notice::PostgreSQL $(psql -XAtc 'SHOW server_version')"
 psql -X -f tests/fixture.sql
 php "$cms/cli/joomla.php" config:set live_site=http://127.0.0.1:9101 sef=0 mailer=smtp smtphost=127.0.0.1 smtpport=1026 smtpsecure=none
-export JT_PASSWORD="$(openssl rand -hex 16)"
-php "$cms/cli/joomla.php" user:reset-password --username=qa1 --password="$JT_PASSWORD" -n
-php tests/support.php "$cms"
-python3 tests/integration.py "$cms"
-php "$cms/cli/joomla.php" finder:index -n
+if [[ ${2:-} != --updates ]]; then
+    export JT_PASSWORD="$(openssl rand -hex 16)"
+    php "$cms/cli/joomla.php" user:reset-password --username=qa1 --password="$JT_PASSWORD" -n
+    php tests/support.php "$cms"
+    python3 tests/integration.py "$cms"
+    php "$cms/cli/joomla.php" finder:index -n
+fi
 php -S 127.0.0.1:9101 -t "$cms" >"$cms/tmp/http.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$pid"
+if [[ ${2:-} == --updates ]]; then
+    python3 tests/updates.py
+    exit 0
+fi
 for engine in ${JT_BROWSERS:-chromium}; do
     JT_BROWSER="$engine" python3 tests/browser.py
 done
