@@ -36,14 +36,14 @@ final class DiscussionDraft
             }
         }
 
-        $support = SupportFields::draft((array) ($data['support'] ?? []));
+		$support = SupportFields::draft((array) ($data['support'] ?? []));
 
         // Bound session storage while allowing independent tabs.
         $drafts = array_slice($session->get(self::KEY, []), -2, null, true);
         $drafts[$key] = [
             'context' => [$user, $topic, $category, $edit],
             'expires' => time() + 300,
-            'fields' => compact('title', 'body', 'tags', 'support'),
+			'fields' => compact('title', 'body', 'tags', 'support'),
         ];
         $session->set(self::KEY, $drafts);
 

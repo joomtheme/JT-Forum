@@ -111,18 +111,26 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
         }
         // Check against the incoming package, not the older RC's installed SQL files.
         $updates = $adapter->getParent()->getPath('source') . '/admin/sql/updates';
-        if (!is_file($updates . '/' . $driver . '/1.1.0.sql')) {
+
+		if (!is_file($updates . '/' . $driver . '/1.1.0.sql'))
+		{
             throw new \RuntimeException('Incoming migration files missing');
         }
         $changes = new ChangeSet($db, $updates);
-        if ($changes->getSchema() !== '1.1.0') {
+
+		if ($changes->getSchema() !== '1.1.0')
+		{
             throw new \RuntimeException('Incoming schema marker missing');
         }
-        // The pending support column is installed after this legacy marker repair.
-        foreach ($changes->check() as $change) {
-            if (basename($change->file) !== '1.1.0.sql') {
-                throw new \RuntimeException('Existing schema requires review');
-            }
+		// The pending support column is installed after this legacy marker repair.
+
+		foreach ($changes->check() as $change)
+		{
+
+			if (basename($change->file) !== '1.1.0.sql')
+			{
+				throw new \RuntimeException('Existing schema requires review');
+			}
         }
         foreach ([
             "SELECT COUNT(*) FROM #__jtforum_limits WHERE user_id = 0",

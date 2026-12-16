@@ -56,10 +56,10 @@ final class ModerationController extends BaseController
             try {
                 $editor->editMessage($id, $post, $values);
             } catch (\InvalidArgumentException $error) {
-                /** @var \Joomla\CMS\Application\AdministratorApplication $app */
-                $app = $this->app;
-                $key = DiscussionDraft::save($app->getSession(), (int) $app->getIdentity()->id, $id, 0, $post, $values);
-                $this->setRedirect(Route::_($url . '&editpost=' . $post . '&draft=' . $key, false), $error->getMessage(), 'warning');
+				/** @var \Joomla\CMS\Application\AdministratorApplication $app */
+				$app = $this->app;
+				$key = DiscussionDraft::save($app->getSession(), (int) $app->getIdentity()->id, $id, 0, $post, $values);
+				$this->setRedirect(Route::_($url . '&editpost=' . $post . '&draft=' . $key, false), $error->getMessage(), 'warning');
 
                 return;
             }

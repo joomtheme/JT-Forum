@@ -32,15 +32,18 @@ final class DisplayController extends BaseController
             $topic = $input->getInt('topicid', 0);
             $model->setState('moderation.topic', $topic);
             if ($topic) {
-                $edit = $input->getInt('editpost', -1);
-                $model->setState('moderation.edit', $edit);
-                if ($edit >= 0 && ($key = $input->getCmd('draft'))) {
-                    /** @var \Joomla\CMS\Application\AdministratorApplication $app */
-                    $app = $this->app;
-                    $model->setState('moderation.draft', DiscussionDraft::take(
-                        $app->getSession(), $key, (int) $app->getIdentity()->id, $topic, 0, $edit
-                    ));
-                }
+				$edit = $input->getInt('editpost', -1);
+				$model->setState('moderation.edit', $edit);
+
+				if ($edit >= 0 && ($key = $input->getCmd('draft')))
+				{
+					/** @var \Joomla\CMS\Application\AdministratorApplication $app */
+					$app = $this->app;
+					$model->setState('moderation.draft', DiscussionDraft::take(
+						$app->getSession(), $key, (int) $app->getIdentity()->id, $topic, 0, $edit
+					));
+				}
+
                 $model->setState('moderation.editor', $this->getModel('Forum', 'Site', ['ignore_request' => true]));
                 $model->setState('moderation.offset', max(0, min(100000, $input->getInt('limitstart', $input->getInt('start', 0)))));
 

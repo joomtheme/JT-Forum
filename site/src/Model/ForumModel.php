@@ -113,7 +113,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
             $icon = $params['forum_icon'] ?? '';
             $tone = $params['forum_tone'] ?? '';
             $visible[$id] = [
-                'support' => is_array($params) ? SupportFields::configuration($params) : [],
+				'support' => is_array($params) ? SupportFields::configuration($params) : [],
                 'description' => trim(strip_tags((string) ($row['description'] ?? ''))),
                 'icon' => in_array($icon, ['comments', 'code', 'users', 'star', 'book'], true) ? $icon : 'folder',
                 'tone' => in_array($tone, ['teal', 'amber', 'rose', 'blue'], true) ? $tone : 'default',
@@ -406,8 +406,8 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 
         $db = $this->getDatabase();
         $query = $db->createQuery()
-            ->select($db->quoteName(['id', 'catid', 'title', 'body', 'body_format', 'support_details',
-                'user_id', 'created', 'locked', 'pinned', 'accepted_post_id']))
+			->select($db->quoteName(['id', 'catid', 'title', 'body', 'body_format', 'support_details',
+				'user_id', 'created', 'locked', 'pinned', 'accepted_post_id']))
             ->from($db->quoteName('#__jtforum_topics'))
             ->where($db->quoteName('id') . ' = :id')
             ->bind(':id', $id, ParameterType::INTEGER)
@@ -578,14 +578,19 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 
         try {
             WritePolicy::check($db, (int) $this->getCurrentUser()->id);
-            $category = $this->getCategories()[$categoryId] ?? null;
-            if (!$category) {
+			$category = $this->getCategories()[$categoryId] ?? null;
+
+			if (!$category)
+			{
                 throw new \RuntimeException(Text::_('COM_JTFORUM_CATEGORY_NOT_FOUND'), 404);
             }
-            if (!$this->canPost($categoryId, 'forum.topic.create')) {
-                throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
-            }
-            $record->support_details = SupportFields::validate($category['support'], $data);
+
+			if (!$this->canPost($categoryId, 'forum.topic.create'))
+			{
+				throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+			}
+
+			$record->support_details = SupportFields::validate($category['support'], $data);
             $db->insertObject('#__jtforum_topics', $record, 'id');
             foreach ($tags as $tagId) {
                 $relation = (object) ['topic_id' => (int) $record->id, 'tag_id' => $tagId];
