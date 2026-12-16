@@ -210,8 +210,25 @@
 }
 
 .jtforum-frontend .jtforum-rich-message blockquote {
-    border-inline-start: 3px solid var(--jtforum-border);
-    padding-inline-start: 1rem;
+    margin: 0 0 1rem;
+    padding: .75rem 1rem;
+    border-inline-start: 3px solid var(--jtforum-accent);
+    background-color: var(--jtforum-soft);
+    border-radius: .3rem;
+}
+
+.jtforum-frontend .jtforum-rich-message blockquote > p {
+    margin-block-end: .4rem;
+}
+
+.jtforum-frontend .jtforum-rich-message blockquote > :last-child {
+    margin-block-end: 0;
+}
+
+.jtforum-frontend .jtforum-rich-message blockquote > p:first-child > strong:only-child > a {
+    color: var(--jtforum-accent);
+    text-decoration: underline;
+    text-underline-offset: .15em;
 }
 
 .jtforum-frontend .jtforum-follow-panel {

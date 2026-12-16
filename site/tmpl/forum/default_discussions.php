@@ -153,6 +153,12 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                 <div class="jtforum-actions">
                     <?php if ($this->discussionForm && $this->editing < 0) : ?>
                         <a class="btn btn-sm btn-outline-secondary" href="#jtforum-editor"><?php echo $this->escape(Text::_('COM_JTFORUM_REPLY')); ?></a>
+                        <button type="button" class="btn btn-sm btn-outline-secondary jtforum-quote" hidden
+                            aria-controls="jtforum-editor"
+                            aria-label="<?php echo $this->escape(Text::sprintf('COM_JTFORUM_QUOTE_POST', $index ? $this->offset + $index + 1 : 1, $author)); ?>">
+                            <span class="fa-solid fa-quote-left me-1" aria-hidden="true"></span>
+                            <?php echo $this->escape(Text::_('COM_JTFORUM_QUOTE')); ?>
+                        </button>
                     <?php endif; ?>
                     <?php if (isset($this->editable[$postId])) : ?>
                         <a class="btn btn-sm btn-outline-secondary" href="<?php echo $this->escape(Route::_($pageUrl . '&start=' . $this->offset . '&editpost=' . $postId, false)); ?>#jtforum-editor">
@@ -347,6 +353,9 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
                 <?php endif; ?>
             <?php endif; ?>
             <p class="small text-body-secondary"><?php echo $this->escape(Text::_('COM_JTFORUM_EDITOR_POLICY')); ?></p>
+            <?php if ($topicId && $this->editing < 0) : ?>
+                <p class="text-danger" id="jtforum-quote-limit" role="alert" tabindex="-1" hidden><?php echo $this->escape(Text::_('COM_JTFORUM_QUOTE_LIMIT')); ?></p>
+            <?php endif; ?>
             <?php echo $this->discussionForm->renderField('body'); ?>
             <?php if ($this->canUpload) : ?>
                 <?php

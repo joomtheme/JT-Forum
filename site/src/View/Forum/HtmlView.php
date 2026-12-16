@@ -245,6 +245,9 @@ final class HtmlView extends BaseHtmlView
             // Keep root-relative links intact and omit TinyMCE's inaccessible resize separator.
             $document->addScriptOptions('plg_editor_tinymce', ['tinyMCE' => ['body' => ['resize' => false, 'convert_urls' => false]]]);
         }
+        if ($this->discussionForm !== null && $this->topic !== null && $this->editing < 0) {
+            $document->getWebAssetManager()->useScript('com_jtforum.quotes');
+        }
         if ($this->discussionForm !== null && $this->canTag && $this->availableTags) {
             Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
             Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');

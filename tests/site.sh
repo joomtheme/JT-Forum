@@ -55,6 +55,7 @@ done
 python3 tests/conflict.py
 python3 tests/gallery.py
 python3 tests/links.py
+python3 tests/quotes.py
 python3 tests/dashboard.py
 python3 tests/support.py
 bash tests/recovery.sh "$cms"

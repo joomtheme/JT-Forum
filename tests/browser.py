@@ -199,6 +199,9 @@ with sync_playwright() as pw:
         assert not page.locator('.jtforum-invite').count()
         visit('', 0)
         check_category_grids(guest=False)
+        sql('UPDATE jt_jtforum_topics SET locked=1 WHERE id=1')
+        visit(topic, 0)
+        assert not page.locator('.jtforum-quote').count()
         print('Login return, settings and ACL passed')
     finally:
         sql('UPDATE jt_jtforum_topics SET locked=0 WHERE id=1')

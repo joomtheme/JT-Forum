@@ -33,6 +33,16 @@
             }
         },
         {
+            "name": "com_jtforum.quotes",
+            "type": "script",
+            "uri": "com_jtforum/quotes.js",
+            "version": "auto",
+            "dependencies": ["editor-api"],
+            "attributes": {
+                "type": "module"
+            }
+        },
+        {
             "name": "com_jtforum.navigation",
             "type": "script",
             "uri": "com_jtforum/navigation.js",
