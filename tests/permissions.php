@@ -7,6 +7,7 @@ define('_JEXEC', 1);
 define('JPATH_BASE', realpath($argv[1]));
 require JPATH_BASE . '/includes/defines.php';
 require JPATH_BASE . '/libraries/bootstrap.php';
+require __DIR__ . '/../admin/src/Helper/SupportFields.php';
 require __DIR__ . '/../site/src/Model/ForumModel.php';
 
 function check(bool $condition, string $case): void

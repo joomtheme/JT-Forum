@@ -23,7 +23,7 @@ use Joomla\Event\SubscriberInterface;
 final class Jtforum extends \Joomla\Component\Privacy\Administrator\Plugin\PrivacyPlugin implements SubscriberInterface
 {
     private const DOMAINS = [
-        'topics' => ['id', 'catid', 'title', 'body', 'body_format', 'created', 'state'],
+		'topics' => ['id', 'catid', 'title', 'body', 'body_format', 'support_details', 'created', 'state'],
         'posts' => ['id', 'topic_id', 'body', 'body_format', 'created', 'state'],
         'likes' => ['topic_id', 'post_id'],
         'subscriptions' => ['target_type', 'target_id', 'notify'],

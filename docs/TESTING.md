@@ -11,7 +11,7 @@ python3 tests/check.py
 php tests/permissions.php /path/to/cms
 JT_CMS=/path/to/cms vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/phpcs --report=summary
-(cd dist && sha256sum -c pkg_jtforum-1.0.23.zip.sha256)
+(cd dist && sha256sum -c pkg_jtforum-1.1.0.zip.sha256)
 ```
 
 Set PGHOST, PGUSER, PGPASSWORD and PGDATABASE for each new empty database. Extract Joomla separately for each run. The integration user needs CREATEDB for the restore check. Use a virtual environment for Python. The SMTP capture uses loopback port 1026 only. Port 9101 must be free. JT_EXECUTABLE can specify local Chromium for a single-engine run. JT_AXE may point to axe.min.js.
@@ -23,11 +23,12 @@ PGDATABASE=jtqa_old bash tests/lifecycle.sh /tmp/old 1.0.1
 PGDATABASE=jtqa_previous bash tests/lifecycle.sh /tmp/previous 1.0.20
 PGDATABASE=jtqa_21 bash tests/lifecycle.sh /tmp/previous21 1.0.21
 PGDATABASE=jtqa_22 bash tests/lifecycle.sh /tmp/previous22 1.0.22
+PGDATABASE=jtqa_23 bash tests/lifecycle.sh /tmp/previous23 1.0.23
 pip install playwright aiosmtpd==1.4.6
 python -m playwright install --with-deps chromium firefox webkit
 PGDATABASE=jtqa_ci JT_BROWSERS="chromium firefox webkit" bash tests/site.sh /tmp/qa
 ```
 
-The fixture provides Turkish metadata for JT Forum translations only. The gallery test uses Chromium. See PERFORMANCE.md for the synthetic data and BACKUP-RESTORE.md before any upgrade. Delete disposable databases and protected backup directories after testing according to your retention policy.
+The fixture provides Turkish metadata for JT Forum translations only. The gallery, dashboard and support field tests use Chromium. Check both dashboard languages, category-specific options, older choices, draft recovery, website visibility and sidebar tags. See PERFORMANCE.md for the synthetic data and BACKUP-RESTORE.md before any upgrade. Delete disposable databases and protected backup directories after testing according to your retention policy.
 
-Test verileri yalnızca JT Forum çevirileri için Türkçe dil bilgisi içerir. Galeri testi Chromium kullanır. Yapay veriler için PERFORMANCE.md, yükseltmeden önce BACKUP-RESTORE.md dosyasına bakın. Deneme veritabanlarını ve korumalı yedekleri saklama politikanıza göre temizleyin.
+Test verileri yalnızca JT Forum çevirileri için Türkçe dil bilgisi içerir. Galeri, yönetim paneli ve destek alanı testleri Chromium kullanır. Paneli iki dilde kontrol edin. Kategoriye özel seçenekleri, eski kayıtları, taslak kurtarmayı, web sitesi görünürlüğünü ve yan menü etiketlerini sınayın. Yapay veriler için PERFORMANCE.md, yükseltmeden önce BACKUP-RESTORE.md dosyasına bakın. Deneme veritabanlarını ve korumalı yedekleri saklama politikanıza göre temizleyin.

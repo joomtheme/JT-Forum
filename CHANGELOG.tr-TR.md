@@ -1,5 +1,19 @@
 # Sürüm geçmişi
 
+## [1.1.0] - 2026-12-16
+
+### Eklenenler
+- Joomla sürümü, PHP sürümü ve barındırma hizmeti alanları kategoriye göre isteğe bağlı veya zorunlu yapılabilir. Sürüm listelerinin sırası ayrı ayrı belirlenir. İsteğe bağlı web sitesi alanında adresi kimlerin görebileceği açıklanır. Tüm alanlar başlangıçta kapalıdır.
+- Teknik bilgiler konu başına bir kez gösterilir. Değerler sunucuda doğrulanır, taslaklar ve listeden çıkarılmış seçeneklerin kayıtları korunur. Eski konular düzenlenebilir. Teknik bilgiler kişisel verilerin dışa aktarımına dahil edilir ve anonimleştirme sırasında silinir.
+- Yan menüdeki etiket listesi konu etiketleri, etiket atama ve filtrelerden bağımsız olarak gizlenebilir. Varsayılan olarak açıktır.
+
+### Değişenler
+- Atum yönetim paneli konuları, açık şikâyetleri ve kategorileri ekran genişliğine uyum sağlayan kartlarda sunar.
+- MySQL ve PostgreSQL’de konu tablosuna boş bırakılabilen bir sütun eklendi. Doğrudan güncelleme testleri 1.0.23 sürümünü, kategori ayarlarını ve erişim kurallarını da kapsar.
+
+### Düzeltmeler
+- Yönetim panelindeki düzenleme formu artık ilk açılan kaydın sürüm bilgisini gönderir. Doğrulama hatalarında ve çakışmalarda taslak geri yüklenir. Teknik bilgilerdeki değişiklikler de çakışma kontrolüne dahildir.
+
 ## [1.0.23] - 2026-12-15
 
 ### Düzeltmeler

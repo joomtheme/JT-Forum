@@ -59,7 +59,7 @@ $appearance = $params->get('appearance', 'auto');
                         <?php endforeach; ?>
                     </ul>
                 </details>
-                <?php if ($this->availableTags) : ?>
+				<?php if ($this->availableTags && $params->get('show_sidebar_tags', 1)) : ?>
                     <details class="jtforum-navigation-group">
                         <summary><?php echo $label('tags'); ?></summary>
                         <?php foreach ($this->availableTags as $tag) : ?>
@@ -119,6 +119,12 @@ $appearance = $params->get('appearance', 'auto');
                         <?php echo $this->escape($this->selectedCategory['path'] ?? Text::_($directory ? 'COM_JTFORUM_CATEGORIES' : 'COM_JTFORUM_FORUM')); ?>
                     <?php endif; ?>
                 </h1>
+				<?php if ($this->topic) : ?>
+					<?php echo \Joomla\CMS\Layout\LayoutHelper::render('support', [
+						'fields' => $this->selectedCategory['support'] ?? [],
+						'topic' => $this->topic,
+					], JPATH_ADMINISTRATOR . '/components/com_jtforum/layouts'); ?>
+				<?php endif; ?>
                 <?php if ($home && $params->get('show_welcome', 1) && $params->get('intro')) : ?>
                     <p><?php echo $this->escape($params->get('intro')); ?></p>
                 <?php endif; ?>

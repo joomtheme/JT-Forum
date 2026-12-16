@@ -18,5 +18,36 @@
                 <option value="amber">COM_JTFORUM_AMBER</option>
             </field>
         </fieldset>
+        <fieldset name="jtforum_support" label="COM_JTFORUM_SUPPORT_FIELDS">
+            <field name="support_joomla" type="list" label="COM_JTFORUM_SUPPORT_JOOMLA" default="off"
+                addruleprefix="JoomlaTR\Component\JtForum\Administrator\Rule" validate="supportoptions" message="COM_JTFORUM_SUPPORT_OPTIONS_ERROR">
+                <option value="off">JDISABLED</option>
+                <option value="optional">COM_JTFORUM_SUPPORT_OPTIONAL</option>
+                <option value="required">COM_JTFORUM_SUPPORT_REQUIRED</option>
+            </field>
+            <field name="support_joomla_options" type="textarea" rows="5" label="COM_JTFORUM_SUPPORT_JOOMLA_OPTIONS"
+                description="COM_JTFORUM_SUPPORT_OPTIONS_HELP" filter="string" maxlength="4000"
+                showon="support_joomla:optional,required"/>
+            <field name="support_php" type="list" label="COM_JTFORUM_SUPPORT_PHP" default="off"
+                addruleprefix="JoomlaTR\Component\JtForum\Administrator\Rule" validate="supportoptions" message="COM_JTFORUM_SUPPORT_OPTIONS_ERROR">
+                <option value="off">JDISABLED</option>
+                <option value="optional">COM_JTFORUM_SUPPORT_OPTIONAL</option>
+                <option value="required">COM_JTFORUM_SUPPORT_REQUIRED</option>
+            </field>
+            <field name="support_php_options" type="textarea" rows="5" label="COM_JTFORUM_SUPPORT_PHP_OPTIONS"
+                description="COM_JTFORUM_SUPPORT_OPTIONS_HELP" filter="string" maxlength="4000"
+                showon="support_php:optional,required"/>
+            <field name="support_hosting" type="list" label="COM_JTFORUM_SUPPORT_HOSTING" default="off"
+                validate="options">
+                <option value="off">JDISABLED</option>
+                <option value="optional">COM_JTFORUM_SUPPORT_OPTIONAL</option>
+                <option value="required">COM_JTFORUM_SUPPORT_REQUIRED</option>
+            </field>
+            <field name="support_website" type="list" label="COM_JTFORUM_SUPPORT_WEBSITE" default="off"
+                validate="options">
+                <option value="off">JDISABLED</option>
+                <option value="optional">COM_JTFORUM_SUPPORT_OPTIONAL</option>
+            </field>
+        </fieldset>
     </fields>
 </form>

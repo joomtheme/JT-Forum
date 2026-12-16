@@ -8,6 +8,7 @@
 
 namespace JoomlaTR\Component\JtForum\Site\Model;
 
+use JoomlaTR\Component\JtForum\Administrator\Helper\SupportFields;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\LanguageFactoryAwareInterface;
@@ -112,6 +113,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
             $icon = $params['forum_icon'] ?? '';
             $tone = $params['forum_tone'] ?? '';
             $visible[$id] = [
+				'support' => is_array($params) ? SupportFields::configuration($params) : [],
                 'description' => trim(strip_tags((string) ($row['description'] ?? ''))),
                 'icon' => in_array($icon, ['comments', 'code', 'users', 'star', 'book'], true) ? $icon : 'folder',
                 'tone' => in_array($tone, ['teal', 'amber', 'rose', 'blue'], true) ? $tone : 'default',
@@ -404,7 +406,8 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 
         $db = $this->getDatabase();
         $query = $db->createQuery()
-            ->select($db->quoteName(['id', 'catid', 'title', 'body', 'body_format', 'user_id', 'created', 'locked', 'pinned', 'accepted_post_id']))
+			->select($db->quoteName(['id', 'catid', 'title', 'body', 'body_format', 'support_details',
+				'user_id', 'created', 'locked', 'pinned', 'accepted_post_id']))
             ->from($db->quoteName('#__jtforum_topics'))
             ->where($db->quoteName('id') . ' = :id')
             ->bind(':id', $id, ParameterType::INTEGER)
@@ -575,9 +578,19 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 
         try {
             WritePolicy::check($db, (int) $this->getCurrentUser()->id);
-            if (!isset($this->getCategories()[$categoryId])) {
+			$category = $this->getCategories()[$categoryId] ?? null;
+
+			if (!$category)
+			{
                 throw new \RuntimeException(Text::_('COM_JTFORUM_CATEGORY_NOT_FOUND'), 404);
             }
+
+			if (!$this->canPost($categoryId, 'forum.topic.create'))
+			{
+				throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+			}
+
+			$record->support_details = SupportFields::validate($category['support'], $data);
             $db->insertObject('#__jtforum_topics', $record, 'id');
             foreach ($tags as $tagId) {
                 $relation = (object) ['topic_id' => (int) $record->id, 'tag_id' => $tagId];
@@ -685,6 +698,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 		$content = [
 			(int) $message['id'],
 			$message['title'] ?? null,
+			$message['support_details'] ?? null,
 			(int) $message['body_format'],
 			$message['body'],
 		];
@@ -709,7 +723,8 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 		try
 		{
 			WritePolicy::check($db, (int) $this->getCurrentUser()->id, $id);
-			$topic = $this->getTopic($id, $this->getCategories());
+			$categories = $this->getCategories();
+			$topic = $this->getTopic($id, $categories);
 			$message = $topic;
 
 			if ($post !== 0)
@@ -746,7 +761,14 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 			}
 
 			$change = (object) (['id' => $post ?: $id, 'body_format' => 1] + $values);
-			$db->updateObject($post ? '#__jtforum_posts' : '#__jtforum_topics', $change, 'id');
+
+			if (!$post)
+			{
+				$fields = $categories[(int) $topic['catid']]['support'];
+				$change->support_details = SupportFields::validate($fields, $data, $topic);
+			}
+
+			$db->updateObject($post ? '#__jtforum_posts' : '#__jtforum_topics', $change, 'id', true);
 
 			if (!$post)
 			{

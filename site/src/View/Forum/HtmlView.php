@@ -37,6 +37,15 @@ final class HtmlView extends BaseHtmlView
     protected string $filter = 'latest';
     protected array $reactions = [];
     protected bool $canReact = false;
+
+	/**
+	 * Technical details recovered after a validation redirect.
+	 *
+	 * @var    array
+	 * @since  1.1.0
+	 */
+	protected array $supportDraft = [];
+
     protected array $selectedTags = [];
     protected array $availableTags = [];
     protected array $topicTags = [];
@@ -145,6 +154,7 @@ final class HtmlView extends BaseHtmlView
         if ($this->discussionForm !== null && ($draft = $model->getState('forum.draft'))) {
             $this->discussionForm->bind($draft);
             $this->selectedTags = $draft['tags'];
+			$this->supportDraft = $draft['support'] ?? [];
             $this->compose = true;
         }
         $this->canUpload = $this->editing < 0 && $this->discussionForm !== null && $this->selectedCategory !== null

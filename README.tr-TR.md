@@ -4,10 +4,8 @@
 
 <h1 align="center">JT Forum</h1>
 
-Bu daldaki geliştirme paketi `dist/pkg_jtforum-1.1.0.zip` olarak oluşturulur. Son yayımlanan sürüm 1.0.23’tür.
-
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.0.23 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.1.0 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -15,7 +13,7 @@ Bu daldaki geliştirme paketi `dist/pkg_jtforum-1.1.0.zip` olarak oluşturulur. 
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.0.23.zip"><strong>JT Forum 1.0.23 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
+  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.1.0.zip"><strong>JT Forum 1.1.0 paketini indir (ZIP)</strong></a> · <a href="dist/">Sağlama toplamları</a>
 </p>
 
 JT Forum, [Joomla! Türkiye](https://joomlatr.org/) tarafından geliştirilen ücretsiz ve açık kaynaklı bir forum bileşenidir. Üyeler mevcut Joomla hesaplarıyla soru sorabilir, yanıt yazabilir ve tartışmaları takip edebilir.
@@ -40,9 +38,9 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 ## Test sitesinde kurulum
 
 > [!IMPORTANT]
-> **1.0.23 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
+> **1.1.0 sürümünü önce yalıtılmış bir test sitesinde deneyin.** GitHub’daki **Code → Download ZIP** seçeneği tüm depoyu indirir. Joomla’ya kurmak için aşağıdaki paketi kullanın.
 
-[`pkg_jtforum-1.0.23.zip`](dist/pkg_jtforum-1.0.23.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.0.23.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
+[`pkg_jtforum-1.1.0.zip`](dist/pkg_jtforum-1.1.0.zip) dosyasını indirin ve [SHA-256 değerini](dist/pkg_jtforum-1.1.0.zip.sha256) doğrulayın. Test sitesi için Joomla 6 serisinde en az 6.2.2 ve PHP 8.3–8.5 gerekir.
 
 1. **Sistem** menüsündeki eklenti yükleme ekranında ZIP paketini açmadan yükleyin.
 2. Eklenti yönetimi ekranında JT Forum bileşeninin ve beş eklentisinin etkin olduğunu doğrulayın.
@@ -50,6 +48,17 @@ Konu zaman çizelgesini tasarlarken [Discourse](https://www.discourse.org/)’ta
 4. Forum için bir menü öğesi ekleyin. Kategoriyi misafir olarak kontrol edin, ardından üye hesabıyla oturum açıp bir soru sorun.
 
 Dosya yükleme ve e-posta bildirimleri ilk kurulumda kapalıdır.
+
+## Yönetim paneli, destek alanları ve etiketler
+
+**Bileşenler → JT Forum** bölümündeki **Tüm konular**, **Açık şikâyetler** ve **Kategoriler** kartlarını kullanın. **Seçenekler** düğmesi yetkili yöneticiler için araç çubuğunda kalır.
+
+1. **Kategorileri yönet** düğmesine basın. Bir forum kategorisini düzenleyip **Destek Alanları** sekmesini açın. Her kategori ayrı yapılandırılır. Başlangıçta tüm alanlar kapalıdır.
+2. Joomla sürümü, PHP sürümü ve barındırma hizmeti alanlarını isteğe bağlı veya zorunlu yapabilirsiniz. Açtığınız her sürüm listesine seçenekleri görünmesini istediğiniz sırayla, her satıra bir seçenek gelecek şekilde yazın. “Bilinmiyor” veya “Diğer” seçeneklerini de ekleyebilirsiniz. Barındırma alanına en fazla 120 karakter yazılabilir.
+3. Web sitesi alanı açıldığında da isteğe bağlıdır. **Konuyu okuyabilen herkes adresi görebilir.** Herkese açık konularda buna ziyaretçiler de dahildir. Kullanıcı adı veya parola içermeyen bir HTTP ya da HTTPS adresi kullanın.
+4. Kaydedip bu kategoride bir konu açın. Doldurulan alanlar başlığın altındaki **Teknik bilgiler** bölümünde görünür. Yanıtlarda bu bilgiler yeniden istenmez. Eski konular sonradan zorunlu kılınan alanlar doldurulmadan düzenlenebilir. Listeden kaldırılan seçeneklerin kayıtlı değerleri korunur. Bir alanı kapatmak, kayıtlı değeri silmeden gizler.
+
+Yalnızca yan menüdeki etiket listesini gizlemek için **Seçenekler → Görünüm → Forum yan menüsünde etiketleri göster** ayarını **Hayır** yapın. Varsayılan değer **Evet**’tir. Kategori menüsü, etiket atama, konu etiketleri ve filtre bağlantıları çalışmaya devam eder.
 
 ## Konu bildirimlerini e-postayla alma
 
@@ -70,9 +79,9 @@ Yeni üyelerin konu açabildiği forum ve kategori sayfalarında **Soru sormak i
 
 Başka bir oturum değişikliği önce kaydederse düzenleyici sizi uyarır ve taslağınızı geri getirir. Yeniden kaydetmeden önce son mesajla karşılaştırın. Özel `default_discussions.php` şablonlarınıza gizli `jform[revision]` alanını ekleyin. Bu alanı içermeyen eski düzenleme formları aynı uyarıyı verir. Tek mesajlı konularda zaman çizelgesi gizlenir. Uzun konularda zaman çizelgesi ve çözüm bağlantısı korunur.
 
-## 1.0.1, 1.0.20, 1.0.21 veya 1.0.22 sürümünden doğrudan güncelleme
+## 1.0.1, 1.0.20, 1.0.21, 1.0.22 veya 1.0.23 sürümünden doğrudan güncelleme
 
-Veritabanını, site dosyalarını ve özel ek dizinini yedekleyin. Test kopyasında aynı paket yükleme adımlarını izleyin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.0.23’de kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Şema sürümünü (1.0.23), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
+Veritabanını, site dosyalarını ve özel ek dizinini yedekleyin. Test kopyasında aynı paket yükleme adımlarını izleyin. Ara sürüm gerekmez. **Paketi kaldırmayın. 1.1.0 sürümünde kaldırma varsayılan olarak engellenir. İzin verilirse forum tabloları silinir.** Forum veya moderasyon şablonlarını özelleştirdiyseniz zorunlu alanları açmadan önce destek alanı düzenini ve gizli sürüm alanını şablonlarınıza ekleyin. Şema sürümünü (1.1.0), kategori izinlerini, ek indirmeyi ve abonelikleri kontrol edin. Geri dönüş için uyumlu dosya ve veritabanı yedeklerini birlikte geri yükleyin.
 
 ## Eklentiler ve sorun giderme
 

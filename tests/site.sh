@@ -19,6 +19,7 @@ psql -X -f tests/fixture.sql
 php "$cms/cli/joomla.php" config:set live_site=http://127.0.0.1:9101 sef=0 mailer=smtp smtphost=127.0.0.1 smtpport=1026 smtpsecure=none
 export JT_PASSWORD="$(openssl rand -hex 16)"
 php "$cms/cli/joomla.php" user:reset-password --username=qa1 --password="$JT_PASSWORD" -n
+php tests/support.php "$cms"
 python3 tests/integration.py "$cms"
 php "$cms/cli/joomla.php" finder:index -n
 php -S 127.0.0.1:9101 -t "$cms" >"$cms/tmp/http.log" 2>&1 &
@@ -32,4 +33,5 @@ done
 python3 tests/conflict.py
 python3 tests/gallery.py
 python3 tests/dashboard.py
+python3 tests/support.py
 bash tests/recovery.sh "$cms"

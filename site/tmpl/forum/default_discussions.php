@@ -325,6 +325,11 @@ $pageUrl = $base . ($topicId ? '&topicid=' . $topicId : '&catid=' . $categoryId 
         <form class="jtforum-compose mt-3" method="post" enctype="multipart/form-data" action="<?php echo $this->escape(Route::_($base, false)); ?>">
             <?php if (!$topicId || $this->editing === 0) : ?>
                 <?php echo $this->discussionForm->renderField('title'); ?>
+				<?php echo \Joomla\CMS\Layout\LayoutHelper::render('support', [
+					'fields' => $this->selectedCategory['support'] ?? [],
+					'topic' => $this->topic,
+					'draft' => $this->supportDraft,
+				], JPATH_ADMINISTRATOR . '/components/com_jtforum/layouts'); ?>
                 <?php if ($this->canTag && $this->availableTags) : ?>
                     <div class="mb-3">
                         <label class="form-label" id="jtforum-tags-label" for="jtforum-tags"><?php echo $this->escape(Text::_('COM_JTFORUM_TAGS')); ?></label>

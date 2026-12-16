@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS "#__jtforum_topics" (
     "user_id" integer NOT NULL,
     "title" varchar(180) NOT NULL,
     "body" text NOT NULL,
+    "support_details" text NULL,
     "body_format" smallint NOT NULL DEFAULT 0,
     "created" timestamp without time zone NOT NULL,
     "state" smallint NOT NULL DEFAULT 1,
