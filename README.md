@@ -5,7 +5,7 @@
 <h1 align="center">JT Forum</h1>
 
 <p align="center">
-  <img src="docs/images/platform.svg" alt="JT Forum 1.1.0 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
+  <img src="docs/images/platform.svg" alt="JT Forum 1.1.1 · Joomla 6.2.2+ · PHP 8.3–8.5 · GPL-2.0-or-later">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joomtheme/JT-Forum/raw/refs/heads/main/dist/pkg_jtforum-1.1.0.zip"><strong>Download JT Forum 1.1.0 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
+  <a href="https://github.com/joomtheme/JT-Forum/releases/download/v1.1.1/pkg_jtforum-1.1.1.zip"><strong>Download JT Forum 1.1.1 (ZIP)</strong></a> · <a href="dist/">Checksums</a>
 </p>
 
 JT Forum is a free, open-source forum extension for Joomla, built by [Joomla! Türkiye](https://joomlatr.org/). Members use their existing Joomla accounts to ask questions, share answers and follow discussions.
@@ -38,9 +38,9 @@ Inspired by [Discourse](https://www.discourse.org/), the topic timeline lets rea
 ## Try it on a test site
 
 > [!IMPORTANT]
-> **Test 1.1.0 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
+> **Test 1.1.1 on staging before deployment.** GitHub’s **Code → Download ZIP** downloads the repository. Use the installation package linked below for Joomla.
 
-Download [`pkg_jtforum-1.1.0.zip`](dist/pkg_jtforum-1.1.0.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.1.0.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
+Download [`pkg_jtforum-1.1.1.zip`](dist/pkg_jtforum-1.1.1.zip) and verify its [SHA-256 checksum](dist/pkg_jtforum-1.1.1.zip.sha256). Use a test site running Joomla 6.2.2 or later in the 6.x series with PHP 8.3–8.5.
 
 1. Open **System → Install → Extensions** and upload the package without extracting it.
 2. Under **System → Manage → Extensions**, verify that JT Forum and its five plugins are enabled.
@@ -79,9 +79,15 @@ A **Log in to ask a question** card appears on forum and category pages where ne
 
 If another session saves a change first, the editor restores your draft and warns you. Compare it with the latest message before saving again. Update custom overrides of `default_discussions.php` to include the hidden `jform[revision]` field. Older edit forms without it trigger the same warning. Single-message topics omit the timeline. Longer threads keep the timeline and solution link.
 
-## Direct upgrade from 1.0.1, 1.0.20, 1.0.21, 1.0.22 or 1.0.23
+## Updating through Joomla
 
-Back up the database, site files and private attachment directory. Repeat the package upload on a staging copy. No intermediate version is needed. **Do not uninstall. 1.1.0 blocks uninstall by default. Allowing removal drops the forum tables.** If you override the forum or moderation templates, merge the support layout and revision field into your overrides before enabling required fields. Check schema version 1.1.0, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
+**If you run 1.1.0 or earlier, manually upload the full 1.1.1 ZIP once.** Back up first. On staging, use **System → Install → Extensions** to install over the existing version. Joomla registers a single **JT Forum** update site for the component and all five plugins. Fresh installs register it automatically.
+
+For future compatible releases, open **System → Update → Extensions** and select **Check For Updates**. Review the changelog, select the JT Forum package and click **Update**. A site already on the latest version will have no JT Forum update listed. If an expected release is missing, check that JT Forum is enabled under **System → Manage → Update Sites** and the server can reach the [update feed](https://raw.githubusercontent.com/joomtheme/JT-Forum/joomla-updates/updates/update.xml) over HTTPS.
+
+### Direct upgrade and rollback
+
+Include the database, site files and private attachment directory in your backup. No intermediate version is needed. **Do not uninstall. 1.1.1 blocks uninstall by default. Allowing removal drops the forum tables.** If you override the forum or moderation templates, merge the support layout and revision field into your overrides before enabling required fields. Check schema version 1.1.1, category permissions, downloads and subscriptions. To roll back, restore matching database and file backups together.
 
 ## Plugins and troubleshooting
 

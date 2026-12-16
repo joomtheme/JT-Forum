@@ -1,5 +1,14 @@
 # Sürüm geçmişi
 
+## [1.1.1] - 2026-12-16
+
+### Eklenenler
+- Joomla artık JT Forum paketinin tamamı için güncellemeleri denetleyebilir ve iki dilde değişiklik günlüğünü gösterebilir. Kararlı sürüm akışında Joomla ve PHP gereksinimleri, tam ZIP bağlantısı ve SHA-256 değeri yer alır.
+- Otomatik testler 1.1.0’dan doğrudan yükseltmeyi, Atum’da elle yüklemeyi ve yerel akıştan bir deneme güncellemesi kurulduğunda verilerin, ayarların ve eklenti durumlarının korunduğunu doğrular.
+
+### Değişenler
+- 1.1.0 ve daha eski sürümlerde güncelleme sitesini kaydetmek için tam paketi bir kez elle yükleyin. MySQL ve PostgreSQL şema sürümü 1.1.1’e ilerler. Tablo yapısı değişmez.
+
 ## [1.1.0] - 2026-12-16
 
 ### Eklenenler
