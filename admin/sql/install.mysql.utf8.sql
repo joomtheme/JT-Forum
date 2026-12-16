@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS `#__jtforum_topics` (
     `catid` int NOT NULL,
     `user_id` int unsigned NOT NULL,
     `title` varchar(180) NOT NULL,
+    `alias` varchar(191) NULL,
     `body` text NOT NULL,
     `support_details` text NULL,
     `body_format` tinyint NOT NULL DEFAULT 0,
@@ -13,6 +14,7 @@ CREATE TABLE IF NOT EXISTS `#__jtforum_topics` (
     `accepted_post_id` int unsigned NOT NULL DEFAULT 0,
     `view_count` bigint NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`),
+    UNIQUE KEY `#__jtforum_topic_alias` (`catid`, `alias`),
     KEY `idx_category_state_id` (`catid`, `state`, `id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 

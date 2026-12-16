@@ -197,7 +197,7 @@ final class ModerationModel extends BaseModel implements DatabaseAwareInterface,
 
         $db = $this->getDatabase();
         $query = $db->createQuery()
-			->select($db->quoteName(['id', 'user_id', 'catid', 'title', 'body', 'body_format', 'support_details',
+			->select($db->quoteName(['id', 'user_id', 'catid', 'title', 'alias', 'body', 'body_format', 'support_details',
 				'state', 'pinned', 'locked', 'accepted_post_id']))
             ->from($db->quoteName('#__jtforum_topics'))
             ->where($db->quoteName('id') . ' = :id')

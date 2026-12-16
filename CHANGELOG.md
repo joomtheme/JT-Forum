@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.0] - 2026-12-16
+
+### Added
+- SEF paths based on the Joomla menu, full category hierarchy and stored topic alias. Numeric links still resolve. Public category and topic pages declare canonical URLs.
+- A unique category and topic alias index for MySQL and PostgreSQL, resumable migration batches and repeat-installation checks. Topic aliases are editable in frontend and administrator forms.
+
+### Fixed
+- Newly generated topic aliases use `o` and `u` for Turkish `ö` and `ü` and collapse repeated hyphens. Existing URLs are preserved.
+- Topic and reply links retain the new-tab selection. The server adds `rel="noopener noreferrer"`. Other links stay in the same tab.
+
 ## [1.1.2] - 2026-12-16
 
 ### Fixed

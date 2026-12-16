@@ -17,6 +17,7 @@ $url = Route::_('index.php?option=com_jtforum&view=moderation', false);
     <div class="main-card p-3">
         <?php if (!$this->editing) : ?>
             <?php echo $this->editForm->renderField('title'); ?>
+            <?php echo $this->editForm->renderField('alias'); ?>
 			<?php echo \Joomla\CMS\Layout\LayoutHelper::render('support', [
 				'fields' => $this->supportFields,
 				'topic' => $this->topic,

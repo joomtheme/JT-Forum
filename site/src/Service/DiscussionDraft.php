@@ -23,6 +23,7 @@ final class DiscussionDraft
     {
         $key = bin2hex(random_bytes(16));
         $title = is_string($data['title'] ?? null) ? mb_substr($data['title'], 0, 180, 'UTF-8') : '';
+        $alias = is_string($data['alias'] ?? null) ? mb_substr($data['alias'], 0, 180, 'UTF-8') : '';
         $body = is_string($data['body'] ?? null) ? mb_strcut($data['body'], 0, 60000, 'UTF-8') : '';
         try {
             $body = MessageHtml::sanitize($body);
@@ -43,7 +44,7 @@ final class DiscussionDraft
         $drafts[$key] = [
             'context' => [$user, $topic, $category, $edit],
             'expires' => time() + 300,
-			'fields' => compact('title', 'body', 'tags', 'support'),
+			'fields' => compact('title', 'alias', 'body', 'tags', 'support'),
         ];
         $session->set(self::KEY, $drafts);
 

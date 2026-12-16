@@ -31,6 +31,7 @@ use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Database\ParameterType;
 use JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml;
+use JoomlaTR\Component\JtForum\Administrator\Helper\TopicAlias;
 use JoomlaTR\Component\JtForum\Administrator\Helper\WritePolicy;
 use JoomlaTR\Component\JtForum\Administrator\Helper\Discovery;
 use JoomlaTR\Component\JtForum\Administrator\Helper\AttachmentPolicy;
@@ -69,7 +70,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
         $db = $this->getDatabase();
         $extension = 'com_jtforum';
         $query = $db->createQuery()
-            ->select($db->quoteName(['id', 'parent_id', 'title', 'description', 'params']))
+            ->select($db->quoteName(['id', 'parent_id', 'title', 'description', 'params', 'access']))
             ->from($db->quoteName('#__categories'))
             ->where($db->quoteName('extension') . ' = :extension')
             ->bind(':extension', $extension, ParameterType::STRING)
@@ -113,6 +114,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
             $icon = $params['forum_icon'] ?? '';
             $tone = $params['forum_tone'] ?? '';
             $visible[$id] = [
+				'public' => (int) ($row['access'] ?? 0) === 1 && ($parent === 1 || $visible[$parent]['public']),
 				'support' => is_array($params) ? SupportFields::configuration($params) : [],
                 'description' => trim(strip_tags((string) ($row['description'] ?? ''))),
                 'icon' => in_array($icon, ['comments', 'code', 'users', 'star', 'book'], true) ? $icon : 'folder',
@@ -406,7 +408,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 
         $db = $this->getDatabase();
         $query = $db->createQuery()
-			->select($db->quoteName(['id', 'catid', 'title', 'body', 'body_format', 'support_details',
+			->select($db->quoteName(['id', 'catid', 'title', 'alias', 'body', 'body_format', 'support_details',
 				'user_id', 'created', 'locked', 'pinned', 'accepted_post_id']))
             ->from($db->quoteName('#__jtforum_topics'))
             ->where($db->quoteName('id') . ' = :id')
@@ -590,6 +592,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 				throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
 			}
 
+			$record->alias = TopicAlias::forSave($db, $categoryId, $data);
 			$record->support_details = SupportFields::validate($category['support'], $data);
             $db->insertObject('#__jtforum_topics', $record, 'id');
             foreach ($tags as $tagId) {
@@ -698,6 +701,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 		$content = [
 			(int) $message['id'],
 			$message['title'] ?? null,
+			$message['alias'] ?? null,
 			$message['support_details'] ?? null,
 			(int) $message['body_format'],
 			$message['body'],
@@ -765,6 +769,7 @@ final class ForumModel extends BaseModel implements DatabaseAwareInterface, Curr
 			if (!$post)
 			{
 				$fields = $categories[(int) $topic['catid']]['support'];
+				$change->alias = TopicAlias::forSave($db, (int) $topic['catid'], $data, $topic);
 				$change->support_details = SupportFields::validate($fields, $data, $topic);
 			}
 

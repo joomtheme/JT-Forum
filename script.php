@@ -16,6 +16,7 @@ use Joomla\Database\ParameterType;
 use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use JoomlaTR\Component\JtForum\Administrator\Helper\Discovery;
+use JoomlaTR\Component\JtForum\Administrator\Helper\TopicAlias;
 
 \defined('_JEXEC') or die;
 
@@ -112,22 +113,22 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
         // Check against the incoming package, not the older RC's installed SQL files.
         $updates = $adapter->getParent()->getPath('source') . '/admin/sql/updates';
 
-		if (!is_file($updates . '/' . $driver . '/1.1.2.sql'))
+		if (!is_file($updates . '/' . $driver . '/1.2.0.sql'))
 		{
             throw new \RuntimeException('Incoming migration files missing');
         }
         $changes = new ChangeSet($db, $updates);
 
-		if ($changes->getSchema() !== '1.1.2')
+		if ($changes->getSchema() !== '1.2.0')
 		{
             throw new \RuntimeException('Incoming schema marker missing');
         }
-		// The pending support column is installed after this legacy marker repair.
+		// The pending forum schema is installed after this legacy marker repair.
 
 		foreach ($changes->check() as $change)
 		{
 
-			if (basename($change->file) !== '1.1.0.sql')
+			if (!in_array(basename($change->file), ['1.1.0.sql', '1.1.2pl1.sql'], true))
 			{
 				throw new \RuntimeException('Existing schema requires review');
 			}
@@ -173,6 +174,15 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
 
     public function postflight(string $type, InstallerAdapter $adapter): bool
     {
+		if ($type === 'update')
+		{
+			// CLI upgrades may still have the old extension namespace map.
+			$helpers = $adapter->getParent()->getPath('extension_administrator') . '/src/Helper/';
+			require_once $helpers . 'WritePolicy.php';
+			require_once $helpers . 'TopicAlias.php';
+			TopicAlias::backfill($this->getDatabase());
+		}
+
         return true;
     }
 };

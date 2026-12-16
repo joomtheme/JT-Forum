@@ -16,7 +16,7 @@ use DOMText;
 \defined('_JEXEC') or die;
 
 /**
- * Reconstruct a deliberately small HTML vocabulary with only validated link destinations.
+ * Reconstruct a deliberately small HTML vocabulary with validated links and safe targets.
  *
  * @since  1.0.1
  */
@@ -146,8 +146,11 @@ final class MessageHtml
 				{
 					$href = $node->getAttribute('href');
 					$label = self::children($node, $depth + 1);
+					$target = strtolower($node->getAttribute('target')) === '_blank'
+						? ' target="_blank" rel="noopener noreferrer"'
+						: '';
 					$html .= self::validLink($href)
-						? '<a href="' . self::escape($href) . '">' . $label . '</a>'
+						? '<a href="' . self::escape($href) . '"' . $target . '>' . $label . '</a>'
 						: $label;
 				}
 				elseif (in_array($tag, ['div', 'span', 'font'], true))

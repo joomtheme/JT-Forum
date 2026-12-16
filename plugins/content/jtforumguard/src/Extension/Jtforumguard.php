@@ -12,6 +12,7 @@ use Joomla\CMS\Event\Model\BeforeDeleteEvent;
 use Joomla\CMS\Event\Model\AfterSaveEvent;
 use Joomla\CMS\Event\Model\AfterCategoryChangeStateEvent;
 use JoomlaTR\Component\JtForum\Administrator\Helper\Discovery;
+use JoomlaTR\Component\JtForum\Administrator\Helper\TopicAlias;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Database\DatabaseAwareInterface;
@@ -39,7 +40,9 @@ final class Jtforumguard extends CMSPlugin implements SubscriberInterface, Datab
     public function afterSave(AfterSaveEvent $event): void
     {
         if ($event->getContext() === 'com_categories.category' && $event->getItem()->extension === 'com_jtforum') {
-            Discovery::categoriesChanged($this->getDatabase(), [(int) $event->getItem()->id]);
+            $category = $event->getItem();
+            TopicAlias::reserveChild($this->getDatabase(), (int) $category->parent_id, (string) $category->alias);
+            Discovery::categoriesChanged($this->getDatabase(), [(int) $category->id]);
         }
     }
 

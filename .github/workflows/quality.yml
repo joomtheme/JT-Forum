@@ -25,9 +25,9 @@ jobs:
           php tests/permissions.php /tmp/cms
       - name: Rebuild and verify archives
         run: |
-          python3 tools/build.py
+          python3 tools/build.py --preview
           cd dist
-          sha256sum -c pkg_jtforum-1.1.2.zip.sha256
+          sha256sum -c pkg_jtforum-preview.zip.sha256
           git diff --exit-code .
       - name: Exercise direct PostgreSQL upgrade on the runner
         if: matrix.php == '8.4'
@@ -56,6 +56,9 @@ jobs:
           sudo -u postgres createdb --owner=jtci jtci111
           unzip -q /tmp/cms.zip -d /tmp/upgrade111
           PGDATABASE=jtci111 bash tests/lifecycle.sh /tmp/upgrade111 1.1.1
+          sudo -u postgres createdb --owner=jtci jtci112
+          unzip -q /tmp/cms.zip -d /tmp/upgrade112
+          PGDATABASE=jtci112 bash tests/lifecycle.sh /tmp/upgrade112 1.1.2
       - name: Static analysis
         if: matrix.php == '8.4'
         run: |
@@ -88,6 +91,17 @@ jobs:
           createdb jtqa_updates
           unzip -q /tmp/cms.zip -d /tmp/updates
           PGDATABASE=jtqa_updates bash tests/site.sh /tmp/updates --updates
+          createdb jtqa_sef
+          unzip -q /tmp/cms.zip -d /tmp/sef
+          PGDATABASE=jtqa_sef bash tests/site.sh /tmp/sef --sef
+      - name: Share the tested Joomla preview ZIP for review
+        if: github.event_name == 'pull_request' && matrix.php == '8.4'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          path: dist/pkg_jtforum-preview.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
   mysql:
     runs-on: ubuntu-latest
     steps:
@@ -97,9 +111,9 @@ jobs:
           php-version: '8.4'
           extensions: mysqli, gd, intl, zip, mbstring
           coverage: none
-      - name: Fresh MySQL install and seven direct upgrades
+      - name: Fresh MySQL install and eight direct upgrades
         run: |
-          python3 tools/build.py
+          python3 tools/build.py --preview
           sudo systemctl start mysql
           curl -fsSL https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip -o /tmp/cms.zip
           echo '1866010a481cd5c089ab14c839849dcc345427343f0b372ad402a92a23ef6263  /tmp/cms.zip' | sha256sum -c -

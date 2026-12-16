@@ -53,7 +53,7 @@ echo "Permission fixtures passed\n";
 
 foreach (['/kullanim-kosullari', '/gizlilik-politikasi', '/üye?q=a&amp;b=c#x', 'https://example.org/yardım', 'http://example.org/'] as $href) {
     $link = '<a href="' . $href . '"><b>Üye</b></a>';
-    $input = '<a style="color:red" target="_blank" onclick="unused()" href="' . $href . '"><b>Üye</b></a>';
+    $input = '<a style="color:red" target="_self" onclick="unused()" href="' . $href . '"><b>Üye</b></a>';
     check(MessageHtml::sanitize($input) === $link, 'Only the link destination survives');
     check(MessageHtml::render($link, 1) === $link, 'Re-filtering a link');
 }
@@ -64,4 +64,9 @@ foreach (['', 'other', 'javascript:void(0)', 'data:text/plain,hello', 'ftp://exa
 }
 check(MessageHtml::render('<b>old</b>', 0) === '&lt;b&gt;old&lt;/b&gt;', 'Legacy plain text');
 check(MessageHtml::sanitize('<p style="color:red">ok</p><script>unused()</script><iframe></iframe><img src="/x">') === '<p>ok</p>', 'Restricted content');
+$blank = '<a href="/yardim" target="_blank" rel="noopener noreferrer">Help</a>';
+check(MessageHtml::sanitize('<a href="/yardim" target="_BLANK" rel="opener" onclick="unused()">Help</a>') === $blank, 'Safe new tab');
+check(MessageHtml::render($blank, 1) === $blank, 'New tab survives reload');
+check(MessageHtml::sanitize('<a href="/yardim" target="frame">Help</a>') === '<a href="/yardim">Help</a>', 'Ignore named frames');
+check(MessageHtml::sanitize('<a href="mailto:test@example.org" target="_blank">Help</a>') === 'Help', 'No target for invalid links');
 echo "Message filtering passed\n";

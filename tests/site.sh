@@ -13,9 +13,11 @@ php "$cms/installation/joomla.php" install -n --site-name=JT --admin-user=Tester
 mkdir -p "$cms/language/tr-TR" "$cms/administrator/language/tr-TR"
 cp tests/langmetadata.xml "$cms/language/tr-TR/"
 cp tests/langmetadata.xml "$cms/administrator/language/tr-TR/"
-version=1.1.2
+version=preview
 if [[ ${2:-} == --updates ]]; then
     version=1.1.0
+elif [[ ${2:-} == --sef ]]; then
+    version=1.1.2
 fi
 php "$cms/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jtforum-$version.zip"
 echo "::notice::PostgreSQL $(psql -XAtc 'SHOW server_version')"
@@ -24,8 +26,13 @@ php "$cms/cli/joomla.php" config:set live_site=http://127.0.0.1:9101 sef=0 maile
 if [[ ${2:-} != --updates ]]; then
     export JT_PASSWORD="$(openssl rand -hex 16)"
     php "$cms/cli/joomla.php" user:reset-password --username=qa1 --password="$JT_PASSWORD" -n
-    php tests/support.php "$cms"
-    python3 tests/integration.py "$cms"
+    if [[ ${2:-} == --sef ]]; then
+        bash tests/aliases.sh "$cms"
+        php "$cms/cli/joomla.php" config:set sef=1 sef_rewrite=1
+    else
+        php tests/support.php "$cms"
+        python3 tests/integration.py "$cms"
+    fi
     php "$cms/cli/joomla.php" finder:index -n
 fi
 php -S 127.0.0.1:9101 -t "$cms" >"$cms/tmp/http.log" 2>&1 &
@@ -35,6 +42,9 @@ sleep 1
 kill -0 "$pid"
 if [[ ${2:-} == --updates ]]; then
     python3 tests/updates.py
+    exit 0
+elif [[ ${2:-} == --sef ]]; then
+    python3 tests/sef.py
     exit 0
 fi
 for engine in ${JT_BROWSERS:-chromium}; do

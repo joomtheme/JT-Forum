@@ -104,6 +104,7 @@ final class HtmlView extends BaseHtmlView
                             $this->editForm = $editor->getForm($post ? 'reply' : 'topic');
                             $this->editForm->bind([
                                 'title' => $this->topic['title'],
+                                'alias' => $this->topic['alias'],
                                 'body' => \JoomlaTR\Component\JtForum\Administrator\Helper\MessageHtml::render(
                                     $record['body'],
                                     (int) $record['body_format']

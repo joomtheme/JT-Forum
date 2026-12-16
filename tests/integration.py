@@ -48,10 +48,14 @@ assert act(9003, 'createTopic', 91, {'title': 'News', 'body': 'Test'}) == 'denie
 t = act(9001, 'createTopic', 90, {'title': 'İlk konu', 'body': 'Merhaba'})
 assert isinstance(t, int)
 revision = act(9001, 'revision', t, 0)
+alias = sql(f'SELECT alias FROM jt_jtforum_topics WHERE id={t}')
+assert alias
+assert act(9003, 'editMessage', t, 0, {'title': 'Other', 'alias': 'other', 'body': 'Test', 'revision': revision}) == 'denied'
 assert act(9001, 'editMessage', t, 0, {'title': 'Güncel konu', 'body': 'Merhaba dünya', 'revision': revision}) is None
 assert act(9001, 'editMessage', t, 0, {'title': 'Lost', 'body': 'Stale', 'revision': revision}) == 'conflict'
 assert act(9001, 'editMessage', t, 0, {'title': 'Lost', 'body': 'Missing revision'}) == 'conflict'
 assert sql(f'SELECT title FROM jt_jtforum_topics WHERE id={t}') == 'Güncel konu'
+assert sql(f'SELECT alias FROM jt_jtforum_topics WHERE id={t}') == alias
 assert act(9003, 'editMessage', t, 0, {}) == 'denied'
 assert act(9003, 'moderate', t, 0, 'lock') == 'denied'
 replies = race(*[(u, 'createReply', t, {'body': f'Yanıt {u}'}) for u in range(9001, 9006)])

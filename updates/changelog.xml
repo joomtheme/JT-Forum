@@ -3,6 +3,23 @@
     <changelog>
         <element>pkg_jtforum</element>
         <type>package</type>
+        <version>1.2.0</version>
+        <addition>
+            <item>Joomla SEF URLs use the menu, category path and editable topic alias. Numeric links still work.</item>
+            <item>Joomla SEF adresleri menü yolunu, kategori yolunu ve düzenlenebilir konu takma adını kullanır. Sayısal bağlantılar çalışmaya devam eder.</item>
+        </addition>
+        <fix>
+            <item>Keep new-tab links and normalize Turkish vowels and repeated hyphens in new aliases.</item>
+            <item>Yeni sekme tercihi korunur. Yeni takma adlarda Türkçe ünlüler ve yinelenen tireler düzeltilir.</item>
+        </fix>
+        <note>
+            <item>Back up first. The upgrade fills missing topic aliases and keeps saved aliases.</item>
+            <item>Önce yedek alın. Güncelleme eksik konu takma adlarını oluşturur ve kayıtlı olanları korur.</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>pkg_jtforum</element>
+        <type>package</type>
         <version>1.1.2</version>
         <fix>
             <item>Keep site-root paths and HTTP or HTTPS links clickable when saving and editing topics and replies.</item>

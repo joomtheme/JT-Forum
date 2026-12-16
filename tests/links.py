@@ -10,8 +10,8 @@ links = {
     '/gizlilik-politikasi': 'Gizlilik Politikası',
     'https://example.org/help?a=1&b=2#faq': 'External help',
 }
-markup = ' '.join(f'<a href="{href}" style="color:red" target="_blank">{label}</a>'
-                  for href, label in links.items()) + ' <a href="mailto:test@example.org">Text only</a>'
+markup = ' '.join(f'<a href="{href}" style="color:red" target="{target}">{label}</a>'
+                  for (href, label), target in zip(links.items(), ('_blank', '_self', '_blank'))) + ' <a href="mailto:test@example.org">Text only</a>'
 
 
 def save(page, editing=False):
@@ -34,13 +34,28 @@ def verify(article, edited=False):
         assert 'Edited' in body.inner_text()
     for a, (href, text) in zip(anchors.all(), links.items()):
         assert a.get_attribute('href') == href and a.inner_text() == text, a.evaluate('a => a.outerHTML')
-        assert a.evaluate('a => a.getAttributeNames()') == ['href']
-        a.click(trial=True)  # Check actionability without visiting external sites.
+        if href == '/gizlilik-politikasi':
+            assert a.evaluate('a => a.getAttributeNames()') == ['href']
+            continue
+        assert sorted(a.evaluate('a => a.getAttributeNames()')) == ['href', 'rel', 'target']
+        assert a.get_attribute('target') == '_blank'
+        assert set(a.get_attribute('rel').split()) == {'noopener', 'noreferrer'}
+        with a.page.expect_popup() as opened:
+            a.click()
+        popup = opened.value
+        popup.wait_for_load_state()
+        assert popup.locator('body').inner_text() == 'Destination'
+        assert popup.evaluate('window.opener === null && document.referrer === ""')
+        assert popup.url.endswith(href), popup.url
+        popup.close()
 
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('JT_EXECUTABLE'))
     page = browser.new_page()
+    # Fulfil both internal and external destinations inside the browser.
+    for href in links:
+        page.context.route('**' + href.split('?')[0] + '*', lambda route: route.fulfill(content_type='text/html', body='<p>Destination</p>'))
     page.set_default_timeout(12000)
     page.goto(base + '&topicid=1')
     assert 'Dil seçeneklerini' in page.locator('#jtforum-post-0').inner_text()
@@ -62,5 +77,8 @@ with sync_playwright() as pw:
         article.locator('a[href*="editpost="]').first.click()
         save(page, editing=True)
         verify(article, edited=True)
+    articles.last.locator('a[href="/gizlilik-politikasi"]').click()
+    page.wait_for_url('**/gizlilik-politikasi')
+    assert len(page.context.pages) == 1
     print('Clickable links survived topic and reply creation, editing and reload')
     browser.close()
