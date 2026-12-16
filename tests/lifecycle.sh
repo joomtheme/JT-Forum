@@ -34,7 +34,7 @@ before=$(category_snapshot)
 test -n "$before"
 install_package preview
 test "$(category_snapshot)" = "$before"
-test "$(psql -XAtc 'SELECT count(*) FROM jt_jtforum_topics WHERE catid=90 AND support_details IS NULL AND alias='test'')" = 1
+test "$(psql -XAtc "SELECT count(*) FROM jt_jtforum_topics WHERE catid=90 AND support_details IS NULL AND alias='test'")" = 1
 php tests/queries.php "$cms"
 test "$(psql -Atc "SELECT enabled FROM jt_extensions WHERE element='jtforum' AND folder='task'")" = 0
 test "$(psql -Atc "SELECT version_id FROM jt_schemas JOIN jt_extensions USING(extension_id) WHERE element='com_jtforum'")" = 1.1.2pl1
