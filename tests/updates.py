@@ -1,14 +1,13 @@
 """Exercise Atum's full package upgrade on the disposable tests/site.sh --updates site."""
 import os
 from functools import partial
-from hashlib import sha256
+from shutil import copyfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from subprocess import check_output
 from tempfile import TemporaryDirectory
 from threading import Thread
 from xml.etree import ElementTree as ET
-from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
 
@@ -17,8 +16,7 @@ from dashboard import admin, login, out
 manifest = ET.parse('package/pkg_jtforum.xml')
 current = manifest.findtext('version')
 package = Path(f'dist/pkg_jtforum-{current}.zip')
-base, patch = current.rsplit('.', 1)
-future = f'{base}.{int(patch) + 1}'
+previous = '1.1.1'
 site = manifest.findtext('updateservers/server')
 changes = manifest.findtext('changelogurl')
 
@@ -40,26 +38,13 @@ def snapshot():
 
 
 def serve_update(folder, url):
-    # Simulate a higher package revision only. Keep all six child archives intact.
-    archive = folder / f'pkg_jtforum-{future}.zip'
-    with ZipFile(package) as src, ZipFile(archive, 'w') as dst:
-        for item in src.infolist():
-            data = src.read(item)
-            if item.filename == 'pkg_jtforum.xml':
-                xml = ET.fromstring(data)
-                xml.find('version').text = future
-                data = ET.tostring(xml, encoding='utf-8', xml_declaration=True)
-            dst.writestr(item, data)
+    # Only redirect the URLs. Serve the exact release bytes and original SHA-256.
+    copyfile(package, folder / package.name)
+    copyfile('updates/changelog.xml', folder / 'changelog.xml')
     feed = ET.parse('updates/update.xml')
-    update = feed.find('update')
-    update.find('version').text = future
-    update.find('downloads/downloadurl').text = url + archive.name
-    update.find('changelogurl').text = url + 'changelog.xml'
-    update.find('sha256').text = sha256(archive.read_bytes()).hexdigest()
+    feed.find('update/downloads/downloadurl').text = url + package.name
+    feed.find('update/changelogurl').text = url + 'changelog.xml'
     feed.write(folder / 'update.xml', encoding='utf-8')
-    log = ET.parse('updates/changelog.xml')
-    log.find(f"changelog[version='{current}']/version").text = future
-    log.write(folder / 'changelog.xml', encoding='utf-8')
 
 
 def test(page, url):
@@ -77,37 +62,37 @@ def test(page, url):
     page.unroute_all()
     page.goto(admin + 'index.php?option=com_installer&view=install')
     with page.expect_navigation():
-        page.set_input_files('#install_package', package)
-    assert sql(version) == current, page.inner_text('body')
+        page.set_input_files('#install_package', f'dist/pkg_jtforum-{previous}.zip')
+    assert sql(version) == previous, page.inner_text('body')
     assert snapshot() == before
     registration = """SELECT e.element,s.type,s.enabled,s.location,e.changelogurl
         FROM jt_update_sites s JOIN jt_update_sites_extensions x USING(update_site_id)
         JOIN jt_extensions e USING(extension_id) WHERE e.element LIKE '%jtforum%'"""
     assert sql(registration) == f'pkg_jtforum|extension|1|{site}|{changes}', sql(registration)
-    print('Manual upgrade, data and package registration passed', current)
+    print('Manual upgrade, data and package registration passed', previous)
     sql(f"UPDATE jt_update_sites SET location='{url}update.xml',last_check_timestamp=0 WHERE location='{site}'")
     page.goto(admin + 'index.php?option=com_installer&view=update')
     with page.expect_navigation():
         page.get_by_role('button', name='Check For Updates').click()
-    row = page.locator('#installer-update tbody tr').filter(has_text=future)
-    assert row.count() == 1 and current in row.inner_text(), page.inner_text('body')
+    row = page.locator('#installer-update tbody tr').filter(has_text=current)
+    assert row.count() == 1 and previous in row.inner_text(), page.inner_text('body')
     assert sql("""SELECT u.version FROM jt_updates u JOIN jt_extensions e USING(extension_id)
         WHERE u.element=e.element AND e.element='pkg_jtforum' AND u.client_id=e.client_id
-        AND u.type=e.type""") == future
+        AND u.type=e.type""") == current
     row.locator('button[data-joomla-dialog]').click()
-    item = ET.parse('updates/changelog.xml').findtext(f"changelog[version='{current}']/addition/item")
+    item = ET.parse('updates/changelog.xml').findtext(f"changelog[version='{current}']/*/item")
     page.get_by_text(item, exact=False).first.wait_for()
     page.screenshot(path=out / 'update-changelog.png')
     page.keyboard.press('Escape')
     row.locator('input[type=checkbox]').check()
     with page.expect_navigation():
         page.get_by_role('button', name='Update', exact=True).click()
-    assert sql(version) == future, page.inner_text('body')
+    assert sql(version) == current, page.inner_text('body')
     assert snapshot() == before
     assert not sql("SELECT version FROM jt_updates WHERE element='pkg_jtforum'")
     assert sql(registration) == f'pkg_jtforum|extension|1|{site}|{changes}', sql(registration)
     page.screenshot(path=out / 'update-installed.png')
-    print('Extensions Update discovery, changelog, installation and preservation passed', future)
+    print('Extensions Update discovery, changelog, installation and preservation passed', current)
 
 
 if __name__ == '__main__':

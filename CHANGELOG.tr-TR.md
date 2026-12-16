@@ -1,5 +1,14 @@
 # Sürüm geçmişi
 
+## [1.1.2] - 2026-12-16
+
+### Düzeltilenler
+- Konu ve yanıtları kaydederken veya düzenlerken site kökünden başlayan yollar ile tam HTTP ve HTTPS adresleri korunur. TinyMCE forum mesajlarındaki yolları değiştirmez. Geçersiz bağlantıların metni korunur. Bağlantı adresi dışındaki HTML nitelikleri kaldırılır.
+
+### Değişenler
+- Düzenleyici yardımı desteklenen adresleri açıklar. Önceki sürümlerde kaybolan adreslerin yeniden eklenmesi gerekir.
+- Testler gerçek düzenleyicide bağlantıların korunmasını ve yalıtılmış güncelleme akışından 1.1.1 üzerine tam sürüm paketinin kurulumunu kapsar. Veritabanı şema sürümü ilerler, tablo yapısı değişmez.
+
 ## [1.1.1] - 2026-12-16
 
 ### Eklenenler

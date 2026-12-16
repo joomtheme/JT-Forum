@@ -3,6 +3,19 @@
     <changelog>
         <element>pkg_jtforum</element>
         <type>package</type>
+        <version>1.1.2</version>
+        <fix>
+            <item>Keep site-root paths and HTTP or HTTPS links clickable when saving and editing topics and replies.</item>
+            <item>Konu ve yanıtları kaydederken veya düzenlerken site kökünden başlayan bağlantılar ile HTTP ve HTTPS bağlantıları artık tıklanabilir kalır.</item>
+        </fix>
+        <note>
+            <item>Reinsert links saved as plain text by earlier versions.</item>
+            <item>Önceki sürümlerde düz metin olarak kaydedilen bağlantıları yeniden ekleyin.</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>pkg_jtforum</element>
+        <type>package</type>
         <version>1.1.1</version>
         <addition>
             <item>Joomla can now check for updates to the full JT Forum package and display its changelog.</item>

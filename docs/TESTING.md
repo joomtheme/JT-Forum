@@ -11,7 +11,7 @@ python3 tests/check.py
 php tests/permissions.php /path/to/cms
 JT_CMS=/path/to/cms vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/phpcs --report=summary
-(cd dist && sha256sum -c pkg_jtforum-1.1.1.zip.sha256)
+(cd dist && sha256sum -c pkg_jtforum-1.1.2.zip.sha256)
 ```
 
 Set PGHOST, PGUSER, PGPASSWORD and PGDATABASE for each new empty database. Extract Joomla separately for each run. The integration user needs CREATEDB for the restore check. Use a virtual environment for Python. The SMTP capture uses loopback port 1026 only. Port 9101 must be free. JT_EXECUTABLE can specify local Chromium for a single-engine run. JT_AXE may point to axe.min.js.
@@ -25,6 +25,7 @@ PGDATABASE=jtqa_21 bash tests/lifecycle.sh /tmp/previous21 1.0.21
 PGDATABASE=jtqa_22 bash tests/lifecycle.sh /tmp/previous22 1.0.22
 PGDATABASE=jtqa_23 bash tests/lifecycle.sh /tmp/previous23 1.0.23
 PGDATABASE=jtqa_110 bash tests/lifecycle.sh /tmp/previous110 1.1.0
+PGDATABASE=jtqa_111 bash tests/lifecycle.sh /tmp/previous111 1.1.1
 pip install playwright aiosmtpd==1.4.6
 python -m playwright install --with-deps chromium firefox webkit
 PGDATABASE=jtqa_ci JT_BROWSERS="chromium firefox webkit" bash tests/site.sh /tmp/qa
@@ -37,14 +38,14 @@ Test verileri yalnızca JT Forum çevirileri için Türkçe dil bilgisi içerir.
 
 ## Joomla updates / Joomla güncellemeleri
 
-The `--updates` run starts with 1.1.0 on a separate disposable database. It uploads the current ZIP in Atum and checks the update site, package identity and changelog URL. It isolates extension checks to a temporary loopback feed. Only the test package version is increased. The six child ZIPs stay intact. The test checks discovery, opens the changelog, installs via Extensions Update and compares content, settings, ACL and plugin states after both installations. Never distribute this test package.
+The `--updates` test installs 1.1.0 on a disposable site, uploads 1.1.1 in Atum and checks package registration. It serves the exact current ZIP and changelog over loopback, changing only the feed URLs. It checks discovery, opens the changelog, installs via Extensions Update and compares data, ACL, settings and plugin states. The fresh installation suite also creates, edits and reloads a topic and reply in TinyMCE to check links.
 
-`--updates` denemesi ayrı bir geçici veritabanında 1.1.0 ile başlar. Güncel ZIP dosyasını Atum’da yükler, güncelleme sitesini, paket kimliğini ve değişiklik günlüğü adresini doğrular. Denetimi geçici bir yerel akışla sınırlar. Yalnızca deneme paketinin sürümünü artırır, altı iç ZIP dosyasını olduğu gibi bırakır. Güncellemeyi bulur, değişiklik günlüğünü açar ve Joomla’nın eklenti güncelleme ekranından yükler. Her iki yüklemede de içeriği, ayarları, izinleri ve eklenti durumlarını karşılaştırır. Deneme paketini dağıtmayın.
+`--updates` testi geçici bir siteye 1.1.0 kurar, Atum üzerinden 1.1.1 paketini yükler ve paket kaydını denetler. Yalnızca akıştaki adresleri değiştirerek güncel ZIP dosyasını ve değişiklik günlüğünü yerel sunucudan sunar. Güncellemeyi bulur, değişiklik günlüğünü açar, Joomla üzerinden yükler ve verileri, izinleri, ayarları ve eklenti durumlarını karşılaştırır. Temiz kurulum testi ayrıca TinyMCE ile bir konu ve yanıt oluşturur, düzenler ve sayfayı yenileyerek bağlantıları sınar.
 
 ### Publishing the feed / Akışı yayımlama
 
 Follow the Joomla 6.2 [update server](https://github.com/joomla/Manual/blob/main/versioned_docs/version-6.2/building-extensions/install-update/update-server.md) and [changelog](https://github.com/joomla/Manual/blob/main/versioned_docs/version-6.2/building-extensions/install-update/installation/change-log.md) guides. In the release PR update the feed with the built ZIP digest and prepend a changelog entry. Retain earlier entries for installed versions.
 
-After main passes CI, create an annotated tag and run `release.yml` on main. After publication, run `bash tools/publish-feed.sh 1.1.1` with the release version from a clean checkout of that tag. The script verifies the anonymous GitHub downloads against the tag and checksum before advancing the dedicated `joomla-updates` branch. Never merge development changes directly into that branch. Compare both public XML URLs from the package manifest with the tag after caches refresh.
+After main passes CI, create an annotated tag and run `release.yml` on main. After publication, run `bash tools/publish-feed.sh 1.1.2` with the release version from a clean checkout of that tag. The script verifies the anonymous GitHub downloads against the tag and checksum before advancing the dedicated `joomla-updates` branch. Never merge development changes directly into that branch. Compare both public XML URLs from the package manifest with the tag after caches refresh.
 
-Joomla 6.2 kılavuzlarına göre sürüm PR’ında akışa oluşturduğunuz ZIP’in SHA-256 değerini yazın. Eski değişiklik kayıtlarını koruyup yenisini başa ekleyin. Ana dalın kontrolleri geçince açıklamalı sürüm etiketini oluşturun ve ana dalda `release.yml` iş akışını çalıştırın. Yayımdan sonra etiketin temiz bir kopyasında sürüm numarasıyla `bash tools/publish-feed.sh 1.1.1` komutunu çalıştırın. Betik dosyaları oturum açmadan GitHub’dan indirir, etiketle ve SHA-256 ile karşılaştırır, ardından `joomla-updates` dalını ilerletir. Bu dala geliştirme değişikliklerini doğrudan birleştirmeyin. Önbellek yenilendiğinde paket bildirimindeki iki XML adresini de etiketle karşılaştırın.
+Joomla 6.2 kılavuzlarına göre sürüm PR’ında akışa oluşturduğunuz ZIP’in SHA-256 değerini yazın. Eski değişiklik kayıtlarını koruyup yenisini başa ekleyin. Ana dalın kontrolleri geçince açıklamalı sürüm etiketini oluşturun ve ana dalda `release.yml` iş akışını çalıştırın. Yayımdan sonra etiketin temiz bir kopyasında sürüm numarasıyla `bash tools/publish-feed.sh 1.1.2` komutunu çalıştırın. Betik dosyaları oturum açmadan GitHub’dan indirir, etiketle ve SHA-256 ile karşılaştırır, ardından `joomla-updates` dalını ilerletir. Bu dala geliştirme değişikliklerini doğrudan birleştirmeyin. Önbellek yenilendiğinde paket bildirimindeki iki XML adresini de etiketle karşılaştırın.
