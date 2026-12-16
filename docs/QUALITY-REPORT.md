@@ -24,8 +24,8 @@ The public ZIP and checksum matched the repository copies. The update feed and c
 
 ### Email notifications
 
-- **Manual check reported by the site operator.** Topic and category follow controls and email preferences worked. The operator received a topic notification in an external inbox after selecting **Follow topic** and **Enable email notifications**. Category email is a separate choice. **Unfollow category** alongside **Enable email notifications** means the category is followed with email off.
-- **Automated checks.** The test suite uses a local SMTP server to check delivery and retries. It does not send to external providers. The manual result covers the tested mailbox only.
+- **Manual check on a different version.** The site operator confirmed that topic and category follow controls worked and email reached an external inbox after opting in. The exact version was not recorded. For a topic, select **Follow topic** and then **Enable email notifications**. Category email is a separate choice. **Unfollow category** alongside **Enable email notifications** means the category is followed with email off.
+- **1.3.0 automated checks.** The suite verified delivery and retries on a local SMTP server. Delivery to an external mailbox remains unverified for this build.
 
 ### Findings and limits
 
@@ -55,8 +55,8 @@ Yayımlanan ZIP ve sağlama toplamı dosyası depodaki kopyalarla, güncelleme a
 
 ### E-posta bildirimleri
 
-- **Site yöneticisinin bildirdiği manuel test.** Konu ve kategori takibi ile e-posta ayarları çalıştı. Yönetici **Konuyu takip et** ve **E-posta bildirimlerini aç** seçeneklerini kullandıktan sonra konu bildirimi gerçek e-posta kutusuna ulaştı. Kategori için e-posta tercihi ayrıdır. **Kategori takibini bırak** ile **E-posta bildirimlerini aç** birlikte görünüyorsa kategori takip ediliyor, ancak o kategori için e-posta kapalıdır.
-- **Otomatik testler.** Teslimat ve yeniden gönderim yerel SMTP sunucusunda sınanır. Otomatik testler harici sağlayıcılara e-posta göndermez. Manuel sonuç yalnızca denenen posta kutusu için geçerlidir.
+- **Başka bir sürümde yapılan manuel test.** Site yöneticisi konu ve kategori takibinin çalıştığını, bildirimleri açınca e-postanın gelen kutusuna ulaştığını doğruladı. Denenen sürümün numarası belirtilmedi. Konu bildirimleri için önce **Konuyu takip et**, ardından **E-posta bildirimlerini aç** seçilir. Kategori için e-posta tercihi ayrıdır. **Kategori takibini bırak** ile **E-posta bildirimlerini aç** birlikte görünüyorsa kategori takip ediliyor, ancak o kategori için e-posta kapalıdır.
+- **1.3.0 otomatik testleri.** Yerel SMTP sunucusunda teslimat ve yeniden gönderim doğrulandı. Bu sürümde harici bir posta kutusuna teslimat henüz doğrulanmadı.
 
 ### Bulgular ve sınırlar
 
